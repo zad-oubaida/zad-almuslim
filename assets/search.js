@@ -118,7 +118,7 @@
   }
 
   function readStringField(objectSource, key) {
-    var pattern = new RegExp('(?:^|[,\\s{])' + key + '\\s*:\\s*("(?:\\\\.|[^"\\\\])*")');
+    var pattern = new RegExp('(?:^|[,\\s{])' + key + '\\s*:\\s*("(?:\\.|[^"\\])*")');
     var match = pattern.exec(objectSource);
     if (!match) return '';
     try { return JSON.parse(match[1]); } catch (e) { return ''; }
@@ -130,11 +130,11 @@
       var ch = arraySource[i];
       if (quote) {
         if (escaped) escaped = false;
-        else if (ch === '\\\\') escaped = true;
+        else if (ch === '\\') escaped = true;
         else if (ch === quote) quote = '';
         continue;
       }
-      if (ch === '"' || ch === "'" || ch === '`') { quote = ch; continue; }
+      if (ch === '"' || ch === "'" || ch === '\`') { quote = ch; continue; }
       if (ch === '{') { if (depth === 0) begin = i; depth++; }
       else if (ch === '}') {
         depth--;
@@ -157,11 +157,11 @@
         var ch = html[i];
         if (quote) {
           if (escaped) escaped = false;
-          else if (ch === '\\\\') escaped = true;
+          else if (ch === '\\') escaped = true;
           else if (ch === quote) quote = '';
           continue;
         }
-        if (ch === '"' || ch === "'" || ch === '`') { quote = ch; continue; }
+        if (ch === '"' || ch === "'" || ch === '\`') { quote = ch; continue; }
         if (ch === '[') depth++;
         else if (ch === ']' && --depth === 0) { close = i; break; }
       }
@@ -185,15 +185,15 @@
       var response = await fetch('./articles.html');
       if (!response.ok) return 0;
       var html = await response.text();
-      var scripts = html.match(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi) || [];
+      var scripts = html.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) || [];
       var count = 0;
       scripts.forEach(function (tag) {
-        var source = tag.replace(/^<script\\b[^>]*>/i, '').replace(/<\\/script>$/i, '');
-        var titlePattern = /title\\s*:\\s*(['"])((?:\\\\.|(?!\\1)[\\s\\S])*?)\\1/g;
-        var bodyPattern = /body\\s*:\\s*`([\\s\\S]*?)`/g;
+        var source = tag.replace(/^<script\b[^>]*>/i, '').replace(/<\/script>$/i, '');
+        var titlePattern = /title\s*:\s*(['"])((?:\\.|(?!\1)[\s\S])*?)\1/g;
+        var bodyPattern = /body\s*:\s*\`([\s\S]*?)\`/g;
         var titles = [], bodies = [], match;
-        while ((match = titlePattern.exec(source))) titles.push(match[2].replace(/\\\\'/g, "'").replace(/\\\\\\\\/g, "\\\\"));
-        while ((match = bodyPattern.exec(source))) bodies.push(match[1].replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim());
+        while ((match = titlePattern.exec(source))) titles.push(match[2].replace(/\\'/g, "'").replace(/\\\\/g, "\\"));
+        while ((match = bodyPattern.exec(source))) bodies.push(match[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
         var n = Math.min(titles.length, bodies.length);
         for (var i = 0; i < n; i++) {
           if (!titles[i] || !bodies[i]) continue;

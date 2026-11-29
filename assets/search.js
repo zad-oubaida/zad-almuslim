@@ -313,6 +313,30 @@
     }
   }
 
+  async function loadSleepAzkar() {
+    try {
+      var response = await fetch('./azkar-sleep.html');
+      if (!response.ok) return 0;
+      var html = await response.text();
+      var raw = balancedLiteral(html, 'const AZKAR_SLEEP =', '[', ']');
+      if (!raw) return 0;
+      var objects = splitJsObjects(raw.slice(1, -1)), count = 0;
+      objects.forEach(function (obj) {
+        var id = readStringField(obj, 'id');
+        var title = readStringField(obj, 'title');
+        var text = readStringField(obj, 'text');
+        var source = readStringField(obj, 'ref');
+        if (!id || !title || !text) return;
+        add('الأذكار', 'أذكار النوم: ' + title, text, source, './azkar-sleep.html#dhikr-' + id);
+        count++;
+      });
+      return count;
+    } catch (e) {
+      console.warn('[ZadSearch] Sleep adhkar index unavailable', e);
+      return 0;
+    }
+  }
+
   function normalizedMap(value) {
     var original = String(value || ''), normalized = '', starts = [], ends = [];
     for (var i = 0; i < original.length;) {
@@ -430,7 +454,7 @@
     addSharedData();
     status.textContent = 'جارٍ فهرسة القرآن والأذكار والأحاديث والأدعية والمقالات…';
     var counts = await Promise.all([
-      loadQuran(), loadDuas(), loadHadiths(), loadArticles(), loadMorningAzkar(), loadEveningAzkar()
+      loadQuran(), loadDuas(), loadHadiths(), loadArticles(), loadMorningAzkar(), loadEveningAzkar(), loadSleepAzkar()
     ]);
     ready = true;
     var missing = [];
@@ -440,13 +464,14 @@
     if (!counts[3]) missing.push('المقالات');
     if (!counts[4]) missing.push('أذكار الصباح');
     if (!counts[5]) missing.push('أذكار المساء');
+    if (!counts[6]) missing.push('أذكار النوم');
     status.textContent = 'اكتمل تجهيز البحث. عدد المواد المفهرسة: ' + records.length + '.' +
       (missing.length ? ' تعذّر تحميل: ' + missing.join('، ') + '.' : '');
     if (input.value.trim()) search();
     else render([], '');
     console.info('[ZadSearch] indexed', {
       quran: counts[0], duas: counts[1], hadiths: counts[2], articles: counts[3],
-      morningAzkar: counts[4], eveningAzkar: counts[5], total: records.length
+      morningAzkar: counts[4], eveningAzkar: counts[5], sleepAzkar: counts[6], total: records.length
     });
   }
 

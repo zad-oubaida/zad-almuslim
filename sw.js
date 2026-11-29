@@ -55,6 +55,7 @@ const CORE_ASSETS = [
   './quran.json',
   './search.html',
   './assets/search.js',
+  './assets/search.js?v=20261129-1',
 
   './assets/style.css',
   './assets/style.css?v=20261128-2',

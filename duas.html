@@ -526,7 +526,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
   function card(d, showCat) {
     const f = fav.has(d.id), m = memo.has(d.id), long = d.t.length > 200;
-    return '<article class="dcard' + (m ? ' is-memo' : '') + '" data-id="' + d.id + '" style="--ac:' + COLORS[d.c % COLORS.length] + '">' +
+    return '<article id="dua-' + d.id + '" class="dcard' + (m ? ' is-memo' : '') + '" data-id="' + d.id + '" style="--ac:' + COLORS[d.c % COLORS.length] + '">' +
       '<div class="dc-top">' + badge(d) +
       (showCat ? '<a class="dc-cat" href="#cat-' + d.c + '">' + CATS[d.c].i + ' ' + esc(CATS[d.c].n) + '</a>' : '') +
       '<span class="sp"></span>' +
@@ -661,7 +661,14 @@ document.getElementById('year').textContent = new Date().getFullYear();
     else if (h === '#fav') showList('fav');
     else if (h === '#memo') showList('memo');
     else if ((m = /^#mood-(\d+)$/.exec(h)) && +m[1] < MOODS.length) showList('mood', +m[1]);
-    else showIndex();
+    else if ((m = /^#dua-([a-zA-Z0-9_-]+)$/.exec(h)) && byId[m[1]]) {
+      var targetId = m[1];
+      showList('search', null, [byId[targetId]], 'الدعاء المحدد', true);
+      setTimeout(function () {
+        var target = document.getElementById('dua-' + targetId);
+        if (target) target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 80);
+    } else showIndex();
   }
 
   function runSearch(q) {

@@ -118,7 +118,7 @@
   }
 
   function readStringField(objectSource, key) {
-    var pattern = new RegExp('(?:^|[,\\s{])' + key + '\\s*:\\s*("(?:\\.|[^"\\])*")');
+    var pattern = new RegExp('(?:^|[,\\s{])' + key + '\\s*:\\s*("(?:\\\\.|[^"\\\\])*")');
     var match = pattern.exec(objectSource);
     if (!match) return '';
     try { return JSON.parse(match[1]); } catch (e) { return ''; }

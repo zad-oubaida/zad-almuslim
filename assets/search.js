@@ -133,7 +133,7 @@
     var match = pattern.exec(objectSource);
     if (!match) return '';
     var start = match.index + match[0].length;
-    while (/\\s/.test(objectSource[start] || '')) start++;
+    while (/\s/.test(objectSource[start] || '')) start++;
     var quote = objectSource[start];
     var tick = String.fromCharCode(96);
     if (quote !== '"' && quote !== "'" && quote !== tick) return '';

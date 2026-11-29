@@ -57,25 +57,9 @@
   }
 
   function addSharedData() {
-    if (typeof ADHKAR !== 'undefined') ADHKAR.forEach(function (x) {
-      add('الأذكار', x.title, x.text, x.ref, './adhkar.html');
-    });
-    if (typeof AZKAR_MORNING !== 'undefined') AZKAR_MORNING.forEach(function (x) {
-      add('الأذكار', 'أذكار الصباح: ' + x.title, x.text, x.ref, './azkar-morning.html');
-    });
-    if (typeof AZKAR_EVENING !== 'undefined') AZKAR_EVENING.forEach(function (x) {
-      add('الأذكار', 'أذكار المساء: ' + x.title, x.text, x.ref, './azkar-evening.html');
-    });
-    if (typeof DAILY_AYAT !== 'undefined') DAILY_AYAT.forEach(function (x) {
-      add('القرآن', 'آية مختارة', x.text, x.src, './quran.html');
-    });
-    if (typeof NAWAWI_HADITHS !== 'undefined') NAWAWI_HADITHS.forEach(function (x, i) {
-      add('الأحاديث', x.title || ('حديث ' + (i + 1)), x.text, 'الأربعون النووية', './nawawi.html');
-    });
-    if (typeof ARTICLES !== 'undefined') Object.keys(ARTICLES).forEach(function (key) {
-      var x = ARTICLES[key];
-      var body = String(x.body || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
-      add('المقالات', x.title, body, 'مقالات زاد عبيدة', './articles.html');
+    if (typeof ADHKAR !== 'undefined' && Array.isArray(ADHKAR)) ADHKAR.forEach(function (x) {
+      if (x.category === 'morning') return;
+      add('الأذكار', x.title, x.text, x.ref, './adhkar.html#dhikr-' + x.id);
     });
   }
 
@@ -85,6 +69,7 @@
       if (!response.ok) throw new Error('quran.json ' + response.status);
       var data = await response.json();
       var list = Array.isArray(data) ? data : (data.ayahs || data.verses || data.quran || data.data || []);
+      var before = records.length;
       list.forEach(function (x) {
         var s = Number(x.surah_id || x.surah || x.sura || x.chapter || x.surah_number || x.sura_no);
         var n = Number(x.ayah_number || x.ayah || x.aya || x.verse || x.verse_number || x.numberInSurah || x.number_in_surah || x.aya_no);
@@ -92,7 +77,7 @@
         if (s && text) add('القرآن', 'سورة ' + (typeof SURAH_NAMES !== 'undefined' ? SURAH_NAMES[s - 1] : s) + (n ? ' — الآية ' + n : ''),
           text, 'القرآن الكريم', './quran.html#' + s + (n ? ':' + n : ''));
       });
-      return list.length;
+      return records.length - before;
     } catch (e) {
       console.warn('[ZadSearch] Quran index unavailable', e);
       return 0;
@@ -108,7 +93,8 @@
       if (!data || !Array.isArray(data.duas)) return 0;
       data.duas.forEach(function (x) {
         var cat = data.cats && data.cats[x.c] ? data.cats[x.c].n : 'الأدعية';
-        add('الأدعية', cat, x.t, x.r + (x.b ? ' — ' + x.b : ''), './duas.html');
+        add('الأدعية', 'دعاء: ' + x.t.slice(0, 70) + (x.t.length > 70 ? '…' : ''), x.t,
+          cat + ' — ' + x.r + (x.b ? ' — ' + x.b : ''), './duas.html#dua-' + x.id);
       });
       return data.duas.length;
     } catch (e) {
@@ -117,11 +103,77 @@
     }
   }
 
+  function decodeJsString(raw) {
+    var body = raw.slice(1, -1), out = '';
+    for (var i = 0; i < body.length; i++) {
+      var ch = body[i];
+      if (ch !== '\\') { out += ch; continue; }
+      var next = body[++i];
+      if (next === undefined) break;
+      if (next === 'n') out += '\n';
+      else if (next === 'r') out += '\r';
+      else if (next === 't') out += '\t';
+      else if (next === 'b') out += '\b';
+      else if (next === 'f') out += '\f';
+      else if (next === 'v') out += '\v';
+      else if (next === '0') out += '\0';
+      else if (next === '\\') out += '\\';
+      else if (next === "'") out += "'";
+      else if (next === '"') out += '"';
+      else if (next === String.fromCharCode(96)) out += String.fromCharCode(96);
+      else if (next === 'u' && /^[0-9a-fA-F]{4}$/.test(body.slice(i + 1, i + 5))) {
+        out += String.fromCharCode(parseInt(body.slice(i + 1, i + 5), 16)); i += 4;
+      } else if (next === 'x' && /^[0-9a-fA-F]{2}$/.test(body.slice(i + 1, i + 3))) {
+        out += String.fromCharCode(parseInt(body.slice(i + 1, i + 3), 16)); i += 2;
+      } else out += next;
+    }
+    return out;
+  }
+
   function readStringField(objectSource, key) {
-    var pattern = new RegExp('(?:^|[,\\s{])' + key + '\\s*:\\s*("(?:\\\\.|[^"\\\\])*")');
+    var pattern = new RegExp('(?:^|[,\\s{])' + key + '\\s*:\\s*');
     var match = pattern.exec(objectSource);
     if (!match) return '';
-    try { return JSON.parse(match[1]); } catch (e) { return ''; }
+    var start = match.index + match[0].length;
+    while (/\s/.test(objectSource[start] || '')) start++;
+    var quote = objectSource[start];
+    var tick = String.fromCharCode(96);
+    if (quote !== '"' && quote !== "'" && quote !== tick) return '';
+    var escaped = false, end = -1;
+    for (var i = start + 1; i < objectSource.length; i++) {
+      var ch = objectSource[i];
+      if (escaped) { escaped = false; continue; }
+      if (ch === '\\') { escaped = true; continue; }
+      if (ch === quote) { end = i; break; }
+    }
+    return end < 0 ? '' : decodeJsString(objectSource.slice(start, end + 1));
+  }
+
+  function splitJsProperties(objectSource) {
+    var raw = objectSource.slice(1, -1);
+    var parts = [], start = 0, curly = 0, square = 0, round = 0, quote = '', escaped = false;
+    var tick = String.fromCharCode(96);
+    for (var i = 0; i < raw.length; i++) {
+      var ch = raw[i];
+      if (quote) {
+        if (escaped) escaped = false;
+        else if (ch === '\\') escaped = true;
+        else if (ch === quote) quote = '';
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === tick) { quote = ch; continue; }
+      if (ch === '{') curly++;
+      else if (ch === '}') curly--;
+      else if (ch === '[') square++;
+      else if (ch === ']') square--;
+      else if (ch === '(') round++;
+      else if (ch === ')') round--;
+      else if (ch === ',' && curly === 0 && square === 0 && round === 0) {
+        parts.push(raw.slice(start, i)); start = i + 1;
+      }
+    }
+    parts.push(raw.slice(start));
+    return parts.filter(function (part) { return part.trim(); });
   }
 
   function splitJsObjects(arraySource) {
@@ -185,27 +237,175 @@
       var response = await fetch('./articles.html');
       if (!response.ok) return 0;
       var html = await response.text();
-      var scripts = html.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) || [];
       var count = 0;
-      scripts.forEach(function (tag) {
-        var source = tag.replace(/^<script\b[^>]*>/i, '').replace(/<\/script>$/i, '');
-        var titlePattern = /title\s*:\s*(['"])((?:\\.|(?!\1)[\s\S])*?)\1/g;
-        var bodyPattern = /body\s*:\s*\`([\s\S]*?)\`/g;
-        var titles = [], bodies = [], match;
-        while ((match = titlePattern.exec(source))) titles.push(match[2].replace(/\\'/g, "'").replace(/\\\\/g, "\\"));
-        while ((match = bodyPattern.exec(source))) bodies.push(match[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
-        var n = Math.min(titles.length, bodies.length);
-        for (var i = 0; i < n; i++) {
-          if (!titles[i] || !bodies[i]) continue;
-          add('المقالات', titles[i], bodies[i], 'مقالات زاد عبيدة', './articles.html');
+      var sources = [
+        { marker: 'Object.assign(window.EXTRA_ARTICLES,', label: 'مقالات زاد عبيدة' },
+        { marker: 'const MY_ARTICLES =', label: 'مقالات زاد عبيدة' }
+      ];
+      sources.forEach(function (source) {
+        var raw = balancedLiteral(html, source.marker, '{', '}');
+        if (!raw) return;
+        splitJsProperties(raw).forEach(function (part) {
+          var keyMatch = /^\s*([A-Za-z_$][\w$]*)\s*:\s*/.exec(part);
+          if (!keyMatch) return;
+          var article = part.slice(keyMatch[0].length);
+          var title = readStringField(article, 'title');
+          var body = readStringField(article, 'body');
+          if (!title || !body) return;
+          body = body.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+          if (!body) return;
+          add('المقالات', title, body, source.label, './articles.html#' + keyMatch[1]);
           count++;
-        }
+        });
       });
       return count;
     } catch (e) {
       console.warn('[ZadSearch] Articles index unavailable', e);
       return 0;
     }
+  }
+
+  async function loadMorningAzkar() {
+    try {
+      var response = await fetch('./azkar-morning.html');
+      if (!response.ok) return 0;
+      var html = await response.text();
+      var raw = balancedLiteral(html, 'window.ZAD_AZKAR.morning =', '[', ']');
+      if (!raw) return 0;
+      var objects = splitJsObjects(raw.slice(1, -1)), count = 0;
+      objects.forEach(function (obj) {
+        var id = readStringField(obj, 'id');
+        var title = readStringField(obj, 't');
+        var text = readStringField(obj, 'x');
+        var source = readStringField(obj, 's');
+        if (!id || !title || !text) return;
+        add('الأذكار', 'أذكار الصباح: ' + title, text, source, './azkar-morning.html#dhikr-' + id);
+        count++;
+      });
+      return count;
+    } catch (e) {
+      console.warn('[ZadSearch] Morning adhkar index unavailable', e);
+      return 0;
+    }
+  }
+
+  async function loadEveningAzkar() {
+    try {
+      var response = await fetch('./azkar-evening.html');
+      if (!response.ok) return 0;
+      var html = await response.text();
+      var raw = balancedLiteral(html, 'var AZKAR =', '[', ']');
+      if (!raw) return 0;
+      var objects = splitJsObjects(raw.slice(1, -1)), count = 0;
+      objects.forEach(function (obj) {
+        var id = readStringField(obj, 'id');
+        var title = readStringField(obj, 'title');
+        var text = readStringField(obj, 'text');
+        var source = readStringField(obj, 'ref');
+        if (!id || !title || !text) return;
+        add('الأذكار', 'أذكار المساء: ' + title, text, source, './azkar-evening.html#dhikr-' + id);
+        count++;
+      });
+      return count;
+    } catch (e) {
+      console.warn('[ZadSearch] Evening adhkar index unavailable', e);
+      return 0;
+    }
+  }
+
+  async function loadSleepAzkar() {
+    try {
+      var response = await fetch('./azkar-sleep.html');
+      if (!response.ok) return 0;
+      var html = await response.text();
+      var raw = balancedLiteral(html, 'const AZKAR_SLEEP =', '[', ']');
+      if (!raw) return 0;
+      var objects = splitJsObjects(raw.slice(1, -1)), count = 0;
+      objects.forEach(function (obj) {
+        var id = readStringField(obj, 'id');
+        var title = readStringField(obj, 'title');
+        var text = readStringField(obj, 'text');
+        var source = readStringField(obj, 'ref');
+        if (!id || !title || !text) return;
+        add('الأذكار', 'أذكار النوم: ' + title, text, source, './azkar-sleep.html#dhikr-' + id);
+        count++;
+      });
+      return count;
+    } catch (e) {
+      console.warn('[ZadSearch] Sleep adhkar index unavailable', e);
+      return 0;
+    }
+  }
+
+  function normalizedMap(value) {
+    var original = String(value || ''), normalized = '', starts = [], ends = [];
+    for (var i = 0; i < original.length;) {
+      var code = original.codePointAt(i);
+      var ch = String.fromCodePoint(code), nextIndex = i + ch.length;
+      var piece = norm(ch);
+      for (var j = 0; j < piece.length; j++) {
+        var part = piece.charAt(j);
+        if (part === ' ' && (!normalized || normalized.charAt(normalized.length - 1) === ' ')) {
+          if (ends.length) ends[ends.length - 1] = nextIndex;
+          continue;
+        }
+        normalized += part;
+        starts.push(i);
+        ends.push(nextIndex);
+      }
+      i = nextIndex;
+    }
+    return { text: normalized, starts: starts, ends: ends };
+  }
+
+  function matchRanges(value, query) {
+    var map = normalizedMap(value), words = norm(query).split(' ').filter(Boolean), ranges = [];
+    words.forEach(function (word) {
+      var at = 0;
+      while (word && (at = map.text.indexOf(word, at)) !== -1) {
+        var endAt = at + word.length - 1;
+        if (map.starts[at] !== undefined && map.ends[endAt] !== undefined) {
+          ranges.push({ start: map.starts[at], end: map.ends[endAt] });
+        }
+        at += Math.max(1, word.length);
+      }
+    });
+    ranges.sort(function (a, b) { return a.start - b.start || a.end - b.end; });
+    var merged = [];
+    ranges.forEach(function (range) {
+      var last = merged[merged.length - 1];
+      if (last && range.start <= last.end) last.end = Math.max(last.end, range.end);
+      else merged.push({ start: range.start, end: range.end });
+    });
+    return merged;
+  }
+
+  function makeExcerpt(value, query, maxLength) {
+    value = String(value || '');
+    if (value.length <= maxLength) return value;
+    var matches = matchRanges(value, query);
+    var focus = matches.length ? matches[0].start : 0;
+    var start = Math.max(0, focus - 85);
+    if (start + maxLength > value.length) start = Math.max(0, value.length - maxLength);
+    var end = Math.min(value.length, start + maxLength);
+    return (start ? '…' : '') + value.slice(start, end) + (end < value.length ? '…' : '');
+  }
+
+  function appendHighlighted(node, value, query) {
+    value = String(value || '');
+    var ranges = matchRanges(value, query);
+    if (!ranges.length) { node.textContent = value; return; }
+    var fragment = document.createDocumentFragment(), cursor = 0;
+    ranges.forEach(function (range) {
+      if (range.start > cursor) fragment.appendChild(document.createTextNode(value.slice(cursor, range.start)));
+      var mark = document.createElement('mark');
+      mark.className = 'match';
+      mark.textContent = value.slice(range.start, range.end);
+      fragment.appendChild(mark);
+      cursor = range.end;
+    });
+    if (cursor < value.length) fragment.appendChild(document.createTextNode(value.slice(cursor)));
+    node.replaceChildren(fragment);
   }
 
   function render(items, query) {
@@ -221,13 +421,13 @@
       var article = document.createElement('article');
       article.className = 'result';
       var head = document.createElement('div'); head.className = 'result-head';
-      var title = document.createElement('h2'); title.textContent = item.title;
+      var title = document.createElement('h2'); appendHighlighted(title, item.title, query);
       var tag = document.createElement('span'); tag.className = 'kind'; tag.textContent = item.type;
       head.append(title, tag);
       var excerpt = document.createElement('p'); excerpt.className = 'excerpt';
-      excerpt.textContent = item.text.length > 260 ? item.text.slice(0, 260) + '…' : item.text;
+      appendHighlighted(excerpt, makeExcerpt(item.text, query, 260), query);
       var source = document.createElement('p'); source.className = 'source'; source.textContent = item.source;
-      var link = document.createElement('a'); link.className = 'open'; link.href = item.url; link.textContent = 'فتح القسم';
+      var link = document.createElement('a'); link.className = 'open'; link.href = item.url; link.textContent = 'فتح المحتوى';
       article.append(head, excerpt, source, link);
       resultsBox.appendChild(article);
     });
@@ -250,15 +450,48 @@
     status.textContent = found.length ? 'عدد النتائج: ' + found.length + (found.length > 60 ? ' — عُرضت أول 60 نتيجة.' : '') : 'لم نعثر على نتائج لهذه العبارة.';
   }
 
+  function removeDuplicateSharedAdhkar() {
+    var specificTexts = new Set();
+    records.forEach(function (item) {
+      if (/^أذكار (الصباح|المساء|النوم):/.test(item.title)) {
+        var key = norm(item.text);
+        if (key) specificTexts.add(key);
+      }
+    });
+    var seenShared = new Set();
+    records = records.filter(function (item) {
+      if (item.type !== 'الأذكار' || /^أذكار (الصباح|المساء|النوم):/.test(item.title)) return true;
+      var key = norm(item.text);
+      if (!key || specificTexts.has(key) || seenShared.has(key)) return false;
+      seenShared.add(key);
+      return true;
+    });
+  }
+
   async function init() {
     addSharedData();
     status.textContent = 'جارٍ فهرسة القرآن والأذكار والأحاديث والأدعية والمقالات…';
-    var counts = await Promise.all([loadQuran(), loadDuas(), loadHadiths(), loadArticles()]);
+    var counts = await Promise.all([
+      loadQuran(), loadDuas(), loadHadiths(), loadArticles(), loadMorningAzkar(), loadEveningAzkar(), loadSleepAzkar()
+    ]);
+    removeDuplicateSharedAdhkar();
     ready = true;
-    status.textContent = 'اكتمل تجهيز البحث. عدد المواد المفهرسة: ' + records.length + '.';
+    var missing = [];
+    if (!counts[0]) missing.push('القرآن');
+    if (!counts[1]) missing.push('الأدعية');
+    if (!counts[2]) missing.push('الأحاديث');
+    if (!counts[3]) missing.push('المقالات');
+    if (!counts[4]) missing.push('أذكار الصباح');
+    if (!counts[5]) missing.push('أذكار المساء');
+    if (!counts[6]) missing.push('أذكار النوم');
+    status.textContent = 'اكتمل تجهيز البحث. عدد المواد المفهرسة: ' + records.length + '.' +
+      (missing.length ? ' تعذّر تحميل: ' + missing.join('، ') + '.' : '');
     if (input.value.trim()) search();
     else render([], '');
-    console.info('[ZadSearch] indexed', { quran: counts[0], duas: counts[1], hadiths: counts[2], articles: counts[3], total: records.length });
+    console.info('[ZadSearch] indexed', {
+      quran: counts[0], duas: counts[1], hadiths: counts[2], articles: counts[3],
+      morningAzkar: counts[4], eveningAzkar: counts[5], sleepAzkar: counts[6], total: records.length
+    });
   }
 
   button.addEventListener('click', search);

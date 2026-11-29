@@ -117,18 +117,63 @@
     }
   }
 
+  function readStringField(objectSource, key) {
+    var pattern = new RegExp('(?:^|[,\\s{])' + key + '\\s*:\\s*("(?:\\\\.|[^"\\\\])*")');
+    var match = pattern.exec(objectSource);
+    if (!match) return '';
+    try { return JSON.parse(match[1]); } catch (e) { return ''; }
+  }
+
+  function splitJsObjects(arraySource) {
+    var items = [], depth = 0, quote = '', escaped = false, begin = -1;
+    for (var i = 0; i < arraySource.length; i++) {
+      var ch = arraySource[i];
+      if (quote) {
+        if (escaped) escaped = false;
+        else if (ch === '\\\\') escaped = true;
+        else if (ch === quote) quote = '';
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === '`') { quote = ch; continue; }
+      if (ch === '{') { if (depth === 0) begin = i; depth++; }
+      else if (ch === '}') {
+        depth--;
+        if (depth === 0 && begin >= 0) { items.push(arraySource.slice(begin, i + 1)); begin = -1; }
+      }
+    }
+    return items;
+  }
+
   async function loadHadiths() {
     try {
       var response = await fetch('./nawawi.html');
       if (!response.ok) return 0;
       var html = await response.text();
-      var data = parseLiteral(html, 'var NAWAWI_50 =', '[', ']');
-      if (!Array.isArray(data)) return 0;
-      data.forEach(function (x, i) {
-        add('الأحاديث', x.title || ('الحديث ' + (i + 1)), x.text,
-          (x.source || '') + (x.narrator ? ' — ' + x.narrator : ''), './nawawi.html#hadith-' + (i + 1));
+      var marker = 'var NAWAWI_50 =';
+      var at = html.indexOf(marker);
+      if (at < 0) return 0;
+      var open = html.indexOf('[', at + marker.length), depth = 0, quote = '', escaped = false, close = -1;
+      for (var i = open; i < html.length; i++) {
+        var ch = html[i];
+        if (quote) {
+          if (escaped) escaped = false;
+          else if (ch === '\\\\') escaped = true;
+          else if (ch === quote) quote = '';
+          continue;
+        }
+        if (ch === '"' || ch === "'" || ch === '`') { quote = ch; continue; }
+        if (ch === '[') depth++;
+        else if (ch === ']' && --depth === 0) { close = i; break; }
+      }
+      if (open < 0 || close < 0) return 0;
+      var objects = splitJsObjects(html.slice(open + 1, close));
+      objects.forEach(function (obj, i) {
+        add('الأحاديث', readStringField(obj, 'title') || ('الحديث ' + (i + 1)),
+          readStringField(obj, 'text'),
+          [readStringField(obj, 'source'), readStringField(obj, 'narrator')].filter(Boolean).join(' — '),
+          './nawawi.html#hadith-' + (i + 1));
       });
-      return data.length;
+      return objects.length;
     } catch (e) {
       console.warn('[ZadSearch] Hadith index unavailable', e);
       return 0;
@@ -137,29 +182,26 @@
 
   async function loadArticles() {
     try {
-      var frame = document.createElement('iframe');
-      frame.src = './articles.html';
-      frame.title = 'فهرس المقالات';
-      frame.tabIndex = -1;
-      frame.setAttribute('aria-hidden', 'true');
-      frame.style.cssText = 'position:absolute;width:1px;height:1px;left:-10000px;top:-10000px;border:0';
-      document.body.appendChild(frame);
-      await new Promise(function (resolve) {
-        var done = false;
-        var finish = function () { if (!done) { done = true; resolve(); } };
-        frame.addEventListener('load', finish, { once: true });
-        setTimeout(finish, 9000);
+      var response = await fetch('./articles.html');
+      if (!response.ok) return 0;
+      var html = await response.text();
+      var scripts = html.match(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi) || [];
+      var count = 0;
+      scripts.forEach(function (tag) {
+        var source = tag.replace(/^<script\\b[^>]*>/i, '').replace(/<\\/script>$/i, '');
+        var titlePattern = /title\\s*:\\s*(['"])((?:\\\\.|(?!\\1)[\\s\\S])*?)\\1/g;
+        var bodyPattern = /body\\s*:\\s*`([\\s\\S]*?)`/g;
+        var titles = [], bodies = [], match;
+        while ((match = titlePattern.exec(source))) titles.push(match[2].replace(/\\\\'/g, "'").replace(/\\\\\\\\/g, "\\\\"));
+        while ((match = bodyPattern.exec(source))) bodies.push(match[1].replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim());
+        var n = Math.min(titles.length, bodies.length);
+        for (var i = 0; i < n; i++) {
+          if (!titles[i] || !bodies[i]) continue;
+          add('المقالات', titles[i], bodies[i], 'مقالات زاد عبيدة', './articles.html');
+          count++;
+        }
       });
-      var doc = frame.contentDocument;
-      var cards = doc ? doc.querySelectorAll('.article-card') : [];
-      cards.forEach(function (card) {
-        var title = card.querySelector('h3');
-        var body = card.querySelector('p');
-        if (title) add('المقالات', title.textContent, body ? body.textContent : '',
-          'مقالات زاد عبيدة', './articles.html');
-      });
-      frame.remove();
-      return cards.length;
+      return count;
     } catch (e) {
       console.warn('[ZadSearch] Articles index unavailable', e);
       return 0;

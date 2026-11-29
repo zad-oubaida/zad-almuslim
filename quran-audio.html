@@ -693,7 +693,7 @@ body.light .toast{background:#173d30;color:#fff;}
   async function load() {
     grid.innerHTML = '<div class="msg">جارٍ تحميل القرّاء وصورهم...</div>';
     try {
-      const res = await fetch('https://www.mp3quran.net/api/v3/reciters?language=ar', { cache: 'no-store' });
+      const res = await fetch('https://mp3quran.net/api/v3/reciters?language=ar', { cache: 'no-store' });
       if (!res.ok) throw new Error('Reciters API HTTP ' + res.status);
       const d = await res.json();
       if (!d || !Array.isArray(d.reciters)) throw new Error('Invalid reciters response');

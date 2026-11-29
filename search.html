@@ -11,44 +11,51 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--primary:#0d7a5f;--dark:#095a45;--gold:#f0b429;--bg:#fafaf7;--card:#fff;--text:#202a25;--muted:#69756e;--line:#e4ebe6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tajawal,Arial,sans-serif}
-.top{background:linear-gradient(120deg,#0b6b50,#0d7a5f);color:#fff;padding:18px 16px}
-.top-inner{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem}
-.brand img{width:42px;height:42px;object-fit:contain;border-radius:10px}
-.back{color:#fff;text-decoration:none;border:1px solid #ffffff80;border-radius:30px;padding:8px 14px;font-weight:700}
-main{max-width:900px;margin:28px auto;padding:0 16px 48px}
-h1{font-family:Amiri,serif;font-size:2rem;color:var(--primary);margin:0 0 6px}
-.lead{color:var(--muted);margin:0 0 20px}
-.search-panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 28px #174b3510}
-.search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
-input,select{font:inherit;color:var(--text);background:#fff;border:1px solid #cfdad2;border-radius:12px;padding:12px;min-width:0}
-input:focus,select:focus{outline:2px solid #0d7a5f55;border-color:var(--primary)}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:0 20px;background:var(--primary);color:#fff;font-weight:800}
-.filters{display:flex;gap:9px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.filters label{color:var(--muted);font-size:.92rem}
-#status{margin:18px 2px 10px;color:var(--muted);font-size:.95rem}
-.results{display:grid;gap:12px}
-.result{background:var(--card);border:1px solid var(--line);border-right:4px solid var(--primary);border-radius:14px;padding:14px 16px}
-.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
-.result h2{font-size:1.08rem;margin:0;color:var(--primary)}
-.kind{font-size:.78rem;background:#eaf4ef;color:var(--dark);border-radius:20px;padding:4px 9px;white-space:nowrap}
-.excerpt{line-height:1.9;margin:0 0 7px;overflow-wrap:anywhere}
-.source{font-size:.86rem;color:var(--muted);margin:0 0 8px}
-.open{display:inline-block;color:var(--primary);font-weight:800;text-decoration:none}
-.empty{background:#fff;border:1px dashed #cbd8cf;border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
-@media(max-width:560px){.search-row{grid-template-columns:1fr}.search-row button{height:46px}.top-inner{align-items:flex-start}.back{font-size:.9rem}}
+:root{--bg:#f8f8f3;--sf:#fff;--sf2:#f1f5f1;--mint:#eef4f0;--ink:#1c2b25;--mut:#4a5a52;--ln:#e3e8e1;--pri:#0b6b50;--link:#0b6b50;--hd:#0b4f3b;--gold:#f2c14e;--goldx:#946d00;--gt:#fff6dc;--gl:#f0db9b;--sh:0 10px 30px rgba(11,79,59,.08);--orn:#a9cdbb;--orn2:#e2c875}
+[data-theme=dark]{--bg:#0d1511;--sf:#14211b;--sf2:#101a15;--mint:#1b2b24;--ink:#e8f0ec;--mut:#b4c6bc;--ln:#27382f;--pri:#1f8a6c;--link:#7fdcbc;--hd:#a6ecd3;--goldx:#e6c466;--gt:#2b2511;--gl:#5a4a1b;--sh:0 10px 30px rgba(0,0,0,.35);--orn:#2f6150;--orn2:#7a6527}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17.5px/1.9 Tajawal,Tahoma,sans-serif;padding-top:env(safe-area-inset-top)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
+.w{max-width:1112px;margin:0 auto;padding:0 20px}
+.hd{position:sticky;top:0;z-index:20;background:var(--sf);border-bottom:1px solid var(--ln)}
+.hd .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px;position:relative}
+.br{display:flex;align-items:center;gap:12px}.lg{width:42px;height:42px;border-radius:50%;object-fit:contain;background:var(--pri);padding:2px}
+.br b{display:block;color:var(--link);font:700 1.5rem/1.3 Amiri,serif}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center;font-size:1.2rem}
+.hero{position:relative;overflow:hidden;background:linear-gradient(var(--h1,#ebf3ee),var(--h2,#f9f8f3));text-align:center;padding:52px 0 42px}
+[data-theme=dark] .hero{--h1:#10201a;--h2:#0d1511}
+.hero:before,.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid var(--orn);border-radius:36% 64% 62% 38%;opacity:.25;transform:rotate(35deg);pointer-events:none}
+.hero:before{inset-inline-end:-110px;top:-130px;box-shadow:0 0 0 19px var(--orn),0 0 0 39px var(--orn)}
+.hero:after{inset-inline-start:-130px;bottom:-190px;border-color:var(--orn2);box-shadow:0 0 0 19px var(--orn2)}
+.hero .w{position:relative;z-index:1}.bs{font:400 1.45rem Amiri,serif;color:var(--goldx);margin:0}
+h1,h2{font-family:Amiri,serif;color:var(--hd);margin:0;line-height:1.4}
+h1{font-size:clamp(2.2rem,5vw,3.35rem);margin:5px 0 8px}.lead{max-width:650px;margin:0 auto;color:var(--mut);font-size:1.12rem}
+main{max-width:900px;margin:-8px auto 0;padding:0 20px 56px;position:relative;z-index:2}
+.search-panel{background:var(--sf);border:1px solid var(--ln);border-radius:24px;padding:24px;box-shadow:var(--sh)}
+.search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+input,select{font:inherit;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 15px;min-width:0;width:100%}
+input:focus,select:focus{outline:2px solid rgba(11,107,80,.25);border-color:var(--pri)}
+button.primary{font:inherit;cursor:pointer;border:1px solid var(--pri);border-radius:14px;padding:10px 26px;background:var(--pri);color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(11,107,80,.18)}
+.filters{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}.filters label{color:var(--mut);font-size:.98rem;font-weight:700}.filters select{width:auto;min-width:190px}
+#status{margin:20px 4px 12px;color:var(--mut);font-size:.98rem}
+.results{display:grid;gap:14px}
+.result{background:var(--sf);border:1px solid var(--ln);border-top:3px solid var(--pri);border-radius:20px;padding:18px 20px;box-shadow:var(--sh)}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.result h2{font-size:1.35rem;margin:0;color:var(--link)}
+.kind{font-size:.82rem;background:var(--mint);color:var(--link);border-radius:99px;padding:4px 12px;white-space:nowrap;font-weight:700}
+.excerpt{line-height:2;margin:0 0 8px;overflow-wrap:anywhere;color:var(--ink)}.source{font-size:.9rem;color:var(--mut);margin:0 0 8px}
+.open{display:inline-flex;align-items:center;color:var(--link);font-weight:800;border-bottom:1px solid currentColor}
+.empty{background:var(--sf);border:1px dashed var(--orn);border-radius:20px;padding:26px;text-align:center;color:var(--mut)}
+@media(max-width:600px){.hd .w{height:68px}.hero{padding:38px 0 34px}.search-panel{padding:17px;border-radius:20px}.search-row{grid-template-columns:1fr}.search-row button{height:48px}.filters{align-items:stretch}.filters label{width:100%}.filters select{width:100%}.result{padding:15px;border-radius:17px}.result-head{align-items:flex-start;flex-direction:column;gap:5px}main{padding-inline:14px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-inner">
-<a class="brand" href="./index.html"><img src="./logo-zad-almuslim.webp.png" alt=""><span>زاد عبيدة</span></a>
-<a class="back" href="./quran.html">العودة إلى القرآن</a>
+<header class="hd"><div class="w">
+<a class="br" href="./index.html"><img class="lg" src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة"><span><b>زاد عبيدة</b></span></a>
+<div style="display:flex;align-items:center;gap:10px"><a class="open" href="./quran.html">العودة إلى القرآن</a><button class="ib" id="th" type="button" aria-label="تبديل الوضع الداكن">◐</button></div>
 </div></header>
+<section class="hero"><div class="w"><p class="bs">بسم الله الرحمن الرحيم</p><h1>البحث الشامل</h1><p class="lead">ابحث بكلمة أو عبارة في المحتوى الإسلامي الموجود داخل زاد عبيدة.</p></div></section>
 <main>
-<h1>البحث الشامل</h1>
-<p class="lead">ابحث بكلمة أو عبارة في المحتوى الإسلامي الموجود داخل زاد عبيدة.</p>
 <section class="search-panel" aria-label="أدوات البحث">
 <div class="search-row">
 <input id="query" type="search" placeholder="مثال: الصبر، آية الكرسي، بر الوالدين…" autocomplete="off" aria-label="اكتب كلمة البحث">
@@ -63,6 +70,19 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:0 20px;ba
 <p id="status" aria-live="polite">جارٍ تجهيز فهرس البحث من ملفات الموقع المحلية…</p>
 <section id="results" class="results" aria-live="polite"><div class="empty">سيظهر هنا محتوى البحث.</div></section>
 </main>
+<script>
+(function(){
+var th=document.getElementById('th');
+function updateThemeIcon(){th.textContent=document.documentElement.dataset.theme==='dark'?'☀':'◐'}
+updateThemeIcon();
+th.addEventListener('click',function(){
+var n=document.documentElement.dataset.theme==='dark'?'light':'dark';
+document.documentElement.dataset.theme=n;
+try{localStorage.setItem('zad_theme',n)}catch(e){}
+updateThemeIcon();
+});
+})();
+</script>
 <script src="./assets/data.js"></script>
 <script src="./assets/search.js"></script>
 </body>

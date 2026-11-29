@@ -53,6 +53,8 @@ const CORE_ASSETS = [
   './sahihayn.html',
   './privacy.html',
   './quran.json',
+  './search.html',
+  './assets/search.js',
 
   './assets/style.css',
   './assets/style.css?v=20261128-2',

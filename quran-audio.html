@@ -693,10 +693,27 @@ body.light .toast{background:#173d30;color:#fff;}
   async function load() {
     grid.innerHTML = '<div class="msg">جارٍ تحميل القرّاء وصورهم...</div>';
     try {
-      const res = await fetch('https://mp3quran.net/api/v3/reciters?language=ar', { cache: 'no-store' });
-      if (!res.ok) throw new Error('Reciters API HTTP ' + res.status);
-      const d = await res.json();
-      if (!d || !Array.isArray(d.reciters)) throw new Error('Invalid reciters response');
+      let d = null, lastError = null;
+      for (const endpoint of [
+        'https://www.mp3quran.net/api/v3/reciters?language=ar',
+        'https://mp3quran.net/api/v3/reciters?language=ar'
+      ]) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
+        try {
+          const res = await fetch(endpoint, { cache: 'no-store', signal: controller.signal });
+          if (!res.ok) throw new Error('Reciters API HTTP ' + res.status);
+          const data = await res.json();
+          if (!data || !Array.isArray(data.reciters)) throw new Error('Invalid reciters response');
+          d = data;
+          break;
+        } catch (err) {
+          lastError = err;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      if (!d) throw (lastError || new Error('Reciters API unavailable'));
       const raw = d.reciters;
       resolveApiMoshafs(raw);
 
@@ -902,7 +919,7 @@ body.light .toast{background:#173d30;color:#fff;}
         <button class="pp" type="button">${m.ytOnly ? 'يوتيوب' : '▶ تشغيل'}</button>
       </div>`).join('');
     tl.scrollTop = 0;
-    requestAnimationFrame(arc);
+    scheduleArc();
   }
 
   function arc() {
@@ -924,8 +941,16 @@ body.light .toast{background:#173d30;color:#fff;}
     });
   }
 
-  tl.addEventListener('scroll', () => requestAnimationFrame(arc), { passive: true });
-  addEventListener('resize', () => requestAnimationFrame(arc));
+  let arcFrame = null;
+  function scheduleArc() {
+    if (arcFrame !== null) return;
+    arcFrame = requestAnimationFrame(() => {
+      arcFrame = null;
+      arc();
+    });
+  }
+  tl.addEventListener('scroll', scheduleArc, { passive: true });
+  addEventListener('resize', scheduleArc);
 
   tl.addEventListener('click', e => {
     const row = e.target.closest('.row');
@@ -1130,7 +1155,7 @@ body.light .toast{background:#173d30;color:#fff;}
   $('qaZen').addEventListener('click', e => {
     const activeZen = document.body.classList.toggle('zen');
     e.currentTarget.classList.toggle('on', activeZen);
-    requestAnimationFrame(arc);
+    scheduleArc();
     toast(activeZen ? 'تم تفعيل وضع الخشوع والتركيز' : 'تم الخروج من وضع التركيز');
   });
 

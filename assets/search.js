@@ -450,12 +450,31 @@
     status.textContent = found.length ? 'عدد النتائج: ' + found.length + (found.length > 60 ? ' — عُرضت أول 60 نتيجة.' : '') : 'لم نعثر على نتائج لهذه العبارة.';
   }
 
+  function removeDuplicateSharedAdhkar() {
+    var specificTexts = new Set();
+    records.forEach(function (item) {
+      if (/^أذكار (الصباح|المساء|النوم):/.test(item.title)) {
+        var key = norm(item.text);
+        if (key) specificTexts.add(key);
+      }
+    });
+    var seenShared = new Set();
+    records = records.filter(function (item) {
+      if (item.type !== 'الأذكار' || /^أذكار (الصباح|المساء|النوم):/.test(item.title)) return true;
+      var key = norm(item.text);
+      if (!key || specificTexts.has(key) || seenShared.has(key)) return false;
+      seenShared.add(key);
+      return true;
+    });
+  }
+
   async function init() {
     addSharedData();
     status.textContent = 'جارٍ فهرسة القرآن والأذكار والأحاديث والأدعية والمقالات…';
     var counts = await Promise.all([
       loadQuran(), loadDuas(), loadHadiths(), loadArticles(), loadMorningAzkar(), loadEveningAzkar(), loadSleepAzkar()
     ]);
+    removeDuplicateSharedAdhkar();
     ready = true;
     var missing = [];
     if (!counts[0]) missing.push('القرآن');

@@ -748,6 +748,20 @@ window.ZAD_AZKAR.morning = [
 
   applyFontScale();
   draw();
+
+  function openDhikrHash() {
+    var match = /^#dhikr-(m\d+)$/.exec(location.hash);
+    if (!match) return;
+    var index = D.findIndex(function (item) { return item.id === match[1]; });
+    if (index < 0) return;
+    go(index);
+    setTimeout(function () {
+      var stage = $('stage');
+      if (stage) stage.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }, 80);
+  }
+  window.addEventListener('hashchange', openDhikrHash);
+  openDhikrHash();
 })();
 </script>
 <script src="./assets/mobile-menu.js?v=20261123-2"></script>

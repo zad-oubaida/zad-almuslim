@@ -209,6 +209,17 @@ document.getElementById('year').textContent = new Date().getFullYear();
     });
   });
 
+  // رابط مباشر لذكر النوم عند فتح نتيجة البحث الشامل
+  function goHash() {
+    var match = /^#(dhikr-s\\d+)$/.exec(location.hash);
+    var target = match && document.getElementById(match[1]);
+    if (target) setTimeout(function () {
+      target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }, 100);
+  }
+  window.addEventListener('hashchange', goHash);
+  goHash();
+
   // البحث
   const search = document.getElementById('azkarSearch');
   if(search){

@@ -58,6 +58,7 @@
 
   function addSharedData() {
     if (typeof ADHKAR !== 'undefined' && Array.isArray(ADHKAR)) ADHKAR.forEach(function (x) {
+      if (x.category === 'morning') return;
       add('الأذكار', x.title, x.text, x.ref, './adhkar.html#dhikr-' + x.id);
     });
   }
@@ -92,7 +93,8 @@
       if (!data || !Array.isArray(data.duas)) return 0;
       data.duas.forEach(function (x) {
         var cat = data.cats && data.cats[x.c] ? data.cats[x.c].n : 'الأدعية';
-        add('الأدعية', cat, x.t, x.r + (x.b ? ' — ' + x.b : ''), './duas.html#dua-' + x.id);
+        add('الأدعية', 'دعاء: ' + x.t.slice(0, 70) + (x.t.length > 70 ? '…' : ''), x.t,
+          cat + ' — ' + x.r + (x.b ? ' — ' + x.b : ''), './duas.html#dua-' + x.id);
       });
       return data.duas.length;
     } catch (e) {

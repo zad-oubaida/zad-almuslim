@@ -47,13 +47,42 @@ button.primary{font:inherit;cursor:pointer;border:1px solid var(--pri);border-ra
 .open{display:inline-flex;align-items:center;color:var(--link);font-weight:800;border-bottom:1px solid currentColor}
 .empty{background:var(--sf);border:1px dashed var(--orn);border-radius:20px;padding:26px;text-align:center;color:var(--mut)}
 @media(max-width:600px){.hd .w{height:68px}.hero{padding:38px 0 34px}.search-panel{padding:17px;border-radius:20px}.search-row{grid-template-columns:1fr}.search-row button{height:48px}.filters{align-items:stretch}.filters label{width:100%}.filters select{width:100%}.result{padding:15px;border-radius:17px}.result-head{align-items:flex-start;flex-direction:column;gap:5px}main{padding-inline:14px}}
+
+.site-nav{display:flex;align-items:center;gap:2px;white-space:nowrap}
+.site-nav>a,.site-nav>.dropdown>.dropdown-trigger{padding:6px 8px;border:0;border-radius:10px;background:transparent;color:var(--mut);font:700 .82rem Tajawal,sans-serif;cursor:pointer}
+.site-nav>a:hover,.site-nav>.dropdown>.dropdown-trigger:hover{background:var(--mint);color:var(--link)}
+.site-nav .dropdown{position:relative}
+.site-nav .dropdown-content{display:none;position:absolute;top:100%;inset-inline-start:0;z-index:30;min-width:180px;padding:7px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;box-shadow:var(--sh)}
+.site-nav .dropdown-content a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);font-weight:700}
+.site-nav .dropdown-content a:hover{background:var(--mint);color:var(--link)}
+.site-nav .dropdown:focus-within .dropdown-content,.site-nav .dropdown.open .dropdown-content{display:block}
+@media(hover:hover){.site-nav .dropdown:hover .dropdown-content{display:block}}
+.search-header-tools{display:flex;align-items:center;gap:9px;flex-shrink:0}
+#searchMenuBtn{display:none}
+@media(max-width:1100px){
+ .hd .w{gap:10px}
+ .site-nav{display:none;position:absolute;top:100%;inset-inline:12px;z-index:25;flex-direction:column;align-items:stretch;gap:3px;white-space:normal;padding:10px 14px;background:var(--sf);border:1px solid var(--ln);border-radius:0 0 16px 16px;box-shadow:var(--sh);max-height:calc(100dvh - 76px);overflow-y:auto}
+ .site-nav.open{display:flex}
+ .site-nav>a,.site-nav>.dropdown>.dropdown-trigger{display:block;width:100%;padding:11px 13px;text-align:center;font-size:.95rem}
+ .site-nav .dropdown-content{position:static;box-shadow:none;border:0;background:var(--mint);margin-top:3px}
+ #searchMenuBtn{display:grid}
+ .search-header-tools .open{display:none}
+}
+@media(max-width:600px){.hd .w{height:68px}.search-header-tools{gap:6px}.search-header-tools .ib{width:40px;height:40px}}
+
 </style>
   <meta name="robots" content="noindex,follow">
 </head>
 <body>
 <header class="hd"><div class="w">
 <a class="br" href="./index.html"><img class="lg" src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة"><span><b>زاد عبيدة</b></span></a>
-<div style="display:flex;align-items:center;gap:10px"><a class="open" href="./quran.html">العودة إلى القرآن</a><button class="ib" id="th" type="button" aria-label="تبديل الوضع الداكن">◐</button></div>
+<nav class="site-nav" id="siteNav" aria-label="التنقل الرئيسي">
+  <a href="./index.html">الرئيسية</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><a href="./sahihayn.html">الصحيحان</a>
+  <div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">أذكار المسلم <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html">أذكار الصباح</a><a href="./azkar-evening.html">أذكار المساء</a><a href="./azkar-sleep.html">أذكار النوم</a><a href="./index.html#mine">أذكاري</a></div></div>
+  <div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">زاد المسلم <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></div>
+  <div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">مزيد <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a></div></div>
+</nav>
+<div class="search-header-tools"><button class="ib" id="searchMenuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="siteNav">☰</button><a class="open" href="./quran.html">العودة إلى القرآن</a><button class="ib" id="th" type="button" aria-label="تبديل الوضع الداكن">◐</button></div>
 </div></header>
 <section class="hero"><div class="w"><p class="bs">بسم الله الرحمن الرحيم</p><h1>البحث الشامل</h1><p class="lead">ابحث بكلمة أو عبارة في المحتوى الإسلامي الموجود داخل زاد عبيدة.</p></div></section>
 <main>
@@ -86,5 +115,6 @@ updateThemeIcon();
 </script>
 <script src="./assets/data.js"></script>
 <script src="./assets/search.js?v=20261129-1"></script>
+<script src="./assets/mobile-menu.js?v=20261201-1"></script>
 </body>
 </html>

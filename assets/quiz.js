@@ -66,7 +66,9 @@
     {c:'hadith',q:'من الصحابي الذي روى حديث جبريل المشهور في مراتب الدين؟',a:['أبو هريرة','عمر بن الخطاب','عبد الله بن عمر','أنس بن مالك'],k:1,e:'يرويه عمر بن الخطاب رضي الله عنه، وفيه سؤال جبريل عن الإسلام والإيمان والإحسان.',s:'صحيح مسلم، حديث 8.',id:'a4'},
     {c:'seerah',q:'ما اسم البيعة التي أخذها النبي ﷺ من الصحابة تحت الشجرة؟',a:['بيعة العقبة','بيعة الرضوان','بيعة النساء','بيعة النصرة'],k:1,e:'وقعت بيعة الرضوان في الحديبية، وأثنى الله على أهلها في سورة الفتح.',s:'القرآن الكريم: سورة الفتح، الآية 18.',id:'a5'},
     {c:'seerah',q:'ما الغزوة التي وصف القرآن يومها بأنه «يوم الفرقان»؟',a:['أحد','الخندق','بدر','حنين'],k:2,e:'ورد وصف يوم الفرقان في سياق الحديث عن يوم التقى الجمعان في بدر.',s:'القرآن الكريم: سورة الأنفال، الآية 41؛ كتب السيرة.',id:'a6'},
-    {c:'companions',q:'من الصحابي الذي أشار بحفر الخندق في غزوة الأحزاب وفق المشهور في كتب السيرة؟',a:['سلمان الفارسي','أبو هريرة','بلال بن رباح','زيد بن ثابت'],k:0,e:'تذكر كتب السيرة أن سلمان الفارسي رضي الله عنه أشار بحفر الخندق، وهي خطة دفاعية عُرفت بها الغزوة.',s:'السيرة النبوية لابن هشام؛ زاد المعاد لابن القيم، أحداث غزوة الخندق.',id:'a7'}
+    {c:'companions',q:'من الصحابي الذي أشار بحفر الخندق في غزوة الأحزاب وفق المشهور في كتب السيرة؟',a:['سلمان الفارسي','أبو هريرة','بلال بن رباح','زيد بن ثابت'],k:0,e:'تذكر كتب السيرة أن سلمان الفارسي رضي الله عنه أشار بحفر الخندق، وهي خطة دفاعية عُرفت بها الغزوة.',s:'السيرة النبوية لابن هشام؛ زاد المعاد لابن القيم، أحداث غزوة الخندق.',id:'a7'},
+    {c:'worship',q:'ما الوقت الذي ورد النهي فيه عن الصلاة بعد أداء صلاة العصر؟',a:['حتى تغرب الشمس','حتى يدخل وقت العشاء','حتى منتصف الليل','حتى شروق الشمس'],k:0,e:'ورد النهي عن الصلاة بعد العصر حتى تغرب الشمس، مع وجود تفصيل فقهي في أنواع الصلوات المستثناة.',s:'صحيح البخاري، حديث 586؛ صحيح مسلم، حديث 827.',id:'a8'},
+    {c:'seerah',q:'ما الاسم القرآني الذي اشتهرت به غزوة الخندق؟',a:['غزوة الأحزاب','غزوة بدر','غزوة حنين','غزوة تبوك'],k:0,e:'سميت في القرآن سورة الأحزاب، وورد ذكر اجتماع الأحزاب على المسلمين في الآيات الأولى من السورة.',s:'القرآن الكريم: سورة الأحزاب، الآية 9 وما بعدها؛ كتب السيرة.',id:'a9'}
   ];
 
   var TRUE_FALSE_BANK = [
@@ -259,12 +261,12 @@
         return {key:key,ratio:x.total?x.correct/x.total:1,total:x.total};
       }).filter(function(x){return x.total>0;}).sort(function(a,b){return a.ratio-b.ratio;});
       var weak=rank.length?rank[0].key:cats[Math.floor(Math.random()*cats.length)];
-      state.category=weak;questions=chooseCategory(weak,5);
+      state.category=weak;questions=chooseCategory(weak,1);
     }else if(mode==='truefalse')questions=pick(TRUE_FALSE_BANK,6);
     else if(mode==='verse')questions=pick(VERSE_BANK,5);
     else if(mode==='timeline')questions=[TIMELINE_QUESTION];
     else if(mode==='match')questions=[MATCH_QUESTION];
-    else if(mode==='companion')questions=pick(BANK.filter(function(q){return q.c==='companions';}),5);
+    else if(mode==='companion')questions=pick(difficultyPool(BANK.concat(ADVANCED_BANK)).filter(function(q){return q.c==='companions';}),5);
     else if(mode==='recall')questions=pick(baseBank(),5).map(function(q){var x=mcq(q);x._type='recall';return x;});
     else if(mode==='learning')questions=pick(baseBank(),5);
     else if(mode==='season')questions=pick(SEASONS[category]||SEASONS.ramadan,4);
@@ -386,6 +388,7 @@
     var answer={question:item,selected:selectedText,correct:!!correct,correctText:item._type==='tf'?(item.truth?'صحيح':'خطأ'):item.a?item.a[item.k]:'الترتيب الصحيح'};
     state.answers.push(answer);state.checked=true;
     rememberReview(item,!!correct);
+    persist();
     if(item._type==='timeline'){
       var right=item.events.map(function(x){return x.id;});
       var solution=right.map(function(id){return item.events.filter(function(x){return x.id===id;})[0].text;}).join(' ← ');

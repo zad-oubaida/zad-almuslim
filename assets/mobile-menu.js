@@ -46,8 +46,8 @@
       var dropdown = trigger.closest('.dropdown');
       if (dropdown) {
         var scope = dropdownScope(dropdown);
-        closeDropdowns(scope);
         var open = !dropdown.classList.contains('open');
+        closeDropdowns(scope);
         if (open) {
           dropdown.classList.add('open');
           trigger.setAttribute('aria-expanded', 'true');

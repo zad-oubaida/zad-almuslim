@@ -152,6 +152,7 @@
       var saved=JSON.parse(safeGet(PROFILE_KEY)||'{}');
       Object.keys(p).forEach(function(k){if(saved[k]!==undefined)p[k]=saved[k];});
       if(!p.byCategory||typeof p.byCategory!=='object')p.byCategory={};
+      p.best=Math.max(Number(p.best)||0,Number(safeGet(BEST_KEY))||0);
       ['dailyDates','saved','review','history'].forEach(function(k){if(!Array.isArray(p[k]))p[k]=[];});
     }catch(e){}
     return p;
@@ -228,7 +229,7 @@
   function mcq(q){
     var copy={};
     Object.keys(q).forEach(function(k){copy[k]=q[k];});
-    copy._type='mcq';
+    copy._type=q._type||q.type||'mcq';
     return copy;
   }
   function normalizeQuestion(q){
@@ -492,7 +493,7 @@
     $('nextQuestion').addEventListener('click',nextQuestion);
     $('quitQuiz').addEventListener('click',function(){setScreen('home');});
     $('backToCategories').addEventListener('click',function(){setScreen('home');});
-    $('retryQuiz').addEventListener('click',function(){start(state.mode,state.category,state.challenge?state.questions:null);});
+    $('retryQuiz').addEventListener('click',function(){start(state.mode,state.category,(state.challenge||state.mode==='review'||state.mode==='saved')?state.questions:null);});
     $('saveQuestion').addEventListener('click',function(){
       var q=state.questions[state.index],i=profile.saved.indexOf(q._uid);
       if(i===-1)profile.saved.push(q._uid);else profile.saved.splice(i,1);
@@ -532,10 +533,12 @@
   function renderBadges(){
     var categoriesUsed=Object.keys(profile.byCategory).filter(function(k){return profile.byCategory[k].total>0;}).length;
     var streak=currentStreak();
+    var longest=0,run=0,dates=profile.dailyDates.slice().sort();
+    dates.forEach(function(d,i){run=(i>0&&d===dateShift(dates[i-1],1))?run+1:1;longest=Math.max(longest,run);});
     var badges=[
       {icon:'✦',name:'البداية',hint:'أكمل أول اختبار',earned:profile.runs>=1},
       {icon:'♛',name:'إتقان',hint:'احصل على 100%',earned:profile.history.some(function(x){return x.percent===100;})},
-      {icon:'◆',name:'المثابر',hint:'أكمل تحدي 3 أيام متتالية',earned:streak>=3},
+      {icon:'◆',name:'المثابر',hint:'أكمل تحدي 3 أيام متتالية',earned:longest>=3},
       {icon:'۞',name:'المتنوع',hint:'اختبر المجالات الخمسة',earned:categoriesUsed>=5},
       {icon:'★',name:'المراجع',hint:'أكمل 10 اختبارات',earned:profile.runs>=10},
       {icon:'▣',name:'المهتم',hint:'احفظ 5 أسئلة',earned:profile.saved.length>=5}

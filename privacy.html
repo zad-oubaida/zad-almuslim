@@ -23,13 +23,27 @@
 <style>
 .privacy-main{padding-top:38px;padding-bottom:64px}
 .privacy-card{max-width:900px;margin-inline:auto}
-.privacy-card h3{margin:24px 0 8px;color:var(--ink);font-size:1.15rem}
+.privacy-card h3{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  margin:34px 0 14px;color:var(--ink);font-size:1.25rem;
+  line-height:1.6;text-align:center;
+}
+.privacy-card h3::before,.privacy-card h3::after{
+  content:"";flex:1;max-width:150px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent));
+}
+.privacy-card h3::after{background:linear-gradient(270deg,transparent,var(--accent))}
 .privacy-card p,.privacy-card li{line-height:2.05}
 .privacy-card ul{padding-inline-start:24px;margin:8px 0 18px}
 .privacy-card li{margin:5px 0}
 .privacy-updated{color:var(--text-muted);font-size:.88rem;margin-top:-6px}
 .privacy-contact{display:inline-block;margin-top:8px}
-@media(max-width:600px){.privacy-main{padding-top:24px}.privacy-card{padding:20px 16px}}
+@media(max-width:600px){
+  .privacy-main{padding-top:24px}
+  .privacy-card{padding:20px 16px}
+  .privacy-card h3{gap:9px;margin:28px 0 12px;font-size:1.12rem}
+  .privacy-card h3::before,.privacy-card h3::after{max-width:48px}
+}
 </style>
   <meta property="og:image:alt" content="شعار زاد عبيدة">
   <meta name="twitter:title" content="سياسة الخصوصية — زاد عبيدة">

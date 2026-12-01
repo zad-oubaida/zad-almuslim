@@ -1,12 +1,22 @@
-/* Unified mobile navigation handler. Desktop layout and styles are untouched. */
+/* Unified responsive navigation and dropdown handler. */
 (function () {
   'use strict';
 
   var menus = [
     { button: 'mobileMenuBtn', links: 'navLinks' },
     { button: 'mn', links: 'nv' },
-    { button: 'menu', links: 'links' }
+    { button: 'menu', links: 'links' },
+    { button: 'searchMenuBtn', links: 'siteNav' }
   ];
+
+  function closeDropdowns(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('.dropdown').forEach(function (dropdown) {
+      dropdown.classList.remove('open');
+      var trigger = dropdown.querySelector('.dropdown-trigger');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    });
+  }
 
   function closeAll() {
     menus.forEach(function (item) {
@@ -16,11 +26,45 @@
       links.classList.remove('open');
       button.setAttribute('aria-expanded', 'false');
     });
+    closeDropdowns(document);
+  }
+
+  function dropdownScope(dropdown) {
+    return dropdown.closest('#navLinks') ||
+      dropdown.closest('#nv') ||
+      dropdown.closest('#links') ||
+      dropdown.closest('#siteNav') ||
+      dropdown.closest('.side') ||
+      dropdown.parentElement;
   }
 
   document.addEventListener('click', function (event) {
-    var clickedMenu = null;
+    var trigger = event.target.closest && event.target.closest('.dropdown-trigger');
+    if (trigger) {
+      var dropdown = trigger.closest('.dropdown');
+      if (dropdown) {
+        var scope = dropdownScope(dropdown);
+        closeDropdowns(scope);
+        var open = !dropdown.classList.contains('open');
+        if (open) {
+          dropdown.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+    }
 
+    var dropdownLink = event.target.closest && event.target.closest('.dropdown-content a');
+    if (dropdownLink) {
+      var parentDropdown = dropdownLink.closest('.dropdown');
+      if (parentDropdown) closeDropdowns(parentDropdown);
+    } else if (!(event.target.closest && event.target.closest('.dropdown'))) {
+      closeDropdowns(document);
+    }
+
+    var clickedMenu = null;
     menus.forEach(function (item) {
       if (clickedMenu) return;
       if (event.target.closest && event.target.closest('#' + item.button)) {
@@ -37,9 +81,9 @@
       event.stopPropagation();
       event.stopImmediatePropagation();
 
-      var open = !links.classList.contains('open');
+      var menuOpen = !links.classList.contains('open');
       closeAll();
-      if (open) {
+      if (menuOpen) {
         links.classList.add('open');
         button.setAttribute('aria-expanded', 'true');
       }

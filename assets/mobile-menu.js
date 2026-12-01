@@ -11,7 +11,9 @@
 
   function closeDropdowns(root) {
     if (!root || !root.querySelectorAll) return;
-    root.querySelectorAll('.dropdown').forEach(function (dropdown) {
+    var groups = Array.prototype.slice.call(root.querySelectorAll('.dropdown'));
+    if (root.matches && root.matches('.dropdown')) groups.unshift(root);
+    groups.forEach(function (dropdown) {
       dropdown.classList.remove('open');
       var trigger = dropdown.querySelector('.dropdown-trigger');
       if (trigger) trigger.setAttribute('aria-expanded', 'false');

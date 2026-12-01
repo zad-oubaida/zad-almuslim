@@ -559,6 +559,9 @@
  .quiz-question-tools{display:grid;grid-template-columns:1fr 1fr}
  .quiz-tool-button{width:100%}
 }
+
+.quiz-level-actions button.active{border-color:rgba(231,189,98,.8);background:linear-gradient(135deg,rgba(231,189,98,.22),var(--primary-light));box-shadow:inset 0 0 0 1px rgba(231,189,98,.18);color:var(--ink)}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"مسابقة زاد عبيدة","description":"اختبارات وأسئلة إسلامية تفاعلية موثقة في القرآن والسنة والسيرة والعبادات والصحابة.","url":"https://zad-oubaida.github.io/zad-almuslim/quiz.html","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://zad-oubaida.github.io/zad-almuslim/#website","name":"زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/"}}</script>
 </head>
@@ -643,7 +646,7 @@
     <section class="quiz-features" id="quizFeatures" aria-labelledby="quizFeaturesTitle">
       <div class="quiz-section-head quiz-feature-title">
         <div><h2 id="quizFeaturesTitle">اختر طريقة التعلّم</h2><p>أنماط متنوعة تساعدك على الفهم والتذكر، لا على جمع النقاط فقط.</p></div>
-        <button class="quiz-btn-outline" type="button" id="suggestedQuiz">اقترح لي سؤالًا</button>
+        <button class="quiz-btn-outline" type="button" id="suggestedQuiz">تدريب مخصص لنقاط ضعفك</button>
       </div>
       <div class="quiz-mode-grid">
         <button class="quiz-mode-card" type="button" data-start="truefalse"><span>✓ ✕</span><b>صح أم خطأ؟</b><small>ميّز المعلومة الصحيحة</small></button>
@@ -659,7 +662,7 @@
       <div class="quiz-level-panel">
         <div><b>اختر مستوى الصعوبة</b><small>تُختار الأسئلة من بنك المسابقة الحالي.</small></div>
         <div class="quiz-level-actions">
-          <button type="button" data-difficulty="easy">مبتدئ</button>
+          <button type="button" data-difficulty="all" class="active">جميع المستويات</button><button type="button" data-difficulty="easy">مبتدئ</button>
           <button type="button" data-difficulty="medium">متوسط</button>
           <button type="button" data-difficulty="hard">متقدم</button>
         </div>

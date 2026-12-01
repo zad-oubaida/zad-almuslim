@@ -38,7 +38,8 @@ const CORE_ASSETS = [
   './',
   './index.html',
 
-  './wird.html',\n  './quiz.html',
+  './wird.html',
+  './quiz.html',
   './adhkar.html',
   './azkar-morning.html',
   './azkar-evening.html',
@@ -68,7 +69,9 @@ const CORE_ASSETS = [
   './assets/install-modal.js',
   './assets/mobile-menu.js?v=20261123-2',
   './assets/mobile-menu.js?v=20261128-1',
-  './assets/app.js?v=20261128-3',\n  './assets/quiz.js',\n  './assets/quiz.js?v=20261201-1',
+  './assets/app.js?v=20261128-3',
+  './assets/quiz.js',
+  './assets/quiz.js?v=20261201-1',
 
   './logo-zad-almuslim.webp.png',
   './manifest.json'

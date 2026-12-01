@@ -1,7 +1,7 @@
 'use strict';
 
 /* ============================================================
-   زاد عبيدة — Service Worker (v56)
+   زاد عبيدة — Service Worker (v57)
 
    ما الجديد في v53 (مقارنة بـ v52):
    1) رفع النسخة: يمسح كاش v52 وما قبله عند كل زائر، ومنه نسخ
@@ -13,7 +13,7 @@
    4) صفحة HTML لا تنتظر الشبكة أكثر من ~10 ثوانٍ في أسوأ الحالات.
    ============================================================ */
 
-const VERSION = 'v56';
+const VERSION = 'v57';
 
 const STATIC_CACHE = 'zad-static-' + VERSION;
 const RUNTIME_CACHE = 'zad-runtime-' + VERSION;
@@ -67,7 +67,7 @@ const CORE_ASSETS = [
   './assets/app.js',
   './assets/zad-redesign.js',
   './assets/install-modal.js',
-  './assets/mobile-menu.js?v=20261123-2',
+  './assets/mobile-menu.js?v=20261201-1',
   './assets/mobile-menu.js?v=20261128-1',
   './assets/app.js?v=20261128-3',
   './assets/quiz.js',

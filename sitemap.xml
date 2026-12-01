@@ -90,4 +90,10 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
-  <url>\n    <loc>https://zad-oubaida.github.io/zad-almuslim/quiz.html</loc>\n    <lastmod>2026-12-01</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>
+  <url>
+    <loc>https://zad-oubaida.github.io/zad-almuslim/quiz.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

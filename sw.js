@@ -13,7 +13,7 @@
    4) صفحة HTML لا تنتظر الشبكة أكثر من ~10 ثوانٍ في أسوأ الحالات.
    ============================================================ */
 
-const VERSION = 'v54';
+const VERSION = 'v55';
 
 const STATIC_CACHE = 'zad-static-' + VERSION;
 const RUNTIME_CACHE = 'zad-runtime-' + VERSION;
@@ -38,7 +38,7 @@ const CORE_ASSETS = [
   './',
   './index.html',
 
-  './wird.html',
+  './wird.html',\n  './quiz.html',
   './adhkar.html',
   './azkar-morning.html',
   './azkar-evening.html',
@@ -68,7 +68,7 @@ const CORE_ASSETS = [
   './assets/install-modal.js',
   './assets/mobile-menu.js?v=20261123-2',
   './assets/mobile-menu.js?v=20261128-1',
-  './assets/app.js?v=20261128-3',
+  './assets/app.js?v=20261128-3',\n  './assets/quiz.js',\n  './assets/quiz.js?v=20261201-1',
 
   './logo-zad-almuslim.webp.png',
   './manifest.json'

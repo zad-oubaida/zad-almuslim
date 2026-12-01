@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3c30">
+<meta name="description" content="اختبر معلوماتك الإسلامية في القرآن والسنة والسيرة والعبادات والصحابة عبر مسابقات تعليمية موثقة من زاد عبيدة.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://zad-oubaida.github.io/zad-almuslim/quiz.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="زاد عبيدة">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="مسابقة زاد عبيدة | اختبر معلوماتك الإسلامية">
+<meta property="og:description" content="أسئلة إسلامية تفاعلية في القرآن والسنة والسيرة والعبادات، مع الإجابة والتفسير والمصدر.">
+<meta property="og:url" content="https://zad-oubaida.github.io/zad-almuslim/quiz.html">
+<meta property="og:image" content="https://zad-oubaida.github.io/zad-almuslim/logo-zad-almuslim.webp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مسابقة زاد عبيدة | اختبر معلوماتك الإسلامية">
+<meta name="twitter:description" content="تحديات معرفية إسلامية موثقة، تعلّم واختبر معلوماتك وشارك نتيجتك.">
+<meta name="twitter:image" content="https://zad-oubaida.github.io/zad-almuslim/logo-zad-almuslim.webp.png">
+<title>مسابقة زاد عبيدة | اختبر معلوماتك الإسلامية</title>
+<link rel="icon" type="image/png" href="./logo-zad-almuslim.webp.png">
+<link rel="apple-touch-icon" href="./logo-zad-almuslim.webp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/style.css?v=20261128-3">
+<style>
+:root{--quiz-night:#08251e;--quiz-deep:#0b3c30;--quiz-green:#126b52;--quiz-gold:#e7bd62;--quiz-gold-ink:#80601d}
+.quiz-page{padding-bottom:64px}
+.quiz-hero{position:relative;isolation:isolate;overflow:hidden;margin:22px auto 30px;border-radius:30px;min-height:290px;padding:44px 34px;background:radial-gradient(ellipse at 50% 0%,rgba(37,139,105,.42),transparent 58%),linear-gradient(135deg,#071e19 0%,#0b3c30 55%,#102f27 100%);color:#f5f7ed;box-shadow:0 22px 55px rgba(4,35,27,.22)}
+.quiz-hero:before,.quiz-hero:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(231,189,98,.22);border-radius:50%}
+.quiz-hero:before{width:360px;height:360px;inset-inline-end:-145px;top:-155px;box-shadow:0 0 0 22px rgba(231,189,98,.035),0 0 0 48px rgba(231,189,98,.025),0 0 0 78px rgba(231,189,98,.018)}
+.quiz-hero:after{width:250px;height:250px;inset-inline-start:-105px;bottom:-135px;box-shadow:0 0 0 20px rgba(95,202,159,.05),0 0 0 48px rgba(95,202,159,.025)}
+.quiz-hero-inner{max-width:800px;margin:auto;text-align:center;position:relative;z-index:1}
+.quiz-kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(231,189,98,.45);border-radius:99px;padding:6px 16px;color:#f3d99e;background:rgba(231,189,98,.09);font-size:.88rem;font-weight:800}
+.quiz-kicker .spark{width:7px;height:7px;border-radius:50%;background:#f1cf83;box-shadow:0 0 13px #f1cf83}
+.quiz-hero h1{font:700 clamp(2.4rem,6vw,4.2rem)/1.35 Amiri,serif;color:#fff6de;margin:15px 0 8px;text-shadow:0 8px 35px rgba(0,0,0,.25)}
+.quiz-hero p{color:#d1e5d9;max-width:620px;margin:0 auto;font-size:1.05rem;line-height:2}
+.quiz-hero-meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.quiz-hero-meta span{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.07);color:#e8f1e8;border-radius:12px;padding:7px 13px;font-size:.86rem}
+.quiz-section{max-width:1040px;margin:0 auto}
+.quiz-section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 18px}
+.quiz-section-head h2{color:var(--ink);font:700 1.9rem Amiri,serif}
+.quiz-section-head p{color:var(--text-muted);margin-top:3px;font-size:.92rem}
+.quiz-record{color:var(--text-muted);font-size:.88rem;border:1px solid var(--line);border-radius:99px;padding:7px 13px;white-space:nowrap}
+.quiz-record b{color:var(--ink)}
+.quiz-featured{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(230px,.8fr);gap:16px;margin-bottom:24px}
+.quiz-daily{position:relative;overflow:hidden;min-height:190px;border-radius:24px;padding:25px 26px;color:#fff;background:linear-gradient(115deg,#0b5945,#0d7a5f 65%,#154f3d);box-shadow:0 14px 32px rgba(11,90,69,.18)}
+.quiz-daily:after{content:"۞";position:absolute;inset-inline-end:8px;bottom:-62px;color:rgba(255,255,255,.08);font:220px/1 Amiri;pointer-events:none}
+.quiz-daily>*{position:relative;z-index:1}
+.quiz-daily .eyebrow{color:#f4d995;font-size:.85rem;font-weight:800}
+.quiz-daily h3{color:#fff7e6;font:700 2rem Amiri,serif;margin:6px 0}
+.quiz-daily p{color:#d9eee5;max-width:460px;font-size:.95rem;margin-bottom:18px}
+.quiz-btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:11px 20px;background:linear-gradient(135deg,#f2d58f,#e0b958);color:#2a210e;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,.15);transition:transform .2s,filter .2s}
+.quiz-btn-gold:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.quiz-overall{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow)}
+.quiz-overall .mini-label{color:var(--text-muted);font-size:.85rem;font-weight:700}
+.quiz-overall strong{font:700 2.55rem Amiri,serif;color:var(--ink);line-height:1.2;margin:5px 0}
+.quiz-overall p{color:var(--text-muted);font-size:.9rem}
+.quiz-categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.quiz-category{position:relative;text-align:right;min-height:150px;border:1px solid var(--line);border-radius:20px;padding:17px 15px;background:var(--card);color:var(--text);display:flex;flex-direction:column;align-items:flex-start;gap:6px;box-shadow:var(--shadow);cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s}
+.quiz-category:hover{transform:translateY(-5px);border-color:rgba(231,189,98,.72);box-shadow:var(--shadow-lg)}
+.quiz-category .cat-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--primary-light);color:var(--ink);margin-bottom:5px}
+.quiz-category .cat-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.quiz-category b{font-size:1rem;color:var(--ink)}
+.quiz-category small{color:var(--text-muted);font-size:.78rem}
+.quiz-category .cat-arrow{position:absolute;inset-inline-end:14px;top:18px;color:var(--accent);font-size:1.2rem}
+.quiz-all{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px dashed rgba(13,122,95,.35);background:var(--primary-light);border-radius:18px;padding:15px 18px;margin-top:14px}
+.quiz-all p{font-weight:800;color:var(--ink)}
+.quiz-all small{display:block;color:var(--text-muted);font-weight:500}
+.quiz-btn-outline{border:1px solid var(--ink);color:var(--ink);border-radius:11px;padding:9px 16px;font-weight:800;white-space:nowrap;transition:background .2s,color .2s}
+.quiz-btn-outline:hover{background:var(--primary);color:#fff}
+.quiz-play,.quiz-result{max-width:900px;margin:0 auto}
+.quiz-play-card,.quiz-result-card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-lg);overflow:hidden}
+.quiz-play-top{padding:18px 24px 15px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--primary-light),transparent)}
+.quiz-play-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+.quiz-topic{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:5px 12px;background:var(--card);color:var(--ink);font-size:.85rem;font-weight:800;border:1px solid var(--line)}
+.quiz-counter{color:var(--text-muted);font-size:.88rem;font-weight:800}
+.quiz-progress{height:8px;border-radius:99px;overflow:hidden;background:var(--line)}
+.quiz-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#0d7a5f,#e2b855);border-radius:99px;transition:width .35s ease}
+.quiz-play-body{padding:26px}
+.quiz-question{font:700 clamp(1.45rem,3vw,2rem)/1.7 Amiri,serif;color:var(--ink);margin:0 0 22px}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quiz-option{display:flex;align-items:center;gap:12px;text-align:right;width:100%;min-height:68px;padding:12px 15px;border:1px solid var(--line);border-radius:15px;background:var(--bg);color:var(--text);font-weight:700;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.quiz-option:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}
+.quiz-option[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-light);box-shadow:0 0 0 2px rgba(13,122,95,.08)}
+.quiz-option:disabled{cursor:default}
+.quiz-option .option-letter{width:34px;height:34px;flex:none;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-weight:900}
+.quiz-option.is-correct{border-color:#299b6e;background:rgba(41,155,110,.1)}
+.quiz-option.is-wrong{border-color:#d45c5c;background:rgba(212,92,92,.08)}
+.quiz-option.is-correct .option-letter{background:#168458;color:#fff;border-color:#168458}
+.quiz-option.is-wrong .option-letter{background:#c34d4d;color:#fff;border-color:#c34d4d}
+.quiz-feedback{display:none;margin-top:18px;border-radius:16px;padding:16px 18px;border:1px solid var(--line);background:var(--bg)}
+.quiz-feedback.show{display:block;animation:quizReveal .25s ease}
+.quiz-feedback-title{font-weight:900;margin-bottom:4px}
+.quiz-feedback.good .quiz-feedback-title{color:#168458}
+.quiz-feedback.bad .quiz-feedback-title{color:#c34d4d}
+.quiz-explanation{color:var(--text);font-size:.95rem}
+.quiz-source{margin-top:8px;color:var(--text-muted);font-size:.82rem}
+.quiz-play-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.quiz-btn-primary{border:0;border-radius:12px;padding:11px 22px;background:var(--primary);color:#fff;font-weight:900;box-shadow:0 6px 18px rgba(13,122,95,.2);transition:transform .2s,background .2s}
+.quiz-btn-primary:hover:not(:disabled){transform:translateY(-2px);background:var(--primary-dark)}
+.quiz-btn-primary:disabled{opacity:.42;cursor:not-allowed}
+.quiz-btn-quiet{color:var(--text-muted);font-weight:800;padding:9px 5px}
+.quiz-btn-quiet:hover{color:var(--ink)}
+.quiz-result-card{padding:28px}
+.quiz-result-head{text-align:center;padding:8px 10px 23px}
+.quiz-result-seal{width:88px;height:88px;border-radius:50%;margin:0 auto 13px;display:grid;place-items:center;border:1px solid rgba(231,189,98,.6);background:radial-gradient(circle,#fff3d2 0%,#e7bd62 74%,#c59b43 100%);color:#403013;font:700 2.7rem Amiri,serif;box-shadow:0 0 0 8px rgba(231,189,98,.11),0 12px 30px rgba(120,86,25,.16)}
+.quiz-result-head h2{color:var(--ink);font:700 2.1rem Amiri,serif}
+.quiz-result-head p{color:var(--text-muted);margin-top:4px}
+.quiz-score{font:700 clamp(3.5rem,10vw,5.6rem)/1.2 Amiri,serif;color:var(--ink);margin:12px 0 0;direction:ltr}
+.quiz-score small{font:700 1.2rem Tajawal,sans-serif;color:var(--text-muted)}
+.quiz-result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 auto 22px;max-width:590px}
+.quiz-result-stats div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.quiz-result-stats b{display:block;color:var(--ink);font-size:1.35rem}
+.quiz-result-stats span{color:var(--text-muted);font-size:.8rem}
+.quiz-review{border-top:1px solid var(--line);padding-top:20px}
+.quiz-review h3{font:700 1.45rem Amiri,serif;color:var(--ink);margin-bottom:12px}
+.quiz-review-item{padding:13px 0;border-bottom:1px solid var(--line)}
+.quiz-review-item:last-child{border-bottom:0}
+.quiz-review-item b{display:block;color:var(--ink);margin-bottom:5px}
+.quiz-review-item p{font-size:.88rem;color:var(--text-muted)}
+.quiz-review-item .review-ok{color:#168458;font-weight:800}
+.quiz-review-item .review-no{color:#c34d4d;font-weight:800}
+.quiz-result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.quiz-note{max-width:900px;margin:26px auto 0;border:1px solid var(--line);border-radius:18px;padding:17px 20px;color:var(--text-muted);background:var(--card);font-size:.9rem}
+.quiz-note b{color:var(--ink)}
+.quiz-page [hidden]{display:none!important}
+@keyframes quizReveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:980px){.quiz-categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.quiz-hero{padding:34px 19px;min-height:260px;border-radius:23px;margin-top:14px}.quiz-hero h1{font-size:2.5rem}.quiz-featured{grid-template-columns:1fr}.quiz-overall{min-height:120px}.quiz-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-category{min-height:140px}.quiz-play-body{padding:19px}.quiz-options{grid-template-columns:1fr}.quiz-question{font-size:1.45rem}.quiz-section-head{align-items:flex-start;flex-direction:column}.quiz-play-top{padding:16px 18px}.quiz-result-card{padding:20px 16px}}
+@media(max-width:420px){.quiz-all{align-items:stretch;flex-direction:column}.quiz-btn-outline{width:100%}.quiz-hero-meta{gap:7px}.quiz-hero-meta span{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.quiz-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"مسابقة زاد عبيدة","description":"اختبارات وأسئلة إسلامية تفاعلية موثقة في القرآن والسنة والسيرة والعبادات والصحابة.","url":"https://zad-oubaida.github.io/zad-almuslim/quiz.html","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://zad-oubaida.github.io/zad-almuslim/#website","name":"زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+<nav class="navbar">
+  <div class="wrap nav-inner">
+    <a href="./index.html" class="brand" aria-label="زاد عبيدة"><img src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة"><span>زاد عبيدة</span></a>
+    <div class="nav-links standard-nav" id="navLinks">
+      <a href="./index.html">الرئيسية</a>
+      <a href="./adhkar.html">الأذكار</a>
+      <a href="./quran.html">القرآن</a>
+      <a href="./quran-audio.html">الاستماع</a>
+      <a href="./nawawi.html">الأحاديث</a>
+      <a href="./duas.html">الأدعية</a>
+      <a href="./articles.html">المقالات</a>
+      <a href="./quiz.html" class="active" aria-current="page">المسابقة</a>
+      <a href="./wird.html">وردك اليومي</a>
+      <a href="./sahihayn.html">الصحيحان</a>
+      <a href="./about.html">عن الموقع</a>
+      <a href="./opinions.html">آراؤكم</a>
+      <div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true">أذكار المسلم <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html">أذكار الصباح</a><a href="./azkar-evening.html">أذكار المساء</a><a href="./azkar-sleep.html">أذكار النوم</a></div></div>
+    </div>
+    <div class="nav-tools"><button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل الوضع">◐</button><button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">☰</button></div>
+  </div>
+</nav>
+
+<main class="wrap quiz-page" id="main">
+  <section class="quiz-hero">
+    <div class="quiz-hero-inner">
+      <span class="quiz-kicker"><i class="spark"></i> معرفة نافعة · تحديات موثقة</span>
+      <h1>مسابقة زاد عبيدة</h1>
+      <p>اختبر معلوماتك الإسلامية، واكتشف ما تعرفه وما يمكنك تعلّمه. كل إجابة معها توضيح ومصدر لتخرج بفائدة، لا بمجرد نتيجة.</p>
+      <div class="quiz-hero-meta"><span>٥ مجالات معرفية</span><span>أسئلة مع المصادر</span><span>مجانية للجميع</span></div>
+    </div>
+  </section>
+
+  <section class="quiz-section" id="quizHome" aria-labelledby="quizChooseTitle">
+    <div class="quiz-section-head">
+      <div><h2 id="quizChooseTitle">اختر مجال التحدي</h2><p>ابدأ بتحدي اليوم أو اختر المجال الذي تريد مراجعته.</p></div>
+      <div class="quiz-record">أفضل نتيجة: <b id="bestScore">—</b></div>
+    </div>
+
+    <div class="quiz-featured">
+      <article class="quiz-daily">
+        <span class="eyebrow">تحدي اليوم · يتجدد يوميًا</span>
+        <h3>خمس محطات من المعرفة</h3>
+        <p>خمسة أسئلة مختارة من مجالات مختلفة. أجب بهدوء، وتعرّف على الدليل بعد كل إجابة.</p>
+        <button class="quiz-btn-gold" type="button" data-start="daily">ابدأ تحدي اليوم <span aria-hidden="true">←</span></button>
+      </article>
+      <article class="quiz-overall">
+        <span class="mini-label">اختبار شامل</span>
+        <strong>10 أسئلة متنوعة</strong>
+        <p>جولة أوسع في القرآن والسنة والسيرة والعبادات وسير الصحابة.</p>
+        <button class="quiz-btn-outline" type="button" data-start="all" style="margin-top:14px;align-self:flex-start">ابدأ الاختبار الشامل</button>
+      </article>
+    </div>
+
+    <div class="quiz-categories">
+      <button class="quiz-category" type="button" data-category="quran">
+        <span class="cat-arrow" aria-hidden="true">↗</span><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/></svg></span>
+        <b>القرآن الكريم</b><small>سور وآيات وعلوم القرآن</small>
+      </button>
+      <button class="quiz-category" type="button" data-category="hadith">
+        <span class="cat-arrow" aria-hidden="true">↗</span><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21z"/><path d="M5 4.5v16M9 7h7M9 11h8M9 15h5"/></svg></span>
+        <b>السنة النبوية</b><small>أحاديث ومعانٍ ثابتة</small>
+      </button>
+      <button class="quiz-category" type="button" data-category="seerah">
+        <span class="cat-arrow" aria-hidden="true">↗</span><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M8 10h.01M16 10h.01"/></svg></span>
+        <b>السيرة النبوية</b><small>محطات من حياة الرسول ﷺ</small>
+      </button>
+      <button class="quiz-category" type="button" data-category="worship">
+        <span class="cat-arrow" aria-hidden="true">↗</span><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M5.6 6.6l2.1 2.1M3 13h3M18 13h3M16.3 8.7l2.1-2.1"/><path d="M6 19h12M8 16a4 4 0 1 1 8 0v3H8z"/></svg></span>
+        <b>العبادات</b><small>الصلاة والصيام والطهارة</small>
+      </button>
+      <button class="quiz-category" type="button" data-category="companions">
+        <span class="cat-arrow" aria-hidden="true">↗</span><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1.5A5.5 5.5 0 0 1 8.5 13h1A5.5 5.5 0 0 1 15 18.5V20M16 5.5a3 3 0 0 1 0 5.8M17 14h.5a3.5 3.5 0 0 1 3.5 3.5V20"/></svg></span>
+        <b>الصحابة</b><small>سير ومواقف من جيل الصحابة</small>
+      </button>
+    </div>
+    <div class="quiz-all"><p>تريد التركيز على مجال واحد؟<small>كل مجال يحتوي على مجموعة أسئلة مستقلة.</small></p><button class="quiz-btn-outline" type="button" data-start="all">جولة متنوعة من كل المجالات</button></div>
+  </section>
+
+  <section class="quiz-play" id="quizPlay" hidden aria-live="polite">
+    <div class="quiz-play-card">
+      <div class="quiz-play-top">
+        <div class="quiz-play-tools"><span class="quiz-topic" id="questionCategory">القرآن الكريم</span><span class="quiz-counter" id="questionCounter">السؤال 1 من 5</span></div>
+        <div class="quiz-progress" role="progressbar" aria-label="تقدم الاختبار" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><div class="quiz-progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="quiz-play-body">
+        <h2 class="quiz-question" id="questionText">نص السؤال يظهر هنا</h2>
+        <div class="quiz-options" id="answerOptions"></div>
+        <div class="quiz-feedback" id="answerFeedback" role="status" aria-live="polite">
+          <div class="quiz-feedback-title" id="feedbackTitle"></div>
+          <p class="quiz-explanation" id="feedbackExplanation"></p>
+          <p class="quiz-source" id="feedbackSource"></p>
+        </div>
+        <div class="quiz-play-actions">
+          <button class="quiz-btn-quiet" id="quitQuiz" type="button">العودة إلى المجالات</button>
+          <button class="quiz-btn-primary" id="checkAnswer" type="button" disabled>تحقق من الإجابة</button>
+          <button class="quiz-btn-primary" id="nextQuestion" type="button" hidden>السؤال التالي</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quiz-result" id="quizResult" hidden>
+    <div class="quiz-result-card">
+      <div class="quiz-result-head">
+        <div class="quiz-result-seal" aria-hidden="true">۞</div>
+        <h2 id="resultHeading">أحسنت المحاولة!</h2>
+        <p id="resultMessage">كل إجابة فرصة لمعرفة جديدة.</p>
+        <div class="quiz-score" id="resultScore">0<small> / 5</small></div>
+      </div>
+      <div class="quiz-result-stats">
+        <div><b id="correctCount">0</b><span>إجابات صحيحة</span></div>
+        <div><b id="wrongCount">0</b><span>تحتاج إلى مراجعة</span></div>
+        <div><b id="resultPercent">0%</b><span>نسبة الإنجاز</span></div>
+      </div>
+      <div class="quiz-review">
+        <h3>مراجعة إجاباتك</h3>
+        <div id="reviewList"></div>
+      </div>
+      <div class="quiz-result-actions">
+        <button class="quiz-btn-primary" id="retryQuiz" type="button">إعادة الاختبار</button>
+        <button class="quiz-btn-outline" id="shareResult" type="button">مشاركة نتيجتي</button>
+        <button class="quiz-btn-quiet" id="backToCategories" type="button">اختيار مجال آخر</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="quiz-note">
+    <b>منهج المسابقة:</b> نحرص على أن تكون الأسئلة التعليمية واضحة، وأن يُذكر مصدر المعلومة أو الحديث بجانب الإجابة. هذه المسابقة للتعلّم والمراجعة العامة، وليست بديلًا عن سؤال أهل العلم في المسائل الشرعية.
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div><h4>زاد عبيدة</h4><p>زادٌ لقلبك، ومعرفةٌ نثق بمصدرها.</p></div>
+      <div><h4>روابط سريعة</h4><p><a href="./index.html">الرئيسية</a><br><a href="./nawawi.html">الأحاديث</a><br><a href="./articles.html">المقالات</a><br><a href="./quiz.html">المسابقة</a></p></div>
+      <div><h4>عن الموقع</h4><p><a href="./about.html">عن زاد عبيدة</a><br><a href="./privacy.html">سياسة الخصوصية</a></p></div>
+      <div><h4>تواصل</h4><p><a href="mailto:zadoubaida@gmail.com">البريد الإلكتروني</a><br><a href="https://www.instagram.com/zad_oubaida/" target="_blank" rel="noopener noreferrer">إنستغرام</a></p></div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> زاد عبيدة — نخبة من الشباب يترأسهم عبيدة</div>
+  </div>
+</footer>
+<script src="./assets/app.js?v=20261128-3"></script>
+<script src="./assets/mobile-menu.js?v=20261123-2"></script>
+<script src="./assets/quiz.js?v=20261201-1"></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

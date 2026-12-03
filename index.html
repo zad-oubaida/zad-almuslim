@@ -167,6 +167,7 @@ h1,h2,h3,.sub{text-wrap:balance}
 .pt-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0 0 14px}
 .pt-search input{min-width:0;width:100%;height:44px;padding:8px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf2);color:var(--ink);font:inherit}
 .pt-search input:focus{outline:2px solid var(--link);outline-offset:2px}
+.pt-search-choice{width:100%;min-height:44px;margin:-6px 0 12px;padding:8px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf2);color:var(--ink);font:inherit}
 @media(max-width:520px){.pt-search{grid-template-columns:1fr}.pt-search button{width:100%}}
 .de button.x{width:32px;height:32px;font-size:1.3rem}
 
@@ -480,6 +481,7 @@ footer{background:linear-gradient(145deg,#0b4c4e,#062b2e);margin-top:72px}
       <div class="cta" id="algeriaTools"><button class="btn s" id="locBtn" type="button"><svg class="i"><use href="#pin"/></svg>تحديد موقعي بدقة</button></div>
       <div class="pt-search"><input id="citySearch" type="search" list="algeriaCities" placeholder="ابحث عن مدينتك الجزائرية…" autocomplete="off" aria-label="ابحث عن مدينة أو دولة"><datalist id="algeriaCities"></datalist><button class="btn s" id="citySearchBtn" type="button">بحث</button></div>
       <p class="dt" id="prayerSearchHint" aria-live="polite">اختر مدينة من الجزائر أو حدّد موقعك.</p>
+      <select id="worldPlaceChoices" class="pt-search-choice" aria-label="اختر المدينة والدولة" hidden><option value="">اختر نتيجة البحث…</option></select>
       <p class="dt" id="pdLocation">الجزائر العاصمة</p>
       <div class="date-pair" id="pd" aria-live="polite">
         <div><span>التاريخ الميلادي</span><strong id="pdGregorian">--</strong></div>
@@ -708,25 +710,52 @@ $('#citySearchBtn').onclick=searchCity;$('#citySearch').addEventListener('keydow
   $('#algeriaMode').setAttribute('aria-pressed',String(alg));$('#worldMode').setAttribute('aria-pressed',String(!alg));
   $('#algeriaTools').hidden=!alg;$('#citySearch').value='';
   if(alg){$('#citySearch').setAttribute('list','algeriaCities');$('#citySearch').placeholder='ابحث عن مدينتك الجزائرية…';$('#prayerSearchHint').textContent='اختر مدينة من الجزائر أو حدّد موقعك.'}
-  else{$('#citySearch').removeAttribute('list');$('#citySearch').placeholder='اكتب المدينة، الدولة (مثال: Madrid, Spain)';$('#prayerSearchHint').textContent='اكتب اسم المدينة واسم الدولة، مثل: Madrid, Spain.'}
+  else{$('#citySearch').removeAttribute('list');$('#citySearch').placeholder='اكتب المدينة والدولة أو المدينة فقط، بالعربية أو الإنجليزية';$('#citySearch').setAttribute('lang','ar');$('#prayerSearchHint').textContent='يدعم أسماء المدن والدول بالعربية والإنجليزية. مثال: مكة، السعودية أو باريس، فرنسا.';$('#worldPlaceChoices').hidden=true;$('#worldPlaceChoices').innerHTML='<option value="">اختر نتيجة البحث…</option>'}
  }
  $('#algeriaMode').onclick=function(){selectPrayerMode('algeria')};
  $('#worldMode').onclick=function(){selectPrayerMode('world')};
- function searchWorld(){
-  var q=$('#citySearch').value.trim(),parts=q.split(',');
-  if(parts.length<2||!parts[0].trim()||!parts.slice(1).join(',').trim()){toast('اكتب المدينة ثم فاصلة ثم الدولة، مثال: Madrid, Spain');return}
-  var city=parts[0].trim(),country=parts.slice(1).join(',').trim();
-  $('#citySearchBtn').disabled=true;$('#prayerSearchHint').textContent='جارٍ جلب مواقيت الصلاة…';
-  var url='https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country)+'&method=3';
+ var worldResults=[];
+ function normPlace(v){return String(v||'').toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ـ]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+ function localDateString(zone){var a=new Intl.DateTimeFormat('en-GB',{timeZone:zone,day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date()),v={};a.forEach(function(x){if(x.type==='day'||x.type==='month'||x.type==='year')v[x.type]=x.value});return v.day+'-'+v.month+'-'+v.year}
+ function loadWorldPlace(place){
+  if(!place||!isFinite(Number(place.latitude))||!isFinite(Number(place.longitude)))return toast('بيانات المدينة غير صالحة');
+  $('#citySearchBtn').disabled=true;$('#prayerSearchHint').textContent='جارٍ حساب مواقيت الصلاة حسب إحداثيات المدينة…';
+  var zone=place.timezone;
+  if(!zone){$('#citySearchBtn').disabled=false;return toast('لم تتوفر المنطقة الزمنية لهذه المدينة.')}
+  var date=localDateString(zone),url='https://api.aladhan.com/v1/timings/'+date+'?latitude='+encodeURIComponent(place.latitude)+'&longitude='+encodeURIComponent(place.longitude)+'&method=3';
   gj(url,15000).then(function(j){
-   if(!j||j.code!==200||!j.data||!j.data.timings||!j.data.meta||!j.data.meta.timezone)throw new Error('no-data');
-   var t=j.data.timings,zone=j.data.meta.timezone,d={t:{Fajr:t.Fajr,Sunrise:t.Sunrise,Dhuhr:t.Dhuhr,Asr:t.Asr,Maghrib:t.Maghrib,Isha:t.Isha},tz:zone,date:ds(zone)};
-   reload=function(){searchWorld()};use(d,city+'، '+country+' · '+zone);
-   ls.set('zad_world_location',JSON.stringify({city:city,country:country}));
-   $('#prayerSearchHint').textContent='طريقة الحساب: رابطة العالم الإسلامي. قد تختلف المواقيت قليلًا حسب الجهة المحلية.';
-   toast('تم عرض مواقيت '+city);
-  }).catch(function(){$('#prayerSearchHint').textContent='تعذّر جلب المواقيت. تحقق من اسم المدينة والدولة واتصال الإنترنت.';toast('لم نعثر على المدينة أو تعذّر الاتصال بالخدمة')}).then(function(){$('#citySearchBtn').disabled=false});
+   if(!j||j.code!==200||!j.data||!j.data.timings)throw new Error('no-data');
+   var t=j.data.timings,apiZone=j.data.meta&&j.data.meta.timezone||zone;
+   var d={t:{Fajr:t.Fajr,Sunrise:t.Sunrise,Dhuhr:t.Dhuhr,Asr:t.Asr,Maghrib:t.Maghrib,Isha:t.Isha},tz:apiZone,date:ds(apiZone)};
+   var city=place.name||place.city||'',country=place.country||'';
+   use(d,[city,country].filter(Boolean).join('، ')+' · '+apiZone);
+   var saved={name:city,country:country,latitude:place.latitude,longitude:place.longitude,timezone:apiZone};
+   ls.set('zad_world_location',JSON.stringify(saved));
+   reload=function(){loadWorldPlace(saved)};
+   $('#prayerSearchHint').textContent='طريقة الحساب: رابطة العالم الإسلامي. قد تختلف المواقيت قليلًا عن تقويم المسجد أو الجهة المحلية.';
+   toast('تم تحديث مواقيت '+city);
+  }).catch(function(){$('#prayerSearchHint').textContent='تعذّر جلب المواقيت لهذه المدينة. تحقق من اتصال الإنترنت ثم أعد المحاولة.';toast('تعذّر جلب مواقيت الصلاة')}).then(function(){$('#citySearchBtn').disabled=false});
  }
+ function searchWorld(){
+  var q=$('#citySearch').value.trim(),parts=q.split(/[،,]/),city=parts[0].trim(),country=parts.slice(1).join(' ').trim();
+  if(!city)return toast('اكتب اسم المدينة أولًا');
+  $('#citySearchBtn').disabled=true;$('#worldPlaceChoices').hidden=true;$('#prayerSearchHint').textContent='جارٍ البحث عن المدينة في العالم…';
+  var url='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=10&language=ar&format=json';
+  gj(url,15000).then(function(j){
+   var results=j&&Array.isArray(j.results)?j.results:[];
+   if(country){
+    var wanted=normPlace(country),matched=results.filter(function(x){return normPlace(x.country).indexOf(wanted)>=0||wanted.indexOf(normPlace(x.country))>=0||normPlace(x.country_code)===wanted});
+    if(matched.length)results=matched;
+   }
+   if(!results.length)throw new Error('not-found');
+   worldResults=results.map(function(x){return{name:x.name,country:x.country,admin1:x.admin1,latitude:x.latitude,longitude:x.longitude,timezone:x.timezone}});
+   if(worldResults.length===1){loadWorldPlace(worldResults[0]);return}
+   var sel=$('#worldPlaceChoices');sel.innerHTML='<option value="">اختر المدينة الصحيحة من النتائج…</option>';
+   worldResults.forEach(function(x,i){var o=document.createElement('option');o.value=String(i);o.textContent=[x.name,x.admin1,x.country].filter(Boolean).join(' — ');sel.appendChild(o)});
+   sel.hidden=false;$('#prayerSearchHint').textContent='وجدنا عدة نتائج. اختر المدينة والدولة الصحيحتين من القائمة.';
+  }).catch(function(){$('#prayerSearchHint').textContent='لم نعثر على المدينة. جرّب كتابة اسمها مع الدولة، أو تحقق من الإملاء.';toast('لم نعثر على المدينة المطلوبة')}).then(function(){$('#citySearchBtn').disabled=false});
+ }
+ $('#worldPlaceChoices').addEventListener('change',function(){var i=Number(this.value);if(this.value!==''&&worldResults[i])loadWorldPlace(worldResults[i])});
  var searchCityAlgeria=searchCity;
  searchCity=function(){if(prayerMode==='world')searchWorld();else searchCityAlgeria()};
 

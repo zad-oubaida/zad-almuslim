@@ -400,6 +400,54 @@ footer{background:linear-gradient(145deg,#0b4c4e,#062b2e);margin-top:72px}
  .card,.gt a,.btn,.ib{transition:none!important}
 }
 
+
+/* Motion refinement — subtle, GPU-friendly homepage animation */
+@keyframes zadOrnamentDrift{
+ 0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+ 50%{transform:translate3d(0,-13px,0) rotate(3deg)}
+}
+@keyframes zadHeroAura{
+ 0%,100%{opacity:.48;transform:scale(.96)}
+ 50%{opacity:.9;transform:scale(1.04)}
+}
+@keyframes zadSoftFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-5px)}
+}
+@keyframes zadGlowSweep{
+ 0%,100%{box-shadow:0 10px 24px rgba(22,126,128,.16)}
+ 50%{box-shadow:0 15px 34px rgba(22,126,128,.30)}
+}
+.hero{isolation:isolate}
+.hero:after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:min(68vw,700px);height:min(68vw,700px);border-radius:50%;
+ left:50%;top:50%;transform:translate(-50%,-50%);
+ background:radial-gradient(circle,rgba(141,220,221,.23),transparent 68%);
+ animation:zadHeroAura 9s ease-in-out infinite
+}
+[data-theme=dark] .hero:after{background:radial-gradient(circle,rgba(57,169,168,.19),transparent 68%)}
+.orn{transform-origin:center;will-change:transform}
+.o1{animation:zadOrnamentDrift 22s ease-in-out infinite}
+.o2{animation:zadOrnamentDrift 28s ease-in-out -8s infinite reverse}
+.hero .btn.p{animation:zadGlowSweep 5.5s ease-in-out infinite}
+.now .pill{animation:zadSoftFloat 5s ease-in-out infinite}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .gt a{transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s,border-color .28s}
+ .gt a:hover{transform:translateY(-7px) scale(1.015);box-shadow:0 18px 34px rgba(16,79,82,.12)}
+ .card:hover{transform:translateY(-4px)}
+ .btn{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+ .btn:hover{transform:translateY(-3px) scale(1.015)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero:after,.o1,.o2,.hero .btn.p,.now .pill{animation:none!important}
+ .orn{will-change:auto}
+}
+@media(max-width:600px){
+ .hero:after{width:92vw;height:92vw}
+ .o1,.o2{animation-duration:34s}
+}
+
 </style>
 
   <link rel="canonical" href="https://zad-oubaida.github.io/zad-almuslim/">

@@ -163,6 +163,7 @@ h1,h2,h3,.sub{text-wrap:balance}
 .ck span{background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:6px 14px}
 #pt li{transition:background-color .25s,color .25s,box-shadow .25s}
 #pt li.on{box-shadow:0 8px 18px rgba(11,107,80,.28)}
+.prayer-modes{justify-content:flex-start;margin:12px 0}.prayer-modes .btn{flex:1;min-width:0}.prayer-modes .btn[aria-pressed="true"]{box-shadow:0 4px 14px rgba(22,126,128,.16)}#algeriaTools{margin:8px 0}
 .pt-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0 0 14px}
 .pt-search input{min-width:0;width:100%;height:44px;padding:8px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf2);color:var(--ink);font:inherit}
 .pt-search input:focus{outline:2px solid var(--link);outline-offset:2px}
@@ -474,8 +475,11 @@ footer{background:linear-gradient(145deg,#0b4c4e,#062b2e);margin-top:72px}
       <div class="cta"><a class="btn" id="nb" href="./azkar-evening.html">افتح أذكار المساء <svg class="i ar"><use href="#arr"/></svg></a><a class="ul" id="no" href="./azkar-morning.html">أذكار الصباح</a></div>
     </section>
     <section class="card" aria-labelledby="pth">
-            <div class="ch"><h2 id="pth">مواقيت الصلاة</h2><button class="btn s" id="locBtn" type="button"><svg class="i"><use href="#pin"/></svg>تحديد موقعي بدقة</button></div>
-      <div class="pt-search"><input id="citySearch" type="search" list="algeriaCities" placeholder="ابحث عن مدينتك الجزائرية…" autocomplete="off" aria-label="ابحث عن مدينة"><datalist id="algeriaCities"></datalist><button class="btn s" id="citySearchBtn" type="button">بحث</button></div>
+            <div class="ch"><h2 id="pth">مواقيت الصلاة</h2></div>
+      <div class="cta prayer-modes" role="group" aria-label="نطاق مواقيت الصلاة"><button class="btn s p" id="algeriaMode" type="button" aria-pressed="true">توقيت في الجزائر</button><button class="btn s" id="worldMode" type="button" aria-pressed="false">التوقيت العالمي</button></div>
+      <div class="cta" id="algeriaTools"><button class="btn s" id="locBtn" type="button"><svg class="i"><use href="#pin"/></svg>تحديد موقعي بدقة</button></div>
+      <div class="pt-search"><input id="citySearch" type="search" list="algeriaCities" placeholder="ابحث عن مدينتك الجزائرية…" autocomplete="off" aria-label="ابحث عن مدينة أو دولة"><datalist id="algeriaCities"></datalist><button class="btn s" id="citySearchBtn" type="button">بحث</button></div>
+      <p class="dt" id="prayerSearchHint" aria-live="polite">اختر مدينة من الجزائر أو حدّد موقعك.</p>
       <p class="dt" id="pdLocation">الجزائر العاصمة</p>
       <div class="date-pair" id="pd" aria-live="polite">
         <div><span>التاريخ الميلادي</span><strong id="pdGregorian">--</strong></div>
@@ -571,8 +575,8 @@ var $=function(s){return document.querySelector(s)};
 var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var tt;function toast(m){var t=$('#ts');t.textContent=m;t.classList.add('s');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('s')},2600)}
 var p2=function(n){return(n<10?'0':'')+n};
-function prayerDate(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Algiers',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),v={};p.forEach(function(x){if(x.type==='year'||x.type==='month'||x.type==='day')v[x.type]=Number(x.value)});return new Date(v.year,v.month-1,v.day)}
-function ds(){var d=prayerDate();return p2(d.getDate())+'-'+p2(d.getMonth()+1)+'-'+d.getFullYear()}
+function prayerDate(z){var p=new Intl.DateTimeFormat('en-GB',{timeZone:z||'Africa/Algiers',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),v={};p.forEach(function(x){if(x.type==='year'||x.type==='month'||x.type==='day')v[x.type]=Number(x.value)});return new Date(v.year,v.month-1,v.day)}
+function ds(z){var d=prayerDate(z);return p2(d.getDate())+'-'+p2(d.getMonth()+1)+'-'+d.getFullYear()}
 function day(){var n=new Date();return Math.floor((n.getTime()-n.getTimezoneOffset()*6e4)/864e5)}
 function gj(u,ms){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){c&&c.abort()},ms||10000);return fetch(u,c?{signal:c.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){clearTimeout(t);return j},function(e){clearTimeout(t);throw e})}
 $('#yr').textContent=new Date().getFullYear();
@@ -616,7 +620,7 @@ return{Fajr:hm(hour(-18,5/24,true)),Sunrise:hm(hour(-.833,6/24,true)),Dhuhr:hm(m
 }
 function draw(){pt.textContent='';N.forEach(function(n){var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b'),t=document.createElement('i');li.dataset.k=n[0];a.textContent=n[1];t.className='tag';t.textContent='القادمة';a.appendChild(t);b.textContent=f12(S.t[n[0]]);li.appendChild(a);li.appendChild(b);pt.appendChild(li)})}
 function tick(){if(!S)return;
-if(ds()!==S.date&&reload&&Date.now()>retry){retry=Date.now()+6e4;reload()}
+if(ds(S.tz)!==S.date&&reload&&Date.now()>retry){retry=Date.now()+6e4;reload()}
 var now=sec(S.tz),nk=null,ni=0,pv=null,i;
 for(i=0;i<O.length;i++){var s=ts(S.t[O[i]]);if(s>now){nk=O[i];ni=s-now;break}pv=s}
 if(!nk){nk='Fajr';ni=86400-now+ts(S.t.Fajr);pv=ts(S.t.Isha)}else if(pv===null)pv=ts(S.t.Isha)-86400;
@@ -625,7 +629,7 @@ $('#cl').textContent='متبقٍ لصلاة '+nm(nk);$('#cv').textContent=p2(Mat
 $('#pg').style.width=Math.max(0,Math.min(100,(now-pv)/(now+ni-pv)*100))+'%';$('#cdb').hidden=false;checkAdhan()}
 function updatePrayerDates(){
   var now=new Date(),greg='غير متاح',hijri='غير متاح';
-  var opts={timeZone:'Africa/Algiers',weekday:'long',day:'numeric',month:'long',year:'numeric',numberingSystem:'latn'};
+  var zone=S&&S.tz||'Africa/Algiers',opts={timeZone:zone,weekday:'long',day:'numeric',month:'long',year:'numeric',numberingSystem:'latn'};
   try{greg=new Intl.DateTimeFormat('ar-DZ-u-nu-latn',opts).format(now)}catch(e){try{greg=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Algiers',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now)}catch(x){}}
   try{hijri=new Intl.DateTimeFormat('ar-DZ-u-ca-islamic-umalqura-nu-latn',opts).format(now)}catch(e){try{hijri=new Intl.DateTimeFormat('ar-DZ-u-ca-islamic-nu-latn',opts).format(now)}catch(x){}}
   $('#pdGregorian').textContent=greg;
@@ -691,12 +695,41 @@ var ALGERIAN_CITIES=[
 ];
 var cityList=$('#algeriaCities');
 ALGERIAN_CITIES.forEach(function(x){var o=document.createElement('option');o.value=x[0];cityList.appendChild(o)});
-function offlineLoad(la,lo,label,key){var d={t:est(la,lo,1),tz:'Africa/Algiers',date:ds()};reload=function(){offlineLoad(la,lo,label,key)};use(d,label+' · حساب محلي تقريبي');ls.set('zad_prayer_location',JSON.stringify({lat:la,lon:lo,label:label,key:key}));}
+function offlineLoad(la,lo,label,key){var d={t:est(la,lo,1),tz:'Africa/Algiers',date:ds('Africa/Algiers')};reload=function(){offlineLoad(la,lo,label,key)};use(d,label+' · حساب محلي تقريبي');ls.set('zad_prayer_location',JSON.stringify({lat:la,lon:lo,label:label,key:key}));}
 function byCity(name,manual){var q=String(name||'').trim().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ');var city=ALGERIAN_CITIES.filter(function(x){var n=x[0].replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');return n===q})[0];if(!city){toast('لم نعثر على المدينة في القائمة المحلية. جرّب تحديد موقعك بدقة.');return}ls.set('zad_city',city[0]);ls.del('zad_geo');if(manual)ls.set('zad_location_mode','manual');offlineLoad(city[1],city[2],city[0],'city:'+city[0]);}
 function byGeo(la,lo){la=Number(la);lo=Number(lo);if(!isFinite(la)||!isFinite(lo)||Math.abs(la)>90||Math.abs(lo)>180)return toast('تعذّر قراءة إحداثيات الموقع');ls.set('zad_geo',la.toFixed(6)+','+lo.toFixed(6));ls.del('zad_city');ls.set('zad_location_mode','auto');offlineLoad(la,lo,'موقعك الحالي','geo:'+la.toFixed(6)+','+lo.toFixed(6));}
 $('#locBtn').onclick=function(){if(!navigator.geolocation)return toast('متصفحك لا يدعم تحديد الموقع');toast('جارٍ طلب موقعك بدقة…');navigator.geolocation.getCurrentPosition(function(p){byGeo(p.coords.latitude,p.coords.longitude);toast('تم تحديد موقعك وحساب المواقيت على جهازك')},function(e){toast(e&&e.code===1?'اسمح للموقع بالوصول إلى موقعك من إعدادات المتصفح':'تعذّر تحديد الموقع. ابحث عن مدينتك يدويًا')},{enableHighAccuracy:true,timeout:20000,maximumAge:0});};
 function searchCity(){var v=$('#citySearch').value.trim();if(!v)return toast('اكتب اسم المدينة أولًا');byCity(v,true)}
 $('#citySearchBtn').onclick=searchCity;$('#citySearch').addEventListener('keydown',function(e){if(e.key==='Enter')searchCity()});
+ var prayerMode='algeria';
+ function selectPrayerMode(mode){
+  prayerMode=mode;var alg=mode==='algeria';
+  $('#algeriaMode').classList.toggle('p',alg);$('#worldMode').classList.toggle('p',!alg);
+  $('#algeriaMode').setAttribute('aria-pressed',String(alg));$('#worldMode').setAttribute('aria-pressed',String(!alg));
+  $('#algeriaTools').hidden=!alg;$('#citySearch').value='';
+  if(alg){$('#citySearch').setAttribute('list','algeriaCities');$('#citySearch').placeholder='ابحث عن مدينتك الجزائرية…';$('#prayerSearchHint').textContent='اختر مدينة من الجزائر أو حدّد موقعك.'}
+  else{$('#citySearch').removeAttribute('list');$('#citySearch').placeholder='اكتب المدينة، الدولة (مثال: Madrid, Spain)';$('#prayerSearchHint').textContent='اكتب اسم المدينة واسم الدولة، مثل: Madrid, Spain.'}
+ }
+ $('#algeriaMode').onclick=function(){selectPrayerMode('algeria')};
+ $('#worldMode').onclick=function(){selectPrayerMode('world')};
+ function searchWorld(){
+  var q=$('#citySearch').value.trim(),parts=q.split(',');
+  if(parts.length<2||!parts[0].trim()||!parts.slice(1).join(',').trim()){toast('اكتب المدينة ثم فاصلة ثم الدولة، مثال: Madrid, Spain');return}
+  var city=parts[0].trim(),country=parts.slice(1).join(',').trim();
+  $('#citySearchBtn').disabled=true;$('#prayerSearchHint').textContent='جارٍ جلب مواقيت الصلاة…';
+  var url='https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country)+'&method=3';
+  gj(url,15000).then(function(j){
+   if(!j||j.code!==200||!j.data||!j.data.timings||!j.data.meta||!j.data.meta.timezone)throw new Error('no-data');
+   var t=j.data.timings,zone=j.data.meta.timezone,d={t:{Fajr:t.Fajr,Sunrise:t.Sunrise,Dhuhr:t.Dhuhr,Asr:t.Asr,Maghrib:t.Maghrib,Isha:t.Isha},tz:zone,date:ds(zone)};
+   reload=function(){searchWorld()};use(d,city+'، '+country+' · '+zone);
+   ls.set('zad_world_location',JSON.stringify({city:city,country:country}));
+   $('#prayerSearchHint').textContent='طريقة الحساب: رابطة العالم الإسلامي. قد تختلف المواقيت قليلًا حسب الجهة المحلية.';
+   toast('تم عرض مواقيت '+city);
+  }).catch(function(){$('#prayerSearchHint').textContent='تعذّر جلب المواقيت. تحقق من اسم المدينة والدولة واتصال الإنترنت.';toast('لم نعثر على المدينة أو تعذّر الاتصال بالخدمة')}).then(function(){$('#citySearchBtn').disabled=false});
+ }
+ var searchCityAlgeria=searchCity;
+ searchCity=function(){if(prayerMode==='world')searchWorld();else searchCityAlgeria()};
+
 (function(){var g=ls.get('zad_geo'),c=ls.get('zad_city'),mode=ls.get('zad_location_mode');if(g&&/^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(g)){g=g.split(',');byGeo(g[0],g[1])}else if(mode==='manual'&&c){byCity(c)}else if(navigator.geolocation){toast('جارٍ تحديد موقعك تلقائيًا…');navigator.geolocation.getCurrentPosition(function(p){byGeo(p.coords.latitude,p.coords.longitude);toast('تم تحديد موقعك وحساب مواقيت الصلاة')},function(){byCity('الجزائر العاصمة');toast('تعذّر تحديد الموقع؛ عُرضت مواقيت الجزائر العاصمة. يمكنك المحاولة مجددًا من زر تحديد الموقع.')},{enableHighAccuracy:true,timeout:15000,maximumAge:300000})}else{byCity('الجزائر العاصمة');toast('متصفحك لا يدعم تحديد الموقع؛ عُرضت مواقيت الجزائر العاصمة.')}})();
 window.addEventListener('online',function(){reload&&reload()});
 

@@ -747,7 +747,8 @@ $('#citySearchBtn').onclick=searchCity;$('#citySearch').addEventListener('keydow
    var results=Object.keys(byCoordinates).map(function(k){return byCoordinates[k]});
    if(country){
     var wanted=normPlace(country),matched=results.filter(function(x){return x.countryNames.some(function(n){var c=normPlace(n);return c===wanted||c.indexOf(wanted)>=0||wanted.indexOf(c)>=0})});
-    if(matched.length)results=matched;
+    if(!matched.length)throw new Error('country-not-matched');
+    results=matched;
    }
    if(!results.length)throw new Error('not-found');
    worldResults=results.map(function(x){return{name:x.name,country:x.country,admin1:x.admin1,latitude:x.latitude,longitude:x.longitude,timezone:x.timezone}});

@@ -226,6 +226,42 @@ h1,h2,h3,.sub{text-wrap:balance}
  .card,.now{box-shadow:0 5px 18px rgba(16,79,82,.055)}
 }
 
+
+/* Dark-mode refinement: deep teal contrast with restrained aqua highlights */
+[data-theme=dark] .hero{
+ background:radial-gradient(ellipse at 50% 0%,rgba(57,169,168,.16),transparent 58%),linear-gradient(145deg,#102a2c 0%,#0b191b 62%,#102729 100%)
+}
+[data-theme=dark] .card{
+ border-color:#29494b;
+ box-shadow:0 12px 34px rgba(0,0,0,.22)
+}
+[data-theme=dark] .date-pair>div,
+[data-theme=dark] #pt li,
+[data-theme=dark] .gt a{
+ border-color:#29494b
+}
+[data-theme=dark] .now{
+ background:linear-gradient(145deg,#176e70 0%,#104f52 58%,#0b3437 100%);
+ box-shadow:0 14px 38px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08)
+}
+[data-theme=dark] .vh{border-top-color:#39a9a8}
+[data-theme=dark] .vh.g{border-top-color:#c8a84f}
+[data-theme=dark] .band{
+ background:linear-gradient(110deg,#183b3c 0%,#214849 55%,#183638 100%);
+ border:1px solid #31595a;color:#e3f5f3
+}
+[data-theme=dark] .band .btn{
+ background:#39a9a8;border-color:#39a9a8;color:#071e20
+}
+[data-theme=dark] .band .btn.o{
+ background:transparent;color:#e3f5f3;border-color:#80c9c8
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .card{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+ .card:hover{border-color:var(--orn);box-shadow:0 14px 34px rgba(16,79,82,.12);transform:translateY(-2px)}
+ [data-theme=dark] .card:hover{box-shadow:0 16px 36px rgba(0,0,0,.34),0 0 0 1px rgba(57,169,168,.12)}
+}
+
 </style>
 
   <link rel="canonical" href="https://zad-oubaida.github.io/zad-almuslim/">

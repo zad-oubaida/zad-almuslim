@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>زاد عبيدة | أذكار ومواقيت الصلاة وقرآن</title>
 <meta name="description" content="مساحة عربية هادئة للأذكار والقرآن ومواقيت الصلاة، مع مصادر واضحة وتثبّت قبل النشر.">
-<meta name="theme-color" content="#0b6b50">
+<meta name="theme-color" content="#167e80">
 <meta name="google-site-verification" content="vu1Grx9Kn0mioZbtk1KvI9SMEc0w1ELpfju5QRV_ULs">
 <meta name="robots" content="index,follow"><meta name="author" content="زاد عبيدة">
 <link rel="apple-touch-icon" href="./logo-zad-almuslim.webp.png">
@@ -168,6 +168,99 @@ h1,h2,h3,.sub{text-wrap:balance}
 .pt-search input:focus{outline:2px solid var(--link);outline-offset:2px}
 @media(max-width:520px){.pt-search{grid-template-columns:1fr}.pt-search button{width:100%}}
 .de button.x{width:32px;height:32px;font-size:1.3rem}
+
+
+/* ZAD OUBAIDA 2027 — Aqua Splash visual layer (CSS-only, lightweight) */
+:root{
+ --bg:#f2fbfb;--sf:#ffffff;--sf2:#eaf7f7;--mint:#e1f3f3;
+ --ink:#183536;--mut:#526f70;--ln:#d5e9e8;
+ --pri:#167e80;--link:#167e80;--hd:#104f52;
+ --gold:#f2c14e;--goldx:#8a680b;--gt:#fff7df;--gl:#eddda9;
+ --ft:#073b3d;--h1:#e3f5f5;--h2:#f4fbfa;
+ --sh:0 10px 30px rgba(16,79,82,.075);--orn:#8bcaca;--orn2:#e2c875
+}
+[data-theme=dark]{
+ --bg:#0b191b;--sf:#112426;--sf2:#0e2022;--mint:#193538;
+ --ink:#e6f3f2;--mut:#abc4c3;--ln:#294547;
+ --pri:#39a9a8;--link:#8ddcdd;--hd:#b8eeee;
+ --goldx:#e6c466;--gt:#292611;--gl:#55491f;
+ --ft:#061f21;--h1:#10292b;--h2:#0b191b;
+ --sh:0 10px 30px rgba(0,0,0,.32);--orn:#326b6c;--orn2:#78652e
+}
+.meta-theme-2027{color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+.now{background:linear-gradient(155deg,#167e80,#104f52)}
+.now p{color:#e0f5f3}
+.now .btn{background:var(--gold);border-color:var(--gold);color:#2b1f04}
+.btn.p{box-shadow:0 8px 20px rgba(22,126,128,.20)}
+.nm{background:var(--pri)}
+.band{background:linear-gradient(100deg,#e5f7f5,#ccebea);color:#123f40}
+[data-theme=dark] .band{background:linear-gradient(100deg,#183b3c,#214849);color:#e3f5f3}
+.band h2{color:inherit}
+.gp{opacity:.13}
+@keyframes zad2027Rise{
+ from{opacity:0;transform:translate3d(0,12px,0)}
+ to{opacity:1;transform:translate3d(0,0,0)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero .bs{animation:zad2027Rise .48s ease-out both}
+ .hero h1{animation:zad2027Rise .58s .06s ease-out both}
+ .hero .sub{animation:zad2027Rise .58s .12s ease-out both}
+ .hero .cta{animation:zad2027Rise .58s .18s ease-out both}
+ .hero .ck{animation:zad2027Rise .58s .22s ease-out both}
+ .two>.card,.two>.now{animation:zad2027Rise .55s .12s ease-out both}
+ .gt a,.st .card{animation:zad2027Rise .5s ease-out both}
+ .gt a:nth-child(2),.st .card:nth-child(2){animation-delay:.05s}
+ .gt a:nth-child(3),.st .card:nth-child(3){animation-delay:.1s}
+ .gt a:nth-child(4){animation-delay:.15s}
+ .gt a:nth-child(5){animation-delay:.2s}
+ .gt a:nth-child(6){animation-delay:.25s}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero .bs,.hero h1,.hero .sub,.hero .cta,.hero .ck,
+ .two>.card,.two>.now,.gt a,.st .card{animation:none!important}
+}
+@media(max-width:600px){
+ .hero{padding:38px 0 34px}
+ .sec{padding:48px 0}
+ .card,.now{box-shadow:0 5px 18px rgba(16,79,82,.055)}
+}
+
+
+/* Dark-mode refinement: deep teal contrast with restrained aqua highlights */
+[data-theme=dark] .hero{
+ background:radial-gradient(ellipse at 50% 0%,rgba(57,169,168,.16),transparent 58%),linear-gradient(145deg,#102a2c 0%,#0b191b 62%,#102729 100%)
+}
+[data-theme=dark] .card{
+ border-color:#29494b;
+ box-shadow:0 12px 34px rgba(0,0,0,.22)
+}
+[data-theme=dark] .date-pair>div,
+[data-theme=dark] #pt li,
+[data-theme=dark] .gt a{
+ border-color:#29494b
+}
+[data-theme=dark] .now{
+ background:linear-gradient(145deg,#176e70 0%,#104f52 58%,#0b3437 100%);
+ box-shadow:0 14px 38px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08)
+}
+[data-theme=dark] .vh{border-top-color:#39a9a8}
+[data-theme=dark] .vh.g{border-top-color:#c8a84f}
+[data-theme=dark] .band{
+ background:linear-gradient(110deg,#183b3c 0%,#214849 55%,#183638 100%);
+ border:1px solid #31595a;color:#e3f5f3
+}
+[data-theme=dark] .band .btn{
+ background:#39a9a8;border-color:#39a9a8;color:#071e20
+}
+[data-theme=dark] .band .btn.o{
+ background:transparent;color:#e3f5f3;border-color:#80c9c8
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .card{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+ .card:hover{border-color:var(--orn);box-shadow:0 14px 34px rgba(16,79,82,.12);transform:translateY(-2px)}
+ [data-theme=dark] .card:hover{box-shadow:0 16px 36px rgba(0,0,0,.34),0 0 0 1px rgba(57,169,168,.12)}
+}
 
 </style>
 

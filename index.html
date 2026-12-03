@@ -740,11 +740,13 @@ $('#citySearchBtn').onclick=searchCity;$('#citySearch').addEventListener('keydow
   var q=$('#citySearch').value.trim(),parts=q.split(/[،,]/),city=parts[0].trim(),country=parts.slice(1).join(' ').trim();
   if(!city)return toast('اكتب اسم المدينة أولًا');
   $('#citySearchBtn').disabled=true;$('#worldPlaceChoices').hidden=true;$('#prayerSearchHint').textContent='جارٍ البحث عن المدينة في العالم…';
-  var url='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=10&language=ar&format=json';
-  gj(url,15000).then(function(j){
-   var results=j&&Array.isArray(j.results)?j.results:[];
+  function requestPlaces(language){var url='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=10&language='+language+'&format=json';return gj(url,15000).then(function(j){return j&&Array.isArray(j.results)?j.results:[]})}
+  Promise.all([requestPlaces('ar').catch(function(){return[]}),requestPlaces('en').catch(function(){return[]})]).then(function(groups){
+   var byCoordinates={};
+   groups.forEach(function(group){group.forEach(function(x){var key=Number(x.latitude).toFixed(4)+','+Number(x.longitude).toFixed(4),item=byCoordinates[key];if(!item){item={name:x.name,country:x.country,admin1:x.admin1,latitude:x.latitude,longitude:x.longitude,timezone:x.timezone,countryNames:[]};byCoordinates[key]=item}if(x.country&&item.countryNames.indexOf(x.country)<0)item.countryNames.push(x.country);if(x.name&&(!item.name||/[A-Za-z]/.test(item.name)&&/[^\x00-\x7F]/.test(x.name)))item.name=x.name;if(x.admin1&&!item.admin1)item.admin1=x.admin1;if(x.timezone&&!item.timezone)item.timezone=x.timezone})});
+   var results=Object.keys(byCoordinates).map(function(k){return byCoordinates[k]});
    if(country){
-    var wanted=normPlace(country),matched=results.filter(function(x){return normPlace(x.country).indexOf(wanted)>=0||wanted.indexOf(normPlace(x.country))>=0||normPlace(x.country_code)===wanted});
+    var wanted=normPlace(country),matched=results.filter(function(x){return x.countryNames.some(function(n){var c=normPlace(n);return c===wanted||c.indexOf(wanted)>=0||wanted.indexOf(c)>=0})});
     if(matched.length)results=matched;
    }
    if(!results.length)throw new Error('not-found');
@@ -753,7 +755,7 @@ $('#citySearchBtn').onclick=searchCity;$('#citySearch').addEventListener('keydow
    var sel=$('#worldPlaceChoices');sel.innerHTML='<option value="">اختر المدينة الصحيحة من النتائج…</option>';
    worldResults.forEach(function(x,i){var o=document.createElement('option');o.value=String(i);o.textContent=[x.name,x.admin1,x.country].filter(Boolean).join(' — ');sel.appendChild(o)});
    sel.hidden=false;$('#prayerSearchHint').textContent='وجدنا عدة نتائج. اختر المدينة والدولة الصحيحتين من القائمة.';
-  }).catch(function(){$('#prayerSearchHint').textContent='لم نعثر على المدينة. جرّب كتابة اسمها مع الدولة، أو تحقق من الإملاء.';toast('لم نعثر على المدينة المطلوبة')}).then(function(){$('#citySearchBtn').disabled=false});
+  }).catch(function(){$('#prayerSearchHint').textContent='لم نعثر على المدينة. جرّب كتابة اسمها بالعربية أو الإنجليزية مع اسم الدولة، أو تحقق من الإملاء.';toast('لم نعثر على المدينة المطلوبة')}).then(function(){$('#citySearchBtn').disabled=false});
  }
  $('#worldPlaceChoices').addEventListener('change',function(){var i=Number(this.value);if(this.value!==''&&worldResults[i])loadWorldPlace(worldResults[i])});
  var searchCityAlgeria=searchCity;

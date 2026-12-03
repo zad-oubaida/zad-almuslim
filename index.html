@@ -607,7 +607,7 @@ function f12(s){var m=/(\d{1,2}):(\d{2})/.exec(s);if(!m)return'--';var h=+m[1];r
 function nm(k){return N.filter(function(n){return n[0]===k})[0][1]}
 function jul(y,m,d){if(m<=2){y-=1;m+=12}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
 function est(lat,lng,tz,D){
-D=D||prayerDate(tz);
+D=D||prayerDate();
 var R=Math.PI/180,jd=jul(D.getFullYear(),D.getMonth()+1,D.getDate())-lng/360,
 sn=function(x){return Math.sin(x*R)},cs=function(x){return Math.cos(x*R)},tn=function(x){return Math.tan(x*R)},
 fa=function(a){a-=360*Math.floor(a/360);return a},fh=function(h){h-=24*Math.floor(h/24);return h};
@@ -620,7 +620,7 @@ return{Fajr:hm(hour(-18,5/24,true)),Sunrise:hm(hour(-.833,6/24,true)),Dhuhr:hm(m
 }
 function draw(){pt.textContent='';N.forEach(function(n){var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b'),t=document.createElement('i');li.dataset.k=n[0];a.textContent=n[1];t.className='tag';t.textContent='القادمة';a.appendChild(t);b.textContent=f12(S.t[n[0]]);li.appendChild(a);li.appendChild(b);pt.appendChild(li)})}
 function tick(){if(!S)return;
-if(ds()!==S.date&&reload&&Date.now()>retry){retry=Date.now()+6e4;reload()}
+if(ds(S.tz)!==S.date&&reload&&Date.now()>retry){retry=Date.now()+6e4;reload()}
 var now=sec(S.tz),nk=null,ni=0,pv=null,i;
 for(i=0;i<O.length;i++){var s=ts(S.t[O[i]]);if(s>now){nk=O[i];ni=s-now;break}pv=s}
 if(!nk){nk='Fajr';ni=86400-now+ts(S.t.Fajr);pv=ts(S.t.Isha)}else if(pv===null)pv=ts(S.t.Isha)-86400;

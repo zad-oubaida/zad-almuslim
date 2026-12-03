@@ -705,7 +705,7 @@ function searchCity(){var v=$('#citySearch').value.trim();if(!v)return toast('ا
 $('#citySearchBtn').onclick=searchCity;$('#citySearch').addEventListener('keydown',function(e){if(e.key==='Enter')searchCity()});
  var prayerMode='algeria';
  function selectPrayerMode(mode){
-  prayerMode=mode;var alg=mode==='algeria';
+  prayerMode=mode;ls.set('zad_prayer_mode',mode);var alg=mode==='algeria';
   $('#algeriaMode').classList.toggle('p',alg);$('#worldMode').classList.toggle('p',!alg);
   $('#algeriaMode').setAttribute('aria-pressed',String(alg));$('#worldMode').setAttribute('aria-pressed',String(!alg));
   $('#algeriaTools').hidden=!alg;$('#citySearch').value='';
@@ -761,7 +761,7 @@ $('#citySearchBtn').onclick=searchCity;$('#citySearch').addEventListener('keydow
  var searchCityAlgeria=searchCity;
  searchCity=function(){if(prayerMode==='world')searchWorld();else searchCityAlgeria()};
 
-(function(){var g=ls.get('zad_geo'),c=ls.get('zad_city'),mode=ls.get('zad_location_mode');if(g&&/^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(g)){g=g.split(',');byGeo(g[0],g[1])}else if(mode==='manual'&&c){byCity(c)}else if(navigator.geolocation){toast('جارٍ تحديد موقعك تلقائيًا…');navigator.geolocation.getCurrentPosition(function(p){byGeo(p.coords.latitude,p.coords.longitude);toast('تم تحديد موقعك وحساب مواقيت الصلاة')},function(){byCity('الجزائر العاصمة');toast('تعذّر تحديد الموقع؛ عُرضت مواقيت الجزائر العاصمة. يمكنك المحاولة مجددًا من زر تحديد الموقع.')},{enableHighAccuracy:true,timeout:15000,maximumAge:300000})}else{byCity('الجزائر العاصمة');toast('متصفحك لا يدعم تحديد الموقع؛ عُرضت مواقيت الجزائر العاصمة.')}})();
+(function(){var savedMode=ls.get('zad_prayer_mode'),worldSaved=null;try{worldSaved=JSON.parse(ls.get('zad_world_location')||'null')}catch(e){}if(savedMode==='world'&&worldSaved&&worldSaved.latitude!=null&&worldSaved.longitude!=null){selectPrayerMode('world');loadWorldPlace(worldSaved);return}var g=ls.get('zad_geo'),c=ls.get('zad_city'),mode=ls.get('zad_location_mode');if(g&&/^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(g)){g=g.split(',');byGeo(g[0],g[1])}else if(mode==='manual'&&c){byCity(c)}else if(navigator.geolocation){toast('جارٍ تحديد موقعك تلقائيًا…');navigator.geolocation.getCurrentPosition(function(p){byGeo(p.coords.latitude,p.coords.longitude);toast('تم تحديد موقعك وحساب مواقيت الصلاة')},function(){byCity('الجزائر العاصمة');toast('تعذّر تحديد الموقع؛ عُرضت مواقيت الجزائر العاصمة. يمكنك المحاولة مجددًا من زر تحديد الموقع.')},{enableHighAccuracy:true,timeout:15000,maximumAge:300000})}else{byCity('الجزائر العاصمة');toast('متصفحك لا يدعم تحديد الموقع؛ عُرضت مواقيت الجزائر العاصمة.')}})();
 window.addEventListener('online',function(){reload&&reload()});
 
 

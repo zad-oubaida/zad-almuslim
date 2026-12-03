@@ -743,10 +743,10 @@ $('#citySearchBtn').onclick=searchCity;$('#citySearch').addEventListener('keydow
   var q=$('#citySearch').value.trim(),parts=q.split(/[،,]/),city=parts[0].trim(),country=parts.slice(1).join(' ').trim();
   if(!city)return toast('اكتب اسم المدينة أولًا');
   $('#citySearchBtn').disabled=true;$('#worldPlaceChoices').hidden=true;$('#prayerSearchHint').textContent='جارٍ البحث عن المدينة في العالم…';
-  function requestPlaces(language){var names=country?[city+', '+country,city]:[city];return Promise.all(names.map(function(searchName){var url='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(searchName)+'&count=10&language='+language+'&format=json';return gj(url,15000).then(function(j){return j&&Array.isArray(j.results)?j.results:[]}).catch(function(){return[]})})).then(function(groups){return groups.reduce(function(all,group){return all.concat(group)},[])})}
+  function requestPlaces(language){var names=country?[city+', '+country,city]:[city];return Promise.all(names.map(function(searchName){var url='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(searchName)+'&count=100&language='+language+'&format=json';return gj(url,15000).then(function(j){return j&&Array.isArray(j.results)?j.results:[]}).catch(function(){return[]})})).then(function(groups){return groups.reduce(function(all,group){return all.concat(group)},[])})}
   Promise.all([requestPlaces('ar'),requestPlaces('en')]).then(function(groups){
    var byCoordinates={};
-   groups.forEach(function(group){group.forEach(function(x){var key=Number(x.latitude).toFixed(4)+','+Number(x.longitude).toFixed(4),item=byCoordinates[key];if(!item){item={name:x.name,country:x.country,admin1:x.admin1,latitude:x.latitude,longitude:x.longitude,timezone:x.timezone,countryNames:[]};byCoordinates[key]=item}if(x.country&&item.countryNames.indexOf(x.country)<0)item.countryNames.push(x.country);if(x.name&&(!item.name||/[A-Za-z]/.test(item.name)&&/[^\x00-\x7F]/.test(x.name)))item.name=x.name;if(x.admin1&&!item.admin1)item.admin1=x.admin1;if(x.timezone&&!item.timezone)item.timezone=x.timezone})});
+   groups.forEach(function(group){group.forEach(function(x){var key=Number(x.latitude).toFixed(4)+','+Number(x.longitude).toFixed(4),item=byCoordinates[key];if(!item){item={name:x.name,country:x.country,country_code:x.country_code,admin1:x.admin1,latitude:x.latitude,longitude:x.longitude,timezone:x.timezone,countryNames:[]};byCoordinates[key]=item}if(x.country&&item.countryNames.indexOf(x.country)<0)item.countryNames.push(x.country);if(x.country_code&&item.countryNames.indexOf(x.country_code)<0)item.countryNames.push(x.country_code);if(x.name&&(!item.name||/[A-Za-z]/.test(item.name)&&/[^\x00-\x7F]/.test(x.name)))item.name=x.name;if(x.admin1&&!item.admin1)item.admin1=x.admin1;if(x.timezone&&!item.timezone)item.timezone=x.timezone})});
    var results=Object.keys(byCoordinates).map(function(k){return byCoordinates[k]});
    if(country){
     var wanted=normPlace(country),matched=results.filter(function(x){return x.countryNames.some(function(n){var c=normPlace(n);return c===wanted||c.indexOf(wanted)>=0||wanted.indexOf(c)>=0})});
@@ -754,7 +754,7 @@ $('#citySearchBtn').onclick=searchCity;$('#citySearch').addEventListener('keydow
     results=matched;
    }
    if(!results.length)throw new Error('not-found');
-   worldResults=results.map(function(x){return{name:x.name,country:x.country,admin1:x.admin1,latitude:x.latitude,longitude:x.longitude,timezone:x.timezone}});
+   worldResults=results.map(function(x){return{name:x.name,country:x.country,country_code:x.country_code,admin1:x.admin1,latitude:x.latitude,longitude:x.longitude,timezone:x.timezone}});
    if(worldResults.length===1){loadWorldPlace(worldResults[0]);return}
    var sel=$('#worldPlaceChoices');sel.innerHTML='<option value="">اختر المدينة الصحيحة من النتائج…</option>';
    worldResults.forEach(function(x,i){var o=document.createElement('option');o.value=String(i);o.textContent=[x.name,x.admin1,x.country].filter(Boolean).join(' — ');sel.appendChild(o)});

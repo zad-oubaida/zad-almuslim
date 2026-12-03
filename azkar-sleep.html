@@ -12,29 +12,87 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/style.css?v=20261128-2">
   <style>
-    .azkar-container { max-width: 800px; margin: 0 auto; }
-    .azkar-card {
-      background: var(--card); border-radius: var(--radius); padding: 24px;
-      box-shadow: var(--shadow); border: 1px solid var(--line); margin-bottom: 20px;
-    }
-    .azkar-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
-    .azkar-item:last-child { border-bottom: none; }
-    .azkar-text {
-      font-size: 1.15rem; line-height: 2.2; color: var(--text); margin-bottom: 8px;
-      background: var(--primary-light); padding: 12px 16px; border-radius: 8px;
-      border-right: 3px solid var(--accent);
-      white-space: pre-line;
-    }
-    .azkar-ref { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; }
-    .azkar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .azkar-actions button {
-      padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line);
-      background: var(--bg); color: var(--primary); font-size: 0.8rem; cursor: pointer;
-      font-family: inherit;
-    }
-    .azkar-actions button:hover { background: var(--primary); color: #fff; }
-    .count-badge { padding: 6px 12px; background: var(--accent-light); color: var(--primary); border-radius: 6px; font-weight: bold; font-size: 0.85rem; }
-  </style>
+
+:root{--sl-bg:#f2fbfb;--sl-card:#fff;--sl-ink:#183536;--sl-muted:#587273;--sl-line:#d5e9e8;--sl-teal:#167e80;--sl-gold:#c49b43}
+[data-theme="dark"],body.dark{--sl-bg:#0b191b;--sl-card:#112426;--sl-ink:#e8f5f4;--sl-muted:#aec8c7;--sl-line:#29494b;--sl-teal:#39a9a8;--sl-gold:#d7b765}
+body{background:var(--sl-bg);color:var(--sl-ink)}
+.zp{max-width:760px;margin:0 auto;padding:0 14px 72px;overflow-anchor:none}
+.zhero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:48px 22px 28px;margin:22px 0 18px;border:1px solid rgba(22,126,128,.15);border-radius:30px;background:radial-gradient(ellipse at 50% 0%,rgba(141,220,221,.42),transparent 58%),linear-gradient(145deg,#d9f1f1,#eff9f8 58%,#f8fcfb);box-shadow:0 14px 36px rgba(16,79,82,.08)}
+.zhero:before,.zhero:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(22,126,128,.14);border-radius:50%}
+.zhero:before{width:260px;height:260px;top:-180px;right:-80px;box-shadow:0 0 0 18px rgba(22,126,128,.025),0 0 0 38px rgba(22,126,128,.02)}
+.zhero:after{width:210px;height:210px;bottom:-170px;left:-70px;box-shadow:0 0 0 16px rgba(22,126,128,.025)}
+[data-theme="dark"] .zhero,body.dark .zhero{background:radial-gradient(ellipse at 50% 0%,rgba(57,169,168,.22),transparent 58%),linear-gradient(145deg,#123033,#0d2023 60%,#0b191b);border-color:#29494b;box-shadow:0 16px 38px rgba(0,0,0,.22)}
+.bism{font-family:Amiri,serif;color:var(--sl-gold);font-size:1.18rem;margin-bottom:7px}
+.zhero h1{font-family:Amiri,serif;font-size:clamp(2.2rem,7vw,3.1rem);line-height:1.3;color:#104f52;margin:0 0 8px}
+[data-theme="dark"] .zhero h1,body.dark .zhero h1{color:#c0eeee}
+.zhero p{color:var(--sl-muted);margin:0 0 14px;font-size:1rem}
+.z-ayah{display:inline-block;padding:10px 20px;border-radius:18px;border:1px solid rgba(22,126,128,.17);background:rgba(255,255,255,.66);color:#15595b;font:700 clamp(1.3rem,4.8vw,1.8rem)/1.8 Amiri,serif;box-shadow:0 7px 18px rgba(16,79,82,.06)}
+[data-theme="dark"] .z-ayah,body.dark .z-ayah{background:rgba(17,36,38,.82);border-color:#31595a;color:#b8eeee}
+.z-ayah small{display:block;font:600 .76rem/1.7 Cairo,sans-serif;color:var(--sl-muted);margin-top:2px}
+.ztabs{display:inline-flex;gap:4px;padding:4px;margin-top:16px;background:rgba(255,255,255,.65);border:1px solid rgba(22,126,128,.15);border-radius:999px}
+[data-theme="dark"] .ztabs,body.dark .ztabs{background:rgba(17,36,38,.8);border-color:#29494b}
+.ztabs a{padding:7px 18px;border-radius:999px;font-weight:700;font-size:.9rem;color:var(--sl-muted);text-decoration:none}
+.ztabs a.on{background:var(--sl-teal);color:#fff}
+.ztop-panel,.zidx,.zfav-panel{background:var(--sl-card);border:1px solid var(--sl-line);border-radius:22px;padding:16px 18px;margin:16px 0 20px;box-shadow:0 10px 28px rgba(16,79,82,.055)}
+[data-theme="dark"] .ztop-panel,[data-theme="dark"] .zidx,[data-theme="dark"] .zfav-panel,body.dark .ztop-panel,body.dark .zidx,body.dark .zfav-panel{box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.zmeta-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:var(--sl-ink);font-size:.92rem}
+.zbadges{display:flex;gap:7px;flex-wrap:wrap}
+.zbadge{background:#e4f4f3;color:#15595b;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.79rem}
+.zbadge.gold{background:#fff4d9;color:#765b19}
+[data-theme="dark"] .zbadge,body.dark .zbadge{background:#19383b;color:#b8eeee}
+[data-theme="dark"] .zbadge.gold,body.dark .zbadge.gold{background:#38321d;color:#ead59a}
+.zpb{height:9px;background:var(--sl-line);border-radius:999px;overflow:hidden;margin-bottom:12px}
+.zpb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#167e80,#8ddcdd,#d4b365);border-radius:999px;transition:width .35s ease}
+.zsub-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.8rem;color:var(--sl-muted)}
+.zweek-dots{display:flex;gap:6px;align-items:center}
+.zweek-dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.67rem;font-weight:700;background:var(--sl-bg);color:var(--sl-muted);border:1px solid var(--sl-line)}
+.zweek-dot.done{background:var(--sl-teal);color:#fff;border-color:var(--sl-teal)}
+.zjump-btn{padding:6px 12px;border-radius:999px;background:#fff4d9;color:#765b19;font-weight:700;font-size:.78rem;min-height:34px}
+.stage{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:34px 22px 28px;text-align:center;color:#f4fbfa;border:1px solid rgba(141,220,221,.42);background:radial-gradient(ellipse at 50% 0%,rgba(141,220,221,.2),transparent 55%),linear-gradient(150deg,#176f70,#104f52 62%,#0a3034);box-shadow:0 22px 48px -22px rgba(5,46,48,.6)}
+.stage:before{content:"";position:absolute;z-index:-1;inset:9px;border:1px solid rgba(221,249,247,.22);border-radius:20px;pointer-events:none}
+.stage:after{content:"۞";position:absolute;z-index:-1;bottom:-75px;right:-25px;font:180px Amiri,serif;color:rgba(221,249,247,.055);pointer-events:none}
+[data-theme="dark"] .stage,body.dark .stage{background:radial-gradient(ellipse at 50% 0%,rgba(57,169,168,.2),transparent 55%),linear-gradient(150deg,#155c5e,#103f43 62%,#09272b);border-color:#376769;box-shadow:0 22px 48px -22px rgba(0,0,0,.55)}
+.st{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-family:Amiri,serif;font-size:calc(1.45rem * var(--font-scale,1));color:#f3dfac}
+.st:before,.st:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#d7b765)}
+.st:after{transform:scaleX(-1)}
+.sx{font-family:Amiri,serif;font-size:calc(clamp(1.45rem,4.8vw,1.95rem) * var(--font-scale,1));line-height:2.25;white-space:pre-line;margin:0 0 16px;color:#fff}
+.sx.l{font-size:calc(clamp(1.18rem,3.8vw,1.5rem) * var(--font-scale,1));line-height:2.2}
+.sf{margin:0 0 10px;padding:10px 14px;border:1px solid rgba(244,223,176,.35);background:rgba(212,165,55,.12);border-radius:14px;font-size:calc(.9rem * var(--font-scale,1));line-height:1.9;color:#f3dfac}
+.ss{margin:0;font-size:.82rem;color:rgba(255,255,255,.78)}
+.stage.zen-mode .sf,.stage.zen-mode .ss{display:none}
+.ring{--p:0;display:block;width:158px;height:158px;margin:24px auto 0;padding:8px;border:0;border-radius:50%;cursor:pointer;background:conic-gradient(#d7b765 calc(var(--p)*1%),rgba(255,255,255,.18) 0);box-shadow:0 0 0 5px rgba(215,183,101,.2),0 14px 28px rgba(0,0,0,.3);transition:transform .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ring:active{transform:scale(.95)}
+.ring.pop .core{animation:slPop .24s ease}
+@keyframes slPop{50%{transform:scale(1.07)}}
+.core{position:relative;overflow:hidden;display:grid;place-content:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 28%,#2a9b9a,#0b3437);border:2px solid #f0dba5;color:#fff;line-height:1.15}
+.core:before{content:"";position:absolute;inset:auto 0 0;height:calc(var(--p)*1%);background:linear-gradient(0deg,rgba(215,183,101,.76),rgba(244,223,176,.4));transition:height .3s}
+.core b,.core small{position:relative;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.core b{font:800 2.8rem Cairo,sans-serif}.core small{font-size:.84rem;color:#f3dfac}
+.again{margin-top:16px;padding:12px 28px;border:1px solid #e0c47e;border-radius:999px;background:#e0c47e;color:#153b3c;font:700 1rem Cairo,sans-serif}
+.zc{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.zc button,.zt button{padding:10px 15px;border:1px solid var(--sl-line);border-radius:999px;background:var(--sl-card);color:var(--sl-teal);font:700 .86rem Cairo,sans-serif;cursor:pointer;min-height:44px;transition:transform .15s,border-color .2s,background .2s}
+.zc button:disabled{opacity:.4;cursor:default}
+.zt{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:12px}
+.zt button{padding:8px 13px;font-size:.82rem;color:var(--sl-muted)}
+.zt button.active-tool{background:#e4f4f3;border-color:#8ddcdd;color:#15595b}
+[data-theme="dark"] .zt button.active-tool,body.dark .zt button.active-tool{background:#19383b;color:#b8eeee;border-color:#376769}
+.zidx,.zfav-panel{background:var(--sl-card);border:1px solid var(--sl-line);border-radius:22px;padding:16px 18px;margin:16px 0;box-shadow:0 10px 28px rgba(16,79,82,.055)}
+.zidx summary,.zfav-panel summary{cursor:pointer;font-weight:800;color:var(--sl-ink);padding:4px 0}
+.zg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.zg button{width:42px;height:42px;border-radius:50%;border:2px solid var(--sl-line);background:transparent;color:var(--sl-ink);font:700 .86rem Cairo,sans-serif;cursor:pointer}
+.zg button.ok{background:var(--sl-teal);border-color:var(--sl-teal);color:#fff}
+.zg button.cur{border-color:#d7b765;box-shadow:0 0 0 3px rgba(215,183,101,.22)}
+.zfav-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zfav-list button{padding:8px 12px;border-radius:999px;background:var(--sl-bg);border:1px solid var(--sl-line);color:var(--sl-ink);font-weight:700}
+.znote{margin:18px 0;padding:16px 18px;border:1px solid var(--sl-line);border-radius:20px;background:var(--sl-card);color:var(--sl-muted);font-size:.92rem;line-height:1.9}
+.znote b{color:var(--sl-ink)}.znote ul{padding-right:20px;margin-top:6px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d7b765;outline-offset:3px}
+@media(hover:hover){.ztabs a,.zc button,.zt button,.zg button,.zfav-list button{transition:transform .2s,box-shadow .2s,border-color .2s}.ztabs a:hover,.zc button:hover:not(:disabled),.zt button:hover,.zg button:hover,.zfav-list button:hover{transform:translateY(-2px);box-shadow:0 7px 16px rgba(16,79,82,.1)}}
+@media(max-width:560px){.zp{padding:0 11px 52px}.zhero{padding:34px 14px 22px;margin:14px 0;border-radius:23px}.z-ayah{padding:8px 12px}.ztabs a{padding:7px 13px}.ztop-panel,.zidx,.zfav-panel{padding:14px;border-radius:18px}.stage{padding:28px 15px 22px;border-radius:23px}.sx{line-height:2.05}.ring{width:146px;height:146px}.zt{gap:6px}.zt button{padding:8px 11px;font-size:.78rem}.zweek-dot{width:18px;height:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+</style>
+
 
   
   <link rel="canonical" href="https://zad-oubaida.github.io/zad-almuslim/azkar-sleep.html">
@@ -53,7 +111,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"أذكار النوم — زاد عبيدة","description":"أذكار النوم الصحيحة مع العدّادات — زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/azkar-sleep.html","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://zad-oubaida.github.io/zad-almuslim/#website","name":"زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/"}}</script>
 </head>
 <body>
-
 <nav class="navbar">
   <div class="wrap nav-inner">
     <a href="./index.html" class="brand" aria-label="زاد عبيدة">
@@ -68,21 +125,23 @@
   </div>
 </nav>
 
-<main class="wrap" style="padding:40px 0">
-  <div class="azkar-container">
-    <div class="section-head">
-      <h1>💤 أذكار النوم</h1>
-      <p>أذكار صحّت عن النبي ﷺ عند النوم والاستيقاظ — من حصن المسلم</p>
-    </div>
-
-    <div class="search-box">
-      <input type="search" id="azkarSearch" placeholder="ابحث في الأذكار..." aria-label="بحث">
-    </div>
-
-    <div class="azkar-card" id="azkarList"></div>
-  </div>
+<main class="zp" id="main">
+<header class="zhero">
+<div class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+<h1>أذكار النوم</h1>
+<p>اختم يومك بذكر الله، وخذ من السكينة ما يطمئن به قلبك.</p>
+<div class="z-ayah">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ<small>سورة الرعد · الآية ٢٨</small></div>
+<nav class="ztabs" aria-label="أذكار المسلم"><a href="./azkar-morning.html">الصباح</a><a href="./azkar-evening.html">المساء</a><a href="./azkar-sleep.html" class="on" aria-current="page">النوم</a></nav>
+</header>
+<div class="ztop-panel"><div class="zmeta-row"><b id="pt">الذكر 1 من 22</b><div class="zbadges"><span class="zbadge" id="doneStats">مكتمل: 0 / 22</span><span class="zbadge gold" id="streakBadge">مواظبة الأسبوع: 0/7</span></div></div><div class="zpb"><i id="pf"></i></div><div class="zsub-row"><div class="zweek-dots" id="weekDots" aria-label="سجل آخر سبع ليال"></div><button type="button" class="zjump-btn" id="jumpRemaining" hidden>أول ذكر متبقٍ ←</button></div></div>
+<section class="stage" id="stage" aria-live="polite"><h2 class="st" id="st"></h2><p class="sx" id="sx"></p><p class="sf" id="sf"></p><p class="ss" id="ss"></p><button class="ring" id="ring" type="button" aria-label="عدّ الذكر الحالي"><span class="core"><b id="cn">0</b><small id="ct">اضغط</small></span></button><button class="again" id="again" type="button" hidden>ابدأ من جديد</button></section>
+<div class="zc"><button id="prev" type="button">→ السابق</button><button id="next" type="button">التالي ←</button></div>
+<div class="zt" id="tools"><button type="button" data-a="copy">نسخ الذكر</button><button type="button" data-a="speak">استماع</button><button type="button" data-a="share">مشاركة</button><button type="button" data-a="favorite">☆ حفظ بالمفضلة</button><button type="button" data-a="zen">تركيز هادئ</button><button type="button" data-a="font+">تكبير الخط</button><button type="button" data-a="font-">تصغير الخط</button><button type="button" data-a="reset">إعادة عدّ الذكر</button></div>
+<details class="zidx"><summary>فهرس أذكار النوم</summary><div class="zg" id="zg"></div></details>
+<details class="zfav-panel" id="favPanel"><summary>أذكاري المحفوظة <span id="favCount">0</span></summary><div class="zfav-list" id="favList"><span>لم تحفظ أذكارًا بعد.</span></div></details>
+<section class="znote"><b>تهيّأ لنوم هادئ</b><ul><li>توضأ قبل النوم.</li><li>انفض فراشك قبل الاضطجاع.</li><li>اضطجع على شقك الأيمن، واجعل آخر كلامك ذكر الله.</li></ul><p>هذه آداب واردة ضمن الأذكار، وتجد تفصيلها ومصادرها في ذكر «آداب النوم من السنة» داخل الفهرس.</p></section>
+<p class="znote" style="text-align:center">يُحفظ تقدّمك ومفضّلاتك على هذا الجهاز تلقائيًا، ويمكنك متابعة الأذكار لاحقًا حتى دون اتصال بالإنترنت بعد فتح الصفحة وتخزينها.</p>
 </main>
-
 <footer>
   <div class="wrap">
     <div class="footer-inner">
@@ -94,16 +153,15 @@
     <div class="footer-bottom">© <span id="year"></span> زاد عبيدة — نخبة من الشباب يترأسهم عبيدة</div>
   </div>
 </footer>
-
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <button class="back-to-top" id="backToTop" type="button" aria-label="العودة إلى الأعلى">↑</button>
-
 <script src="./assets/data.js"></script>
 <script src="./assets/app.js"></script>
 <script>
-document.getElementById('year').textContent = new Date().getFullYear();
 
+document.getElementById('year').textContent=new Date().getFullYear();
 (function(){
+'use strict';
   const AZKAR_SLEEP = [
     { id:'s1', title:'آية الكرسي', text:'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ', ref:'البقرة 255 — من قرأها إذا أوى إلى فراشه لم يزل عليه من الله حافظ ولا يقربه شيطان حتى يصبح (رواه البخاري)', target:1 },
     { id:'s2', title:'آخر آيتين من سورة البقرة', text:'آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ', ref:'البقرة 285-286 — «من قرأ بالآيتين من آخر سورة البقرة في ليلة كفتاه» (متفق عليه)', target:1 },
@@ -129,93 +187,49 @@ document.getElementById('year').textContent = new Date().getFullYear();
     { id:'s22', title:'إذا رأى في منامه ما يكره', text:'يَنْفُثُ عَنْ يَسَارِهِ ثَلَاثًا، وَيَقُولُ: أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ وَمِنْ شَرِّ مَا رَأَيْتُ (ثَلَاثًا)، وَلَا يُحَدِّثُ بِهَا أَحَدًا، وَيَتَحَوَّلُ عَنْ جَنْبِهِ الَّذِي كَانَ عَلَيْهِ', ref:'«الرؤيا الصالحة من الله، والحُلم من الشيطان…» (رواه البخاري ومسلم)', target:1 },
   ];
 
-  const KEY = 'zad_counts_sleep_v3';
-  function loadC(){ try { return JSON.parse(localStorage.getItem(KEY)||'{}'); } catch { return {}; } }
-  function saveC(c){ try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} }
-  const counts = loadC();
-
-  const container = document.getElementById('azkarList');
-  if(!container) return;
-
-  AZKAR_SLEEP.forEach(z => {
-    const item = document.createElement('div');
-    item.className = 'azkar-item';
-    item.id = 'dhikr-' + z.id;
-
-    const h3 = document.createElement('h3');
-    h3.textContent = z.title;
-
-    const text = document.createElement('div');
-    text.className = 'azkar-text';
-    text.textContent = z.text;
-
-    const ref = document.createElement('div');
-    ref.className = 'azkar-ref';
-    ref.textContent = z.ref;
-
-    const actions = document.createElement('div');
-    actions.className = 'azkar-actions';
-
-    const bCopy = document.createElement('button');
-    bCopy.type='button'; bCopy.textContent='📋 نسخ';
-    const bSpeak = document.createElement('button');
-    bSpeak.type='button'; bSpeak.textContent='🔊 استماع';
-    const bShare = document.createElement('button');
-    bShare.type='button'; bShare.textContent='📤 مشاركة';
-    const bCount = document.createElement('button');
-    bCount.type='button'; bCount.textContent='+ عدّ';
-    const badge = document.createElement('span');
-    badge.className='count-badge'; badge.textContent = (counts[z.id]||0) + ' / ' + z.target;
-    const bReset = document.createElement('button');
-    bReset.type='button'; bReset.textContent='إعادة';
-
-    actions.append(bCopy, bSpeak, bShare, bCount, badge, bReset);
-    item.append(h3, text, ref, actions);
-    container.appendChild(item);
-
-    if((counts[z.id]||0) >= z.target){ badge.style.background = 'var(--primary)'; badge.style.color = '#fff'; }
-
-    bCopy.addEventListener('click', async ()=>{ try { await copyText(z.text); showToast('تم النسخ ✓'); } catch { showToast('تعذّر النسخ'); } });
-    bSpeak.addEventListener('click', ()=> speak(z.text));
-    bShare.addEventListener('click', ()=> shareContent({ title: z.title, text: z.text, url: location.origin + '/azkar-sleep.html#dhikr-' + z.id }));
-    bCount.addEventListener('click', ()=>{
-      const cur = counts[z.id] || 0;
-      if(cur >= z.target) return;
-      counts[z.id] = cur + 1; saveC(counts);
-      badge.textContent = counts[z.id] + ' / ' + z.target;
-      if(counts[z.id] >= z.target){ badge.style.background = 'var(--primary)'; badge.style.color = '#fff'; showToast('اكتمل ✓'); }
-    });
-    bReset.addEventListener('click', ()=>{
-      delete counts[z.id]; saveC(counts);
-      badge.textContent = '0 / ' + z.target;
-      badge.style.background = 'var(--accent-light)';
-      badge.style.color = 'var(--primary)';
-    });
-  });
-
-  // رابط مباشر لذكر النوم عند فتح نتيجة البحث الشامل
-  function goHash() {
-    var match = /^#(dhikr-s\d+)$/.exec(location.hash);
-    var target = match && document.getElementById(match[1]);
-    if (target) setTimeout(function () {
-      target.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    }, 100);
-  }
-  window.addEventListener('hashchange', goHash);
-  goHash();
-
-  // البحث
-  const search = document.getElementById('azkarSearch');
-  if(search){
-    search.addEventListener('input', () => {
-      const q = search.value.trim().toLowerCase();
-      document.querySelectorAll('.azkar-item').forEach(item => {
-        const txt = item.textContent.toLowerCase();
-        item.style.display = (!q || txt.includes(q)) ? '' : 'none';
-      });
-    });
-  }
+var D=AZKAR_SLEEP,N=D.length,$=function(id){return document.getElementById(id)};
+var DAY=(function(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+var KEY='zad_sleep_counter_v1',HIST='zad_sleep_hist_v1',FAV='zad_sleep_favorites_v1';
+function read(k,f){try{var v=JSON.parse(localStorage.getItem(k));return v==null?f:v}catch(e){return f}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var S=read(KEY,null);if(!S||S.day!==DAY||typeof S.i!=='number'||!S.c||typeof S.c!=='object')S={day:DAY,i:0,c:{}};
+S.i=Math.max(0,Math.min(N,S.i));var H=read(HIST,{});if(!H||typeof H!=='object')H={};var F=read(FAV,[]);if(!Array.isArray(F))F=[];
+var zen=false,fontScale=Number(read('zad_sleep_font_v1',1)),autoTimer=null,advancing=false;if(!(fontScale>=.85&&fontScale<=1.35))fontScale=1;
+function notify(msg){if(typeof window.showToast==='function'){window.showToast(msg);return}var t=$('toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}}
+function ok(z){return(Number(S.c[z.id])||0)>=z.target}function done(){return D.filter(ok).length}
+function remaining(){for(var i=0;i<N;i++)if(!ok(D[i]))return i;return-1}
+function save(){write(KEY,S);var n=done();if(n>0){H[DAY]={done:n,total:N,full:n===N};write(HIST,H)}}
+function week(){var el=$('weekDots');el.innerHTML='';var active=0,labels=['أح','إث','ثل','أر','خم','جم','سب'];for(var off=6;off>=0;off--){var d=new Date();d.setDate(d.getDate()-off);var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),e=H[k],yes=Boolean(e&&(e.full||e.done>=Math.ceil(N*.6)));if(yes)active++;var dot=document.createElement('span');dot.className='zweek-dot'+(yes?' done':'');dot.textContent=labels[d.getDay()];dot.title=k+(yes?' — إنجاز جيد':'');el.appendChild(dot)}$('streakBadge').textContent='مواظبة الأسبوع: '+active+'/7'}
+function favorite(z){return F.indexOf(z.id)>=0}
+function favorites(){ $('favCount').textContent=F.length;$('favList').innerHTML='';if(!F.length){var p=document.createElement('span');p.textContent='لم تحفظ أذكارًا بعد.';$('favList').appendChild(p);return}F.forEach(function(id){var i=D.findIndex(function(z){return z.id===id});if(i<0)return;var b=document.createElement('button');b.type='button';b.textContent=D[i].title;b.addEventListener('click',function(){go(i);$('favPanel').open=false});$('favList').appendChild(b)})}
+function stopTimer(){if(autoTimer){clearTimeout(autoTimer);autoTimer=null}advancing=false}
+function ring(v,anim){var r=$('ring');if(!anim)r.style.transition='none';r.style.setProperty('--p',String(Math.max(0,Math.min(100,v))));if(!anim){void r.offsetWidth;r.style.transition=''}}
+function go(i){stopTimer();S.i=Math.max(0,Math.min(N,Number(i)||0));save();draw()}
+function draw(){
+var fin=S.i>=N,z=D[Math.min(S.i,N-1)],c=fin?0:Math.min(z.target,Math.max(0,Number(S.c[z.id])||0)),n=done(),r=remaining();
+$('pt').textContent=fin?'أتممت أذكار النوم':'الذكر '+(S.i+1)+' من '+N;$('doneStats').textContent='مكتمل: '+n+' / '+N;$('pf').style.width=((n/N)*100).toFixed(1)+'%';$('jumpRemaining').hidden=fin||r<0||r===S.i;$('stage').classList.toggle('zen-mode',zen);
+if(fin){$('st').textContent='تقبّل الله منك';$('sx').textContent='أتممت أذكار النوم، جعل الله ليلك سكينة وطمأنينة.';$('sx').className='sx';$('sf').hidden=true;$('ss').hidden=true}
+else{$('st').textContent=z.title;$('sx').textContent=z.text;$('sx').className='sx'+(z.text.length>220?' l':'');$('sf').hidden=true;$('ss').hidden=false;$('ss').textContent='المصدر: '+z.ref;ring((c/z.target)*100,false);$('cn').textContent=String(c);$('ct').textContent=z.target>1?'من '+z.target:'اضغط للعدّ'}
+$('ring').hidden=fin;$('tools').hidden=fin;$('again').hidden=!fin;$('prev').disabled=S.i<=0;$('next').disabled=fin;
+var favBtn=$('tools').querySelector('[data-a="favorite"]');favBtn.textContent=favorite(z)?'★ أُضيف للمفضلة':'☆ حفظ بالمفضلة';favBtn.classList.toggle('active-tool',favorite(z));
+var bs=$('zg').querySelectorAll('button');for(var k=0;k<bs.length;k++)bs[k].className=(ok(D[k])?'ok ':'')+(k===S.i?'cur':'');week()
+}
+function step(){if(S.i>=N||advancing)return;var z=D[S.i],c=Math.min(z.target,Math.max(0,Number(S.c[z.id])||0));if(c>=z.target){go(S.i+1);return}c++;S.c[z.id]=c;save();if(navigator.vibrate){try{navigator.vibrate(c>=z.target?[15,35,15]:8)}catch(e){}}var r=$('ring');r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop');if(c>=z.target){advancing=true;$('doneStats').textContent='مكتمل: '+done()+' / '+N;$('pf').style.width=((done()/N)*100).toFixed(1)+'%';ring(100,true);$('cn').textContent=String(z.target);week();autoTimer=setTimeout(function(){advancing=false;go(S.i+1)},620)}else{ring((c/z.target)*100,true);$('cn').textContent=String(c)}}
+D.forEach(function(z,i){var b=document.createElement('button');b.type='button';b.textContent=String(i+1);b.setAttribute('aria-label',z.title);b.addEventListener('click',function(){go(i)});$('zg').appendChild(b)});
+$('ring').addEventListener('click',step);$('jumpRemaining').addEventListener('click',function(){var i=remaining();if(i>=0)go(i)});$('prev').addEventListener('click',function(){go(S.i-1)});$('next').addEventListener('click',function(){go(S.i+1)});$('again').addEventListener('click',function(){S={day:DAY,i:0,c:{}};save();go(0)});
+$('tools').addEventListener('click',async function(e){var b=e.target.closest('button[data-a]');if(!b||S.i>=N)return;var a=b.dataset.a,z=D[S.i];
+if(a==='favorite'){var ix=F.indexOf(z.id);if(ix>=0)F.splice(ix,1);else F.push(z.id);write(FAV,F);favorites();draw();notify(ix>=0?'أزيل من المفضلة':'حُفظ في أذكارك المفضلة')}
+else if(a==='zen'){zen=!zen;$('stage').classList.toggle('zen-mode',zen);b.classList.toggle('active-tool',zen);notify(zen?'وضع التركيز الهادئ مفعّل':'تم إظهار المصدر')}
+else if(a==='font+'||a==='font-'){fontScale=Math.max(.85,Math.min(1.35,Number((fontScale+(a==='font+'?.08:-.08)).toFixed(2))));$('main').style.setProperty('--font-scale',String(fontScale));write('zad_sleep_font_v1',fontScale);notify('تم تحديث حجم الخط')}
+else if(a==='reset'){delete S.c[z.id];save();draw();notify('أُعيد عدّ الذكر الحالي')}
+else if(a==='copy'){var p=z.title+'\n\n'+z.text+'\n\nالمصدر: '+z.ref;try{if(typeof window.copyText==='function')await window.copyText(p);else if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(p);else throw Error();notify('تم نسخ الذكر ✓')}catch(err){notify('تعذّر النسخ في هذا المتصفح')}}
+else if(a==='speak'){if(typeof window.speak==='function')window.speak(z.text);else if('speechSynthesis'in window){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(z.text);u.lang='ar-SA';window.speechSynthesis.speak(u)}else notify('الاستماع غير مدعوم هنا')}
+else if(a==='share'){var p2=z.title+'\n'+z.text+'\nالمصدر: '+z.ref;if(typeof window.shareContent==='function')window.shareContent({title:z.title,text:p2,url:location.href.split('#')[0]});else if(navigator.share)navigator.share({title:z.title,text:p2,url:location.href.split('#')[0]}).catch(function(){});else{try{await navigator.clipboard.writeText(p2);notify('نُسخ الذكر لتتمكن من مشاركته')}catch(err){notify('المشاركة غير متاحة هنا')}}}
+});
+$('again').addEventListener('click',function(){S={day:DAY,i:0,c:{}};save();go(0)});
+favorites();$('main').style.setProperty('--font-scale',String(fontScale));draw();
 })();
+
 </script>
 <script src="./assets/mobile-menu.js?v=20261201-2"></script>
 </body>

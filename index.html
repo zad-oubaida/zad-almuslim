@@ -262,6 +262,116 @@ h1,h2,h3,.sub{text-wrap:balance}
  [data-theme=dark] .card:hover{box-shadow:0 16px 36px rgba(0,0,0,.34),0 0 0 1px rgba(57,169,168,.12)}
 }
 
+
+/* Homepage hero + floating navigation inspired by the supplied light/dark references */
+.hd{background:transparent;border:0}
+.hd .w{
+ height:60px;margin:8px auto;padding:0 14px;
+ border:1px solid rgba(22,126,128,.16);border-radius:999px;
+ background:rgba(255,255,255,.9);
+ box-shadow:0 8px 26px rgba(16,79,82,.10);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)
+}
+.hd .nav a{border-radius:999px}
+.hd .nav a.on,.hd .nav a:hover{background:#d9f5f5;color:#0d7375}
+.hero{
+ min-height:350px;padding:58px 0 48px;
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.88),transparent 58%),
+  linear-gradient(135deg,#c9f1f2 0%,#e9fbfa 48%,#b8e9eb 100%);
+}
+.hero:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.72;
+ background:
+  radial-gradient(ellipse 92px 68px at 17% 100%,rgba(34,157,160,.32) 0 68%,transparent 70%),
+  radial-gradient(ellipse 68px 52px at 25% 100%,rgba(34,157,160,.25) 0 68%,transparent 70%),
+  radial-gradient(ellipse 108px 78px at 83% 100%,rgba(34,157,160,.24) 0 68%,transparent 70%),
+  linear-gradient(to top,rgba(34,157,160,.20) 0 13%,transparent 13%),
+  linear-gradient(90deg,transparent 0 11%,rgba(34,157,160,.18) 11% 12%,transparent 12% 19%,rgba(34,157,160,.16) 19% 20%,transparent 20% 78%,rgba(34,157,160,.15) 78% 79%,transparent 79%);
+ -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.65) 48%,transparent 100%);
+ mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.65) 48%,transparent 100%)
+}
+.hero:after{
+ content:"";position:absolute;top:15%;inset-inline-end:13%;width:58px;height:58px;
+ border-radius:50%;opacity:0;pointer-events:none;
+ background:radial-gradient(circle at 38% 38%,transparent 0 42%,#f7edc7 45% 64%,transparent 67%);
+ filter:drop-shadow(0 0 12px rgba(255,239,181,.45))
+}
+.hero .w{z-index:2}
+.hero .bs{color:#8b7629;font-size:1.75rem}
+.hero h1{color:#075f61;text-shadow:0 2px 0 rgba(255,255,255,.35)}
+.hero .sub{color:#174f52;font-weight:700}
+.hero .btn.p{
+ background:linear-gradient(135deg,#18a7a5,#087d7e);
+ border-color:#0b8d8d;color:#fff;border-radius:18px;
+ box-shadow:0 9px 22px rgba(8,125,126,.25)
+}
+.hero .ul{color:#087f80}
+.hero .ck span{
+ background:rgba(255,255,255,.84);border-color:rgba(22,126,128,.12);
+ box-shadow:0 5px 16px rgba(16,79,82,.07);color:#24585a
+}
+.hero .ck .i{color:#07999a}
+.orn{opacity:.78}
+.o1{width:420px;height:420px;inset-inline-end:-145px;top:-145px}
+.o2{width:360px;height:360px;inset-inline-start:-145px;bottom:-165px}
+[data-theme=dark] .hd .w{
+ background:rgba(5,27,29,.88);border-color:rgba(92,208,207,.34);
+ box-shadow:0 8px 28px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.06)
+}
+[data-theme=dark] .hd .nav a.on,
+[data-theme=dark] .hd .nav a:hover{background:#075e60;color:#baf4f0}
+[data-theme=dark] .hero{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(26,151,151,.22),transparent 58%),
+  linear-gradient(145deg,#06282b 0%,#04191d 56%,#073337 100%)
+}
+[data-theme=dark] .hero:before{
+ opacity:.9;
+ background:
+  radial-gradient(ellipse 100px 70px at 17% 100%,rgba(20,133,137,.42) 0 68%,transparent 70%),
+  radial-gradient(ellipse 72px 54px at 25% 100%,rgba(20,133,137,.32) 0 68%,transparent 70%),
+  radial-gradient(ellipse 112px 80px at 83% 100%,rgba(20,133,137,.34) 0 68%,transparent 70%),
+  linear-gradient(to top,rgba(12,111,116,.30) 0 13%,transparent 13%),
+  linear-gradient(90deg,transparent 0 11%,rgba(37,158,159,.22) 11% 12%,transparent 12% 19%,rgba(37,158,159,.18) 19% 20%,transparent 20% 78%,rgba(37,158,159,.18) 78% 79%,transparent 79%);
+}
+[data-theme=dark] .hero:after{opacity:1}
+[data-theme=dark] .hero .bs{color:#79d9d5;text-shadow:0 0 18px rgba(73,209,204,.24)}
+[data-theme=dark] .hero h1{color:#f0f8f5;text-shadow:0 3px 18px rgba(0,0,0,.42)}
+[data-theme=dark] .hero .sub{color:#d3e9e6}
+[data-theme=dark] .hero .btn.p{
+ background:linear-gradient(135deg,#21b8b3,#087c80);
+ border-color:#43d0ca;color:#f5ffff;
+ box-shadow:0 0 0 1px rgba(103,230,223,.18),0 10px 28px rgba(0,0,0,.34),0 0 22px rgba(37,190,184,.18)
+}
+[data-theme=dark] .hero .ul{color:#6fe1dc}
+[data-theme=dark] .hero .ck span{
+ background:rgba(3,29,32,.72);border-color:rgba(91,204,201,.36);
+ color:#e0f4f1;box-shadow:0 5px 18px rgba(0,0,0,.24)
+}
+[data-theme=dark] .hero .ck .i{color:#65d6d1}
+[data-theme=dark] .orn{color:#39b8b5;opacity:.72}
+@media(max-width:900px){
+ .hd .w{height:58px;margin:6px 10px;padding:0 10px}
+ .hd .nav{top:calc(100% + 7px);border:1px solid var(--ln);border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+ .hero{min-height:320px;padding:46px 0 38px}
+ .hero:after{width:42px;height:42px;top:12%;inset-inline-end:8%}
+ .o1{width:300px;height:300px;inset-inline-end:-150px;top:-110px}
+ .o2{width:270px;height:270px;inset-inline-start:-150px;bottom:-140px}
+}
+@media(max-width:520px){
+ .hd .w{margin:5px 7px;height:54px}
+ .hero{min-height:300px;padding:40px 0 32px}
+ .hero .bs{font-size:1.35rem}
+ .hero h1{font-size:clamp(2rem,9vw,2.8rem);line-height:1.45}
+ .hero .sub{font-size:1.05rem;max-width:92%}
+ .hero .ck{gap:8px;margin-top:18px}
+ .hero .ck span{font-size:.86rem;padding:5px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero .bs,.hero h1,.hero .sub,.hero .cta,.hero .ck{animation:none!important}
+}
+
 </style>
 
   <link rel="canonical" href="https://zad-oubaida.github.io/zad-almuslim/">

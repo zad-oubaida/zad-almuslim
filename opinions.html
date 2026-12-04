@@ -69,10 +69,18 @@
       <p>شاركنا رأيك أو اقتراحك، وسننشره هنا بعد المراجعة</p>
     </div>
 
-    <!-- زر إرسال الاقتراح -->
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLScd-rAgtUar1g0s5kHfvkltON2bOb1R1AeZ9Pg6qcxeBqzQCA/viewform" target="_blank" rel="noopener noreferrer" class="submit-btn">
-      ✍️ أرسل رأيك أو اقتراحك
-    </a>
+    <form id="feedbackForm" class="opinion-card" novalidate>
+      <h3>أرسل رأيك أو اقتراحك</h3>
+      <p class="opinion-author" style="margin-bottom:16px">البريد الإلكتروني اختياري، ويمكننا استخدامه للرد عليك.</p>
+      <label for="visitorName">الاسم (اختياري)</label>
+      <input id="visitorName" name="name" maxlength="100" autocomplete="name" placeholder="اسمك" style="display:block;width:100%;padding:12px;margin:7px 0 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--text);font:inherit">
+      <label for="visitorEmail">البريد الإلكتروني (اختياري)</label>
+      <input id="visitorEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com" style="display:block;width:100%;padding:12px;margin:7px 0 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--text);font:inherit">
+      <label for="visitorMessage">رسالتك <span aria-hidden="true">*</span></label>
+      <textarea id="visitorMessage" name="message" required maxlength="3000" rows="6" placeholder="اكتب رأيك أو اقتراحك هنا..." style="display:block;width:100%;padding:12px;margin:7px 0 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--text);font:inherit;resize:vertical"></textarea>
+      <button class="submit-btn" id="feedbackSubmit" type="submit" style="margin-bottom:10px">إرسال الرسالة</button>
+      <p id="feedbackStatus" role="status" aria-live="polite" class="opinion-author"></p>
+    </form>
 
     <!-- قسم عرض الاقتراحات (ستضيفها يدوياً هنا) -->
     <div id="opinionsList">
@@ -109,6 +117,34 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 <script src="./assets/mobile-menu.js?v=20261201-2"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script id="zad-feedback-submit">
+(function(){
+  const form=document.getElementById('feedbackForm');
+  if(!form || !window.supabase)return;
+  const client=window.supabase.createClient(
+    'https://yhxreubqxnvqppmqhozf.supabase.co',
+    'sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X'
+  );
+  const status=document.getElementById('feedbackStatus');
+  const submit=document.getElementById('feedbackSubmit');
+  form.addEventListener('submit',async function(event){
+    event.preventDefault();
+    const name=document.getElementById('visitorName').value.trim();
+    const email=document.getElementById('visitorEmail').value.trim();
+    const message=document.getElementById('visitorMessage').value.trim();
+    if(!message){status.textContent='يرجى كتابة رسالتك أولاً.';return;}
+    if(email && !document.getElementById('visitorEmail').checkValidity()){status.textContent='يرجى التأكد من صحة البريد الإلكتروني.';return;}
+    submit.disabled=true;submit.textContent='جارٍ الإرسال...';status.textContent='';
+    const {error}=await client.from('feedback').insert({name:name||null,email:email||null,message});
+    if(error){status.textContent='تعذر إرسال الرسالة الآن. حاول مرة أخرى لاحقًا.';console.error('Feedback submission failed:',error);}
+    else{form.reset();status.textContent='وصلتنا رسالتك بنجاح، شكرًا لمساهمتك!';}
+    submit.disabled=false;submit.textContent='إرسال الرسالة';
+  });
+})();
+</script>
+
 
 <style id="zad-cookie-consent-style">
 #zad-cookie-consent{position:fixed;right:22px;bottom:22px;z-index:1000;width:min(390px,calc(100vw - 32px));padding:20px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);direction:rtl;text-align:right}

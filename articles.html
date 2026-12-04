@@ -11,7 +11,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/style.css?v=20261128-2">
-<link rel="manifest" href="./manifest.json">
 <link rel="canonical" href="https://zad-oubaida.github.io/zad-almuslim/articles.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="زاد عبيدة">
@@ -23,99 +22,120 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"المقالات — زاد عبيدة","description":"مقالات إيمانية غنية في العبادة والأخلاق وطلب العلم — زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/articles.html","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://zad-oubaida.github.io/zad-almuslim/#website","name":"زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/"}}</script>
 <style>
-:root{--g:#d4a537;--gl:#f0d98a;--gd:#06382c;--pr:var(--primary,#0b6b50)}
-.A{max-width:1040px;margin:0 auto;padding:0 14px 60px}
-.hero{position:relative;text-align:center;padding:26px 8px 18px;overflow:hidden}
-.hero svg{width:92px;height:92px;display:block;margin:0 auto 6px}
+:root{--g:#d4a537;--gl:#f0d98a;--gd:#06382c;--pr:#0b6b50;--bg:#f6f3ea;--cd:#fff;--tx:#1d2a25;--tm:#5f6f68;--ln:#e3dccb}
+html[data-theme=dark],html.dark,body.dark{--pr:#5fd0a8;--bg:#07130f;--cd:#0e1f19;--tx:#e6efe9;--tm:#93aba1;--ln:#1f3a30}
+html{overflow-x:clip}body{background:var(--bg);color:var(--tx);transition:background .3s,color .3s}
+html[data-theme=dark] .navbar,html.dark .navbar,body.dark .navbar,html[data-theme=dark] footer,html.dark footer,body.dark footer,html[data-theme=dark] .dropdown-content,html.dark .dropdown-content,body.dark .dropdown-content{background:#0a1a14!important;border-color:#1f3a30!important;color:#d9e6e0}
+html[data-theme=dark] .navbar a,html.dark .navbar a,body.dark .navbar a,html[data-theme=dark] footer a,html.dark footer a,body.dark footer a,html[data-theme=dark] footer h4,html.dark footer h4,body.dark footer h4,html[data-theme=dark] .dropdown-trigger,html.dark .dropdown-trigger,body.dark .dropdown-trigger,html[data-theme=dark] .brand span,html.dark .brand span{color:#d9e6e0!important}
+.A{max-width:1100px;margin:0 auto;padding:0 14px 70px}
+.hero{position:relative;margin-inline:calc(50% - 50vw);padding:clamp(44px,8vw,86px) 16px 96px;text-align:center;color:#fff;overflow:hidden;border-radius:0 0 52px 52px;background:radial-gradient(80% 120% at 85% 0,rgba(212,165,55,.32),transparent 55%),radial-gradient(70% 100% at 8% 100%,#12896a,transparent 60%),linear-gradient(160deg,#0b6b50,#06382c)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23d4a537' stroke-opacity='.18'%3E%3Crect x='18' y='18' width='44' height='44'/%3E%3Crect x='18' y='18' width='44' height='44' transform='rotate(45 40 40)'/%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(#000,transparent 90%);mask-image:linear-gradient(#000,transparent 90%)}
+.hero>*:not(.dust):not(.tgl){position:relative;z-index:1}
+.hero svg{width:clamp(96px,22vw,140px);height:auto;display:block;margin:0 auto 8px;filter:drop-shadow(0 0 18px rgba(212,165,55,.5))}
 .hero svg path{fill:none;stroke:var(--g);stroke-width:2;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:dr 2.2s ease forwards}
 .hero svg g{transform-origin:50px 50px;animation:sp 40s linear infinite}
-.bism{font:1.2rem Amiri,serif;color:var(--g)}
-.hero h1{font:700 clamp(2.4rem,8vw,3.6rem)/1.3 Amiri,serif;color:var(--pr);margin:4px 0}
-.hero h1 span{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(10px);animation:wi .9s ease forwards}
-.type{min-height:1.8em;font:1.05rem Amiri,serif;color:var(--text-muted)}
+.bism{font:clamp(1.2rem,4vw,1.7rem) Amiri,serif;color:var(--gl)}
+.hij{font:.9rem Cairo,sans-serif;color:rgba(255,255,255,.7);margin-top:2px}
+.hero h1{font:700 clamp(3.2rem,13vw,6.4rem)/1.2 Amiri,serif;margin:6px 0}
+.hero h1 span{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(12px);animation:wi .9s ease forwards;background:linear-gradient(180deg,#fff6cf,#d4a537);-webkit-background-clip:text;background-clip:text;color:transparent}
+.type{min-height:1.9em;font:clamp(1.05rem,3.5vw,1.4rem) Amiri,serif;color:rgba(255,255,255,.85)}
 .type::after{content:"";display:inline-block;width:2px;height:1em;background:var(--g);margin-inline-start:3px;vertical-align:middle;animation:bl 1s steps(2) infinite}
-.orn{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--g);margin:6px auto 0;max-width:260px}
-.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--g))}
-.orn::after{transform:scaleX(-1)}
-.sir{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:14px 0;padding:16px 18px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,var(--card),rgba(212,165,55,.08))}
-.ring{position:relative;width:78px;height:78px}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:7}
-.ring .bg{stroke:var(--line)}
-.ring .fg{stroke:var(--g);stroke-linecap:round;transition:stroke-dashoffset 1.2s ease}
-.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 1rem Cairo,sans-serif;color:var(--pr);line-height:1.1}
-.ring small{font-size:.6rem;color:var(--text-muted);font-weight:400}
-.sir h2{margin:0 0 2px;font:700 1.15rem Amiri,serif;color:var(--pr)}
-.sir p{margin:0 0 8px;font-size:.85rem;color:var(--text-muted)}
-.days{display:flex;gap:7px}
-.days i{width:24px;height:32px;border:1.5px solid var(--line);border-radius:99px 99px 5px 5px;display:grid;place-items:end center;font:normal .6rem Cairo,sans-serif;color:var(--text-muted);padding-bottom:2px}
-.days i.on{background:var(--g);border-color:var(--g);color:var(--gd);box-shadow:0 0 12px rgba(212,165,55,.6)}
-.feat{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-bottom:14px}
-.fb{position:relative;padding:16px 18px;border-radius:20px;border:1px solid var(--g);background:radial-gradient(120% 160% at 100% 0,#12896a,#0b6b50 55%,var(--gd));color:#fff;cursor:pointer;text-align:start;font:inherit}
-.fb small{display:block;color:var(--gl);font:600 .75rem Cairo,sans-serif}
-.fb b{display:block;font:700 1.15rem/1.6 Amiri,serif;margin-top:2px}
-.fb[hidden]{display:none}
-.tools{position:sticky;top:0;z-index:5;padding:8px 0;background:var(--bg,var(--card));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.row{display:flex;gap:8px;margin-bottom:8px}
-.q{flex:1;min-width:0;padding:12px 18px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--text);font:inherit}
+.orn{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--g);margin:8px auto 0;max-width:280px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--g))}.orn::after{transform:scaleX(-1)}
+.stats{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.stats div{min-width:92px;padding:10px 16px;border:1px solid rgba(212,165,55,.5);border-radius:18px;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.stats b{display:block;font:700 1.6rem/1.2 Amiri,serif;color:var(--gl)}.stats small{font:.75rem Cairo,sans-serif;color:rgba(255,255,255,.75)}
+.tgl{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-start:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--g);background:rgba(0,0,0,.25);color:var(--gl);font-size:1.2rem;cursor:pointer}
+.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.sir{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin:-52px 0 16px;position:relative;z-index:2;padding:20px 22px;border:1px solid var(--ln);border-radius:28px;background:var(--cd);box-shadow:0 24px 50px -28px rgba(6,56,44,.6)}
+.ring{position:relative;width:96px;height:96px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}.ring .bg{stroke:var(--ln)}.ring .fg{stroke:var(--g);stroke-linecap:round;transition:stroke-dashoffset 1.2s ease}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 1.15rem Cairo,sans-serif;color:var(--pr);line-height:1.1}.ring small{font-size:.62rem;color:var(--tm);font-weight:400}
+.sir h2{margin:0 0 2px;font:700 1.4rem Amiri,serif;color:var(--pr)}.sir p{margin:0 0 8px;font-size:.9rem;color:var(--tm)}
+.bdg{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:99px;font:700 .8rem Cairo,sans-serif;color:var(--pr);background:rgba(212,165,55,.18);border:1px solid rgba(212,165,55,.5)}
+.days{display:flex;gap:8px}.days i{width:28px;height:38px;border:1.5px solid var(--ln);border-radius:99px 99px 6px 6px;display:grid;place-items:end center;font:normal .62rem Cairo,sans-serif;color:var(--tm);padding-bottom:3px}
+.days i.on{background:var(--g);border-color:var(--g);color:var(--gd);box-shadow:0 0 14px rgba(212,165,55,.7)}
+.feat{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:18px}
+.fb{position:relative;overflow:hidden;padding:22px 22px;border-radius:26px;border:1px solid var(--g);background:radial-gradient(120% 160% at 100% 0,#12896a,#0b6b50 55%,var(--gd));color:#fff;cursor:pointer;text-align:start;font:inherit;transition:transform .2s}
+.fb:hover{transform:translateY(-3px)}.fb::after{content:"✦";position:absolute;left:14px;bottom:-14px;font-size:5rem;color:rgba(212,165,55,.18)}
+.fb small{display:block;color:var(--gl);font:700 .8rem Cairo,sans-serif}.fb b{display:block;font:700 1.45rem/1.6 Amiri,serif;margin-top:4px}.fb[hidden]{display:none}
+.tools{position:sticky;top:0;z-index:5;padding:10px 0;background:var(--bg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.row{display:flex;gap:10px;margin-bottom:10px}
+.q{flex:1;min-width:0;padding:15px 22px;border:1px solid var(--ln);border-radius:99px;background:var(--cd);color:var(--tx);font:inherit;font-size:1rem}
 .q:focus,button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-.rnd{flex:none;padding:0 16px;border:1px solid var(--g);border-radius:99px;background:rgba(212,165,55,.15);color:var(--pr);font:700 .85rem Cairo,sans-serif;cursor:pointer}
-.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--text-muted);font:600 .82rem Cairo,sans-serif;cursor:pointer}
+.rnd{flex:none;padding:0 22px;border:0;border-radius:99px;background:linear-gradient(135deg,var(--g),#b8881f);color:#2b1d00;font:700 .95rem Cairo,sans-serif;cursor:pointer;box-shadow:0 8px 20px -8px rgba(212,165,55,.8)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;padding:8px 18px;border:1px solid var(--ln);border-radius:99px;background:var(--cd);color:var(--tm);font:600 .88rem Cairo,sans-serif;cursor:pointer}
 .chips button.on{background:var(--pr);border-color:var(--g);color:#fff;box-shadow:0 0 0 3px rgba(212,165,55,.25)}
-.chips .sep{width:1px;background:var(--line);flex:none}
-.cnt{margin:6px 4px;font-size:.82rem;color:var(--text-muted)}
-.grid{display:grid;gap:16px;grid-template-columns:1fr}
-@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
-@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.grid .c:nth-child(3n+2){margin-top:24px}}
-.c{--c:var(--pr);position:relative;display:flex;flex-direction:column;gap:8px;padding:0 18px 14px;border:1px solid var(--line);border-radius:22px;background:var(--card);cursor:pointer;overflow:hidden;content-visibility:auto;contain-intrinsic-size:auto 250px;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s,border-color .2s,box-shadow .2s}
+html[data-theme=dark] .chips button.on,html.dark .chips button.on{color:#06382c}
+.chips .sep{width:1px;background:var(--ln);flex:none}
+.cnt{margin:8px 4px;font-size:.85rem;color:var(--tm)}
+.grid{display:grid;gap:20px;grid-template-columns:1fr;counter-reset:n}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}.grid .c:nth-child(3n+2){margin-top:30px}}
+.c{--c:var(--pr);--d:0s;counter-increment:n;position:relative;display:flex;flex-direction:column;gap:10px;padding:0 22px 16px;min-height:300px;border:1px solid var(--ln);border-radius:28px;background:var(--cd);cursor:pointer;overflow:hidden;content-visibility:auto;contain-intrinsic-size:auto 300px;opacity:0;transform:translate(var(--dx,0),26px) scale(.95);transition:opacity .6s var(--d),transform .75s cubic-bezier(.2,.8,.2,1) var(--d),border-color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
 .c.in{opacity:1;transform:none}
-.c::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(180px circle at var(--mx,50%) var(--my,0),rgba(212,165,55,.18),transparent)}
-.c:hover{border-color:var(--g);box-shadow:0 16px 30px -18px rgba(6,56,44,.6)}
-.c:hover::after{opacity:1}
-.c[hidden]{display:none}
-.arch{align-self:center;width:54px;height:64px;margin-top:-1px;display:grid;place-items:center;font-size:1.5rem;background:var(--c);border-radius:0 0 99px 99px;box-shadow:inset 0 -3px 0 rgba(255,255,255,.25)}
-.c h3{margin:2px 0 0;text-align:center;font:700 1.3rem/1.6 Amiri,serif;color:var(--pr)}
-.c p{margin:0;font-size:.88rem;line-height:1.9;color:var(--text-muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.cf{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px dashed var(--line);font-size:.78rem;color:var(--text-muted)}
-.cf .pl{padding:2px 10px;border-radius:99px;background:rgba(212,165,55,.18);color:var(--pr);font-weight:700}
-.st{border:0;background:none;font-size:1.3rem;color:var(--g);cursor:pointer;padding:2px 6px;line-height:1}
-.ok{position:absolute;top:8px;inset-inline-start:10px;font-size:.72rem;color:var(--pr);font-weight:700}
-.empty{text-align:center;color:var(--text-muted);padding:34px 0}
-#rd{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--card);color:var(--text);transform:translateY(100%);visibility:hidden;transition:transform .35s ease,visibility .35s}
+
+.c::before{content:counter(n,arabic-indic);position:absolute;top:6px;inset-inline-end:16px;font:700 3.2rem/1 Amiri,serif;color:transparent;-webkit-text-stroke:1.2px rgba(212,165,55,.45);pointer-events:none}
+.c::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,0),rgba(212,165,55,.2),transparent)}
+.c:hover{border-color:var(--g);box-shadow:0 22px 40px -22px rgba(6,56,44,.7)}.c:hover::after{opacity:1}.c[hidden]{display:none}
+.arch{align-self:center;width:66px;height:80px;display:grid;place-items:center;font-size:1.9rem;background:var(--c);border-radius:0 0 99px 99px;box-shadow:inset 0 -4px 0 rgba(255,255,255,.25),0 10px 20px -10px var(--c)}
+.c h3{margin:4px 0 0;text-align:center;font:700 1.5rem/1.6 Amiri,serif;color:var(--pr)}
+.c p{margin:0;font-size:.95rem;line-height:2;color:var(--tm);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cf{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px dashed var(--ln);font-size:.8rem;color:var(--tm)}
+.cf .pl{padding:3px 12px;border-radius:99px;background:rgba(212,165,55,.18);color:var(--pr);font-weight:700}
+.st{border:0;background:none;font-size:1.4rem;color:var(--g);cursor:pointer;padding:2px 6px;line-height:1}
+.ok{position:absolute;top:10px;inset-inline-start:14px;font-size:.74rem;color:var(--pr);font-weight:700}
+.empty{text-align:center;color:var(--tm);padding:34px 0}
+.sx{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:rgba(2,20,15,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.sx.on{opacity:1;visibility:visible}
+.sc{--c:var(--pr);position:relative;width:min(94vw,440px);padding:28px 24px 22px;text-align:center;border:2px solid var(--g);border-radius:32px;background:radial-gradient(120% 80% at 50% 0,rgba(212,165,55,.18),transparent 60%),var(--cd);color:var(--tx);box-shadow:0 40px 80px -20px rgba(0,0,0,.7)}
+.sc.flip{animation:fl .7s cubic-bezier(.2,.8,.2,1)}
+.sc .sb{font:700 .8rem Cairo,sans-serif;color:var(--g);letter-spacing:.05em}
+.sc .ar{margin:12px auto;width:84px;height:100px;display:grid;place-items:center;font-size:2.4rem;background:var(--c);border-radius:0 0 99px 99px;box-shadow:0 14px 28px -12px var(--c)}
+.sc .pl{display:inline-block;padding:3px 14px;border-radius:99px;background:rgba(212,165,55,.18);border:1px solid rgba(212,165,55,.5);color:var(--pr);font:700 .8rem Cairo,sans-serif}
+.sc h3{margin:10px 0 6px;font:700 1.7rem/1.5 Amiri,serif;color:var(--pr)}
+.sc p{margin:0 0 16px;font:1.1rem/2 Amiri,serif;color:var(--tm)}
+.sbt{display:grid;gap:10px}.sbt button{padding:13px;border-radius:16px;border:1px solid var(--ln);background:var(--cd);color:var(--pr);font:700 .95rem Cairo,sans-serif;cursor:pointer}
+.sbt .go{border:0;background:linear-gradient(135deg,var(--g),#b8881f);color:#2b1d00}
+.sxc{position:absolute;top:12px;inset-inline-start:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);background:transparent;color:var(--tm);cursor:pointer}
+#rd{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--cd);color:var(--tx);transform:translateY(100%);visibility:hidden;transition:transform .35s ease,visibility .35s}
 #rd.on{transform:none;visibility:visible}
-#rd .pg{height:4px;background:var(--line)}
-#rd .pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--gl))}
+#rd.sepia{background:#f4ecd8;color:#3b2f1d;--cd:#f4ecd8;--tx:#3b2f1d;--tm:#7a6a4f;--ln:#d9c9a3;--pr:#6b4a12}
+#rd.night{background:#0b1512;color:#d9e6e0;--cd:#0b1512;--tx:#d9e6e0;--tm:#8fa89f;--ln:#22382f;--pr:#6fd1ad}
+#rd .pg{height:5px;background:var(--ln)}#rd .pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--gl))}
 .rh{display:flex;align-items:center;gap:6px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:radial-gradient(120% 200% at 50% 0,#12896a,#0b6b50 55%,var(--gd));border-bottom:2px solid var(--g)}
 .rh b{flex:1;min-width:0;font:700 1.1rem/1.4 Amiri,serif;color:var(--gl);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rh button{flex:none;min-width:38px;height:38px;border:1px solid var(--g);border-radius:99px;background:transparent;color:var(--gl);font:700 .85rem Cairo,sans-serif;cursor:pointer}
-.rb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px 18px 40px}
-.rin{max-width:720px;margin:0 auto;font-family:Amiri,serif;font-size:var(--fs,1.25rem);line-height:2.2}
-.rin h3{margin:26px 0 8px;padding-right:12px;border-right:3px solid var(--g);font:700 1.05rem/1.8 Cairo,sans-serif;color:var(--pr)}
+.rh button{flex:none;min-width:40px;height:40px;border:1px solid var(--g);border-radius:99px;background:transparent;color:var(--gl);font:700 .85rem Cairo,sans-serif;cursor:pointer}
+.rb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:20px 18px 50px}
+.rin{max-width:720px;margin:0 auto;font-family:Amiri,serif;font-size:var(--fs,1.3rem);line-height:2.25}
+.rin h3{margin:28px 0 8px;padding-right:12px;border-right:3px solid var(--g);font:700 1.05rem/1.8 Cairo,sans-serif;color:var(--pr)}
 .rin p{margin:0 0 12px}.rin ul{margin:0 0 14px;padding:0 22px 0 0}.rin li{margin-bottom:6px}.rin strong{color:var(--pr)}
-.rin .t{font:700 1.8rem/1.6 Amiri,serif;color:var(--pr);margin:0 0 4px;text-align:center}
-.rin .m{display:flex;gap:10px;justify-content:center;font:.8rem Cairo,sans-serif;color:var(--text-muted);margin-bottom:16px}
+.rin .t{font:700 2rem/1.6 Amiri,serif;color:var(--pr);margin:0 0 4px;text-align:center}
+.rin .m{display:flex;gap:10px;justify-content:center;font:.8rem Cairo,sans-serif;color:var(--tm);margin-bottom:16px}
 .dn{margin:24px 0 8px;padding:14px;text-align:center;border:1px dashed var(--g);border-radius:18px;font:700 1.1rem Amiri,serif;color:var(--pr)}
 .rm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-.rm button,.nv button{padding:11px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--pr);font:600 .85rem/1.6 Cairo,sans-serif;cursor:pointer;text-align:start}
-.nv{display:flex;gap:10px;margin-top:18px}.nv button{flex:1;text-align:center}
-.nv button:disabled{opacity:.4}
-.tst{position:fixed;bottom:24px;inset-inline:0;margin:auto;width:max-content;max-width:90%;padding:10px 20px;border-radius:99px;background:var(--gd);color:var(--gl);border:1px solid var(--g);z-index:200;font:600 .85rem Cairo,sans-serif;opacity:0;pointer-events:none;transition:opacity .3s}
-.tst.on{opacity:1}
-@keyframes dr{to{stroke-dashoffset:0}}@keyframes sp{to{transform:rotate(360deg)}}
-@keyframes wi{to{opacity:1;filter:none;transform:none}}@keyframes bl{50%{opacity:0}}
-@media(max-width:520px){.feat{grid-template-columns:1fr}.sir{grid-template-columns:1fr;justify-items:center;text-align:center}.days{justify-content:center}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 span,.c{opacity:1;filter:none;transform:none}.hero svg path{stroke-dashoffset:0}}
-.hij{font:.9rem Cairo,sans-serif;color:var(--text-muted);margin-top:2px}
-.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.hero>*:not(.dust){position:relative;z-index:1}
-.bdg{display:inline-block;margin:0 0 8px;padding:3px 12px;border-radius:99px;font:700 .8rem Cairo,sans-serif;color:var(--pr);background:rgba(212,165,55,.18);border:1px solid rgba(212,165,55,.5)}
-#rd.sepia{background:#f4ecd8;color:#3b2f1d;--card:#f4ecd8;--text:#3b2f1d;--text-muted:#7a6a4f;--line:#d9c9a3;--pr:#6b4a12}
-#rd.night{background:#0b1512;color:#d9e6e0;--card:#0b1512;--text:#d9e6e0;--text-muted:#8fa89f;--line:#22382f;--pr:#6fd1ad}
+.rm button,.nv button{padding:12px;border:1px solid var(--ln);border-radius:16px;background:var(--cd);color:var(--pr);font:600 .85rem/1.6 Cairo,sans-serif;cursor:pointer;text-align:start}
+.nv{display:flex;gap:10px;margin-top:18px}.nv button{flex:1;text-align:center}.nv button:disabled{opacity:.4}
 .spk{background:rgba(212,165,55,.22);border-radius:10px;box-shadow:0 0 0 6px rgba(212,165,55,.22)}
-.shc{position:fixed;z-index:150;bottom:28px;inset-inline:0;margin:auto;width:max-content;padding:12px 22px;border:1px solid var(--g);border-radius:99px;background:var(--gd);color:var(--gl);font:700 .9rem Cairo,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer}
-.shc[hidden]{display:none}
+.shc{position:fixed;z-index:150;bottom:28px;inset-inline:0;margin:auto;width:max-content;padding:12px 22px;border:1px solid var(--g);border-radius:99px;background:var(--gd);color:var(--gl);font:700 .9rem Cairo,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer}.shc[hidden]{display:none}
+.tst{position:fixed;bottom:24px;inset-inline:0;margin:auto;width:max-content;max-width:90%;padding:10px 20px;border-radius:99px;background:var(--gd);color:var(--gl);border:1px solid var(--g);z-index:200;font:600 .85rem Cairo,sans-serif;opacity:0;pointer-events:none;transition:opacity .3s}.tst.on{opacity:1}
+@keyframes dr{to{stroke-dashoffset:0}}@keyframes sp{to{transform:rotate(360deg)}}@keyframes wi{to{opacity:1;filter:none;transform:none}}@keyframes bl{50%{opacity:0}}
+@keyframes fl{from{opacity:0;transform:perspective(900px) rotateY(-80deg) scale(.8)}to{opacity:1;transform:none}}
+@media(max-width:560px){.feat{grid-template-columns:1fr}.sir{grid-template-columns:1fr;justify-items:center;text-align:center;margin-top:-44px}.days{justify-content:center}.hero{border-radius:0 0 36px 36px}.rnd{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 span,.c{opacity:1;filter:none;transform:none}.hero svg path{stroke-dashoffset:0}}
+.c.in.tl{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px);transition:transform .15s ease-out,border-color .2s,box-shadow .2s}
+.pop{animation:pop .55s cubic-bezier(.2,.8,.2,1) backwards}
+#gl{position:fixed;top:0;left:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:999;opacity:0;transition:opacity .35s;will-change:transform;background:radial-gradient(circle,rgba(212,165,55,.30),rgba(212,165,55,.10) 42%,transparent 70%)}
+html[data-theme=dark] #gl,html.dark #gl,body.dark #gl{background:radial-gradient(circle,rgba(240,217,138,.22),rgba(212,165,55,.08) 42%,transparent 70%)}
+.rin.sw{animation:sw .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.94)}}
+@keyframes sw{from{opacity:0;transform:translateX(var(--sd,0))}}
+button,.c,.fb{touch-action:manipulation}
+#rd{height:100vh;height:100dvh}
+.rb{padding-bottom:calc(50px + env(safe-area-inset-bottom))}
+@media(max-width:560px){.c{min-height:0}.c::before{font-size:2.5rem}.fb{padding:18px}.fb b{font-size:1.25rem}.row{gap:8px}.rnd{font-size:.85rem;padding:0 14px}.q{padding:13px 18px}.stats div{min-width:84px;padding:8px 12px}.sc{padding:24px 18px 18px}.rin{line-height:2.1}.hero{padding-bottom:84px}#gl{width:240px;height:240px;margin:-120px 0 0 -120px}}
+@media(prefers-reduced-motion:reduce){#gl{display:none}.pop,.rin.sw{animation:none}}
 </style>
 </head>
 <body>
@@ -136,12 +156,13 @@
 </nav>
 
 <main class="A">
-  <header class="hero">
+  <header class="hero"><button class="tgl" id="tgl" type="button" aria-label="الوضع الليلي">🌙</button>
     <svg viewBox="0 0 100 100" aria-hidden="true"><g><path d="M50 8L63 24 82 18 76 37 92 50 76 63 82 82 63 76 50 92 37 76 18 82 24 63 8 50 24 37 18 18 37 24Z"/><path d="M50 22L70 30 78 50 70 70 50 78 30 70 22 50 30 30Z"/></g></svg>
     <div class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <h1 id="h1">المقالات</h1>
     <div class="type" id="ty" aria-live="off"></div>
     <div class="orn">✦</div>
+    <div class="stats"><div><b id="s1">0</b><small>مقالة</small></div><div><b id="s2">0</b><small>تصنيفات</small></div><div><b id="s3">0</b><small>دقيقة قراءة</small></div></div>
   </header>
 
   <section class="sir" aria-label="سراج القراءة">
@@ -169,6 +190,8 @@
   <div class="rb" id="rb"><div class="rin" id="ri"></div></div>
 </div>
 
+<div class="sx" id="sx" role="dialog" aria-modal="true" aria-label="بطاقة مفاجأة"><div class="sc" id="sc"><button class="sxc" id="sxc" type="button" aria-label="إغلاق">✕</button><div class="sb">✦ مفاجأتك اليوم ✦</div><div class="ar"></div><span class="pl"></span><h3></h3><p></p><div class="sbt"><button class="go" id="sgo" type="button">📖 اقرأ المقال</button><button id="sx2" type="button">🎲 بطاقة أخرى</button></div></div></div>
+
 <footer>
   <div class="wrap">
     <div class="footer-inner">
@@ -187,20 +210,922 @@
 <button class="back-to-top" id="backToTop" type="button" aria-label="العودة للأعلى">↑</button>
 
 <script>
+
+// مقالات السنة - 30 مقالة (ملف واحد)
+window.EXTRA_ARTICLES = window.EXTRA_ARTICLES || {};
+Object.assign(window.EXTRA_ARTICLES, {
+
+  s_rawatib: {
+    category: 'العبادة',
+    title: 'السنن الرواتب: بيت في الجنة',
+    body: `
+      <p>السنن الرواتب هي النوافل المرتبطة بالصلوات المفروضة، وقد كان النبي ﷺ يحافظ عليها في الحضر، وهي تجبر ما قد يقع في الفرائض من نقص، وتزيد العبد قرباً من ربه.</p>
+      <h3>بيت في الجنة</h3>
+      <p>عن أم حبيبة رضي الله عنها قالت: سمعت رسول الله ﷺ يقول: «ما من عبد مسلم يصلي لله كل يوم ثنتي عشرة ركعة تطوعاً غير فريضة، إلا بنى الله له بيتاً في الجنة» (رواه مسلم).</p>
+      <h3>تفصيل الاثنتي عشرة ركعة</h3>
+      <p>بيّن النبي ﷺ أنها: أربع ركعات قبل الظهر، وركعتان بعدها، وركعتان بعد المغرب، وركعتان بعد العشاء، وركعتان قبل الفجر (رواه الترمذي وصححه الألباني).</p>
+      <h3>ركعتا الفجر</h3>
+      <p>قال ﷺ: «ركعتا الفجر خيرٌ من الدنيا وما فيها» (رواه مسلم). وقالت عائشة رضي الله عنها: لم يكن النبي ﷺ على شيء من النوافل أشدّ تعاهداً منه على ركعتي الفجر (متفق عليه). وكان يخففهما ويقرأ فيهما بسورتي ﴿قُلْ يَا أَيُّهَا الْكَافِرُونَ﴾ و﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾ (رواه مسلم).</p>
+      <h3>النوافل تكمل الفرائض</h3>
+      <p>قال ﷺ: «إن أول ما يُحاسب به العبد يوم القيامة صلاته، فإن وُجدت تامة كُتبت تامة، وإن كان انتقص منها شيء قال: انظروا هل لعبدي من تطوع فتُكمّلوا بها فريضته؟» (رواه أبو داود والترمذي وصححه الألباني).</p>
+      <h3>فوائد المحافظة عليها</h3>
+      <ul>
+        <li>بناء بيت في الجنة بإذن الله.</li>
+        <li>جبر النقص والخلل في الفرائض.</li>
+        <li>التعود على الطاعة والمداومة على العمل الصالح.</li>
+        <li>التأسي بالنبي ﷺ في عبادته.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> حافظ على السنن الرواتب، وصلِّ النوافل في البيت أحياناً فقد قال ﷺ: «أفضل صلاة المرء في بيته إلا المكتوبة» (متفق عليه).</p>
+    `
+  },
+
+  s_witr: {
+    category: 'العبادة',
+    title: 'صلاة الوتر: ختام الليل',
+    body: `
+      <p>الوتر من آكد السنن، وقد حافظ عليه النبي ﷺ سفراً وحضراً. وسُمّي وتراً لأن عدد ركعاته فردي، وهو ختام صلاة الليل.</p>
+      <h3>الوتر يحبه الله</h3>
+      <p>قال النبي ﷺ: «يا أهل القرآن، أوتروا، فإن الله وتر يحب الوتر» (رواه أبو داود والترمذي وصححه الألباني).</p>
+      <h3>عدد ركعات الوتر</h3>
+      <p>قال ﷺ: «الوتر حق على كل مسلم، فمن أحب أن يوتر بخمس فليفعل، ومن أحب أن يوتر بثلاث فليفعل، ومن أحب أن يوتر بواحدة فليفعل» (رواه أبو داود والنسائي وصححه الألباني). فالأمر فيه سعة، وأقله ركعة واحدة.</p>
+      <h3>آخر صلاة الليل</h3>
+      <p>قال ﷺ: «اجعلوا آخر صلاتكم بالليل وتراً» (متفق عليه). وقال ﷺ: «صلاة الليل مثنى مثنى، فإذا خشي أحدكم الصبح صلى ركعة واحدة توتر له ما قد صلى» (متفق عليه).</p>
+      <h3>متى يوتر المسلم؟</h3>
+      <p>قال ﷺ: «من خاف ألا يقوم من آخر الليل فليوتر أوله، ومن طمع أن يقوم آخره فليوتر آخر الليل، فإن صلاة آخر الليل مشهودة، وذلك أفضل» (رواه مسلم). وقد أوصى النبي ﷺ أبا هريرة أن يوتر قبل أن ينام (متفق عليه).</p>
+      <h3>ما يُقرأ في الوتر</h3>
+      <ul>
+        <li>كان ﷺ يقرأ في الوتر بـ﴿سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى﴾ و﴿قُلْ يَا أَيُّهَا الْكَافِرُونَ﴾ و﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾ (رواه النسائي وصححه الألباني).</li>
+        <li>ويُسنّ الدعاء بعده بقول: «اللهم إني أعوذ برضاك من سخطك، وبمعافاتك من عقوبتك، وأعوذ بك منك، لا أحصي ثناءً عليك» (رواه أبو داود والترمذي وصححه الألباني).</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> لا تترك الوتر ولو بركعة، فهو ختام يومك وطريق إلى قيام الليل.</p>
+    `
+  },
+
+  s_duha: {
+    category: 'العبادة',
+    title: 'صلاة الضحى: صدقة عن كل مفصل',
+    body: `
+      <p>صلاة الضحى من السنن العظيمة التي تغفل عنها كثير من الناس، وفيها كنوز من الأجر في وقت يكون فيه الناس مشغولين بدنياهم.</p>
+      <h3>تجزئ عن الصدقات</h3>
+      <p>عن أبي ذر رضي الله عنه أن النبي ﷺ قال: «يصبح على كل سُلامى من أحدكم صدقة، فكل تسبيحة صدقة، وكل تحميدة صدقة، وكل تهليلة صدقة، وكل تكبيرة صدقة، وأمر بالمعروف صدقة، ونهي عن المنكر صدقة، ويجزئ من ذلك ركعتان يركعهما من الضحى» (رواه مسلم).</p>
+      <p>والسُّلامى هي مفاصل الجسد، وهي ثلاثمائة وستون مفصلاً كما في الحديث الصحيح، فإذا أصبح الإنسان فعليه صدقة شكراً لله على سلامتها.</p>
+      <h3>وصية النبي ﷺ</h3>
+      <p>قال أبو هريرة رضي الله عنه: أوصاني خليلي ﷺ بثلاث: صيام ثلاثة أيام من كل شهر، وركعتي الضحى، وأن أوتر قبل أن أنام (متفق عليه).</p>
+      <h3>صلاة الأوابين</h3>
+      <p>قال ﷺ: «صلاة الأوابين حين ترمض الفِصال» (رواه مسلم). أي حين يشتد الحر وتحترق أخفاف صغار الإبل، فهذا أفضل وقتها.</p>
+      <h3>وقتها وعدد ركعاتها</h3>
+      <ul>
+        <li>يبدأ وقتها بعد ارتفاع الشمس قدر رمح (نحو ربع ساعة بعد الشروق)، وينتهي قبيل الزوال.</li>
+        <li>أقلها ركعتان، وأكثرها ما شاء الله، وكان ﷺ يصلي أربعاً ويزيد ما شاء (رواه مسلم).</li>
+        <li>تُصلّى مثنى مثنى بتسليمة بعد كل ركعتين.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> داوم على ركعتي الضحى، فهما صدقة عن جميع مفاصل جسدك وكنز يومي لا يكلّفك إلا دقائق.</p>
+    `
+  },
+
+  s_jamaa: {
+    category: 'العبادة',
+    title: 'صلاة الجماعة: فضل وأجر',
+    body: `
+      <p>شرع الله الجماعة في الصلاة لتجتمع القلوب وتتآلف الأرواح، وفيها من الفضل ما لا يخفى. وقد قال تعالى: ﴿وَارْكَعُوا مَعَ الرَّاكِعِينَ﴾ [البقرة: 43].</p>
+      <h3>سبع وعشرون درجة</h3>
+      <p>قال النبي ﷺ: «صلاة الجماعة تفضل صلاة الفذّ بسبع وعشرين درجة» (متفق عليه).</p>
+      <h3>نُزل في الجنة</h3>
+      <p>قال ﷺ: «من غدا إلى المسجد أو راح أعدّ الله له في الجنة نُزلاً كلما غدا أو راح» (متفق عليه).</p>
+      <h3>كل خطوة بدرجة</h3>
+      <p>قال ﷺ: «من تطهّر في بيته ثم مشى إلى بيت من بيوت الله ليقضي فريضة من فرائض الله كانت خطواته إحداها تحط خطيئة والأخرى ترفع درجة» (رواه مسلم). وقال: «بشّر المشّائين في الظلم إلى المساجد بالنور التام يوم القيامة» (رواه أبو داود والترمذي وصححه الألباني).</p>
+      <h3>فضل الفجر والعشاء في جماعة</h3>
+      <p>قال ﷺ: «من صلى العشاء في جماعة فكأنما قام نصف الليل، ومن صلى الصبح في جماعة فكأنما صلى الليل كله» (رواه مسلم). وقال: «أثقل الصلاة على المنافقين صلاة العشاء وصلاة الفجر، ولو يعلمون ما فيهما لأتوهما ولو حبواً» (متفق عليه).</p>
+      <h3>الصف الأول</h3>
+      <p>قال ﷺ: «لو يعلم الناس ما في النداء والصف الأول ثم لم يجدوا إلا أن يستهموا عليه لاستهموا عليه» (متفق عليه).</p>
+      <h3>فوائد الجماعة</h3>
+      <ul>
+        <li>تعويد الأمة على الانضباط والنظام ووحدة الصف.</li>
+        <li>التعارف والتواصل بين المسلمين وتفقد أحوال بعضهم.</li>
+        <li>حفظ العبد من الغفلة والكسل.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> اجعل المسجد بيتك الثاني، وحافظ على الصلوات في جماعة ما استطعت.</p>
+    `
+  },
+
+  s_adhan: {
+    category: 'الأذكار',
+    title: 'الأذان وإجابة المؤذن',
+    body: `
+      <p>الأذان شعيرة عظيمة من شعائر الإسلام، يعلن دخول وقت الصلاة ويدعو الناس إلى الفلاح. ومن السنة أن يجيب المسلم المؤذن ويدعو بعده.</p>
+      <h3>قل مثل ما يقول</h3>
+      <p>قال النبي ﷺ: «إذا سمعتم المؤذن فقولوا مثل ما يقول، ثم صلّوا عليّ، فإنه من صلى عليّ صلاة صلى الله عليه بها عشراً، ثم سلوا الله لي الوسيلة، فإنها منزلة في الجنة لا تنبغي إلا لعبد من عباد الله، وأرجو أن أكون أنا هو، فمن سأل لي الوسيلة حلّت له الشفاعة» (رواه مسلم).</p>
+      <h3>الحيعلتان</h3>
+      <p>وإذا قال المؤذن: «حيّ على الصلاة» و«حيّ على الفلاح» قال السامع: «لا حول ولا قوة إلا بالله» (رواه مسلم).</p>
+      <h3>الدعاء بعد الأذان</h3>
+      <p>قال ﷺ: «من قال حين يسمع النداء: اللهم ربّ هذه الدعوة التامة والصلاة القائمة، آتِ محمداً الوسيلة والفضيلة، وابعثه مقاماً محموداً الذي وعدته، حلّت له شفاعتي يوم القيامة» (رواه البخاري).</p>
+      <h3>الدعاء بين الأذان والإقامة</h3>
+      <p>قال ﷺ: «الدعاء لا يُرد بين الأذان والإقامة» (رواه أبو داود والترمذي وصححه الألباني). فاغتنم هذا الوقت بالدعاء.</p>
+      <h3>فضل الأذان</h3>
+      <ul>
+        <li>قال ﷺ: «لا يسمع مدى صوت المؤذن جنّ ولا إنس ولا شيء إلا شهد له يوم القيامة» (رواه البخاري).</li>
+        <li>وقال: «المؤذنون أطول الناس أعناقاً يوم القيامة» (رواه مسلم).</li>
+        <li>وإذا سمع الشيطان النداء أدبر وله ضراط حتى لا يسمع التأذين (متفق عليه).</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> أجب المؤذن بقلبك ولسانك، ثم صلِّ على النبي ﷺ وادعُ بالوسيلة، تنل شفاعته بإذن الله.</p>
+    `
+  },
+
+  s_masjid: {
+    category: 'العبادة',
+    title: 'آداب المسجد وفضل عمارته',
+    body: `
+      <p>المساجد بيوت الله في أرضه، وقد شرّفها وأمر بتعظيمها. قال تعالى: ﴿إِنَّمَا يَعْمُرُ مَسَاجِدَ اللَّهِ مَنْ آمَنَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ وَأَقَامَ الصَّلَاةَ وَآتَى الزَّكَاةَ﴾ [التوبة: 18].</p>
+      <h3>أحب البلاد إلى الله</h3>
+      <p>قال النبي ﷺ: «أحبّ البلاد إلى الله مساجدها، وأبغض البلاد إلى الله أسواقها» (رواه مسلم).</p>
+      <h3>بناء المساجد</h3>
+      <p>قال ﷺ: «من بنى مسجداً لله بنى الله له مثله في الجنة» (متفق عليه).</p>
+      <h3>تحية المسجد</h3>
+      <p>قال ﷺ: «إذا دخل أحدكم المسجد فلا يجلس حتى يصلي ركعتين» (متفق عليه).</p>
+      <h3>دعاء الدخول والخروج</h3>
+      <p>قال ﷺ: «إذا دخل أحدكم المسجد فليقل: اللهم افتح لي أبواب رحمتك، وإذا خرج فليقل: اللهم إني أسألك من فضلك» (رواه مسلم). ويُقدّم الداخل رجله اليمنى عند الدخول واليسرى عند الخروج.</p>
+      <h3>مجالس الذكر والعلم</h3>
+      <p>قال ﷺ: «ما اجتمع قوم في بيت من بيوت الله يتلون كتاب الله ويتدارسونه بينهم، إلا نزلت عليهم السكينة، وغشيتهم الرحمة، وحفّتهم الملائكة، وذكرهم الله فيمن عنده» (رواه مسلم).</p>
+      <h3>آداب المسجد</h3>
+      <ul>
+        <li>التطيب والنظافة وترك الروائح المؤذية، فقد نهى ﷺ آكل الثوم والبصل عن قرب المسجد (رواه مسلم).</li>
+        <li>خفض الصوت وترك رفعه بما يشوّش على المصلين، ونهى ﷺ عن نشدان الضالة في المسجد (رواه مسلم).</li>
+        <li>عدم البيع والشراء فيه (رواه الترمذي وصححه الألباني).</li>
+        <li>الإقبال على الذكر والصلاة والقراءة.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> عظّم بيوت الله بحفظ آدابها، وأكثر من التردد عليها، فإنها مأوى المتقين.</p>
+    `
+  },
+
+  s_siwak: {
+    category: 'العبادة',
+    title: 'السواك وسنن الفطرة',
+    body: `
+      <p>من محاسن الإسلام عنايته بنظافة المسلم وطهارة بدنه. وقد بيّن النبي ﷺ سنن الفطرة التي فُطر الناس عليها، وحثّ على السواك في أوقات كثيرة.</p>
+      <h3>السواك مرضاة للرب</h3>
+      <p>قال النبي ﷺ: «لولا أن أشق على أمتي لأمرتهم بالسواك عند كل صلاة» (متفق عليه). وقال: «السواك مطهرة للفم مرضاة للرب» (رواه النسائي وأحمد، وعلّقه البخاري بصيغة الجزم).</p>
+      <h3>مواطن استحباب السواك</h3>
+      <p>كان ﷺ إذا قام من الليل يشوص فاه بالسواك (متفق عليه)، وكان إذا دخل بيته بدأ بالسواك (رواه مسلم). ويتأكد عند الوضوء والصلاة وقراءة القرآن وتغير رائحة الفم والاستيقاظ من النوم.</p>
+      <h3>خصال الفطرة</h3>
+      <p>قال ﷺ: «الفطرة خمس: الختان، والاستحداد، وقصّ الشارب، وتقليم الأظفار، ونتف الإبط» (متفق عليه). وفي صحيح مسلم: «عشر من الفطرة: قصّ الشارب، وإعفاء اللحية، والسواك، واستنشاق الماء، وقصّ الأظفار، وغسل البراجم، ونتف الإبط، وحلق العانة، وانتقاص الماء» يعني الاستنجاء.</p>
+      <h3>التوقيت</h3>
+      <p>قال أنس رضي الله عنه: وُقّت لنا في قصّ الشارب وتقليم الأظفار ونتف الإبط وحلق العانة ألا نترك أكثر من أربعين ليلة (رواه مسلم).</p>
+      <h3>مخالفة المشركين في الهيئة</h3>
+      <p>قال ﷺ: «خالفوا المشركين: وفّروا اللحى، وأحفوا الشوارب» (متفق عليه).</p>
+      <h3>فوائد هذه السنن</h3>
+      <ul>
+        <li>نظافة الجسم وطيب الرائحة، وهو من أدب الاجتماع بالناس والملائكة.</li>
+        <li>الوقاية من الأمراض وتحسين الصحة.</li>
+        <li>اتباع هدي النبي ﷺ والأجر على ذلك.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> اجعل السواك رفيقك في اليوم والليلة، وحافظ على سنن الفطرة فهي من علامات الفطرة السليمة.</p>
+    `
+  },
+
+  s_ayat_kursi: {
+    category: 'القرآن',
+    title: 'فضل آية الكرسي والإخلاص والمعوذتين',
+    body: `
+      <p>اختص الله بعض سور القرآن وآياته بفضائل عظيمة، وقد بيّنها النبي ﷺ لنعتني بها قراءة وحفظاً وتدبراً.</p>
+      <h3>آية الكرسي: أعظم آية</h3>
+      <p>قال النبي ﷺ لأُبيّ بن كعب رضي الله عنه: «يا أبا المنذر، أتدري أي آية من كتاب الله معك أعظم؟» قال: ﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ﴾، فضرب في صدره وقال: «والله ليهنك العلم أبا المنذر» (رواه مسلم). وفيها أسماء الله وصفاته العظيمة وإثبات التوحيد.</p>
+      <h3>الحفظ من الشيطان</h3>
+      <p>قال ﷺ لأبي هريرة: «إذا أويت إلى فراشك فاقرأ آية الكرسي، فإنه لن يزال عليك من الله حافظ، ولا يقربك شيطان حتى تصبح» (رواه البخاري).</p>
+      <h3>سورة الإخلاص تعدل ثلث القرآن</h3>
+      <p>قال ﷺ عن ﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾: «والذي نفسي بيده إنها لتعدل ثلث القرآن» (رواه البخاري). ولأن الرجل الذي كان يكثر من قراءتها في صلاته قال ﷺ: «أخبروه أن الله يحبه» (متفق عليه)، لأنه كان يحب ما فيها من صفات الرحمن.</p>
+      <h3>المعوذتان</h3>
+      <p>قال ﷺ: «ألم تر آيات أنزلت الليلة لم يُرَ مثلهن قط: ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ﴾ و﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ﴾» (رواه مسلم). وفي حديث آخر: «ما تعوّذ المتعوّذون بمثلهما» (رواه أبو داود والنسائي وصححه الألباني).</p>
+      <h3>متى تُقرأ؟</h3>
+      <ul>
+        <li>آية الكرسي: عند النوم، وفي أذكار الصباح والمساء، ودبر الصلوات.</li>
+        <li>الإخلاص والمعوذتان: ثلاثاً صباحاً ومساءً، وعند النوم مع النفث في الكفين ومسح الجسد (رواه البخاري).</li>
+        <li>خواتيم سورة البقرة: عند النوم، وقد قال ﷺ: «من قرأ بالآيتين من آخر سورة البقرة في ليلة كفتاه» (متفق عليه).</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> داوم على هذه الآيات والسور، ففيها حفظ وبركة وتوحيد خالص.</p>
+    `
+  },
+
+  s_tasbih: {
+    category: 'الأذكار',
+    title: 'التسبيح والتحميد: كنوز اللسان',
+    body: `
+      <p>من رحمة الله بعباده أن جعل أبواب الأجر مفتوحة بأذكار يسيرة على اللسان، عظيمة في الميزان. قال تعالى: ﴿فَاذْكُرُونِي أَذْكُرْكُمْ﴾ [البقرة: 152].</p>
+      <h3>خفيفتان على اللسان</h3>
+      <p>قال النبي ﷺ: «كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم» (متفق عليه).</p>
+      <h3>حط الخطايا</h3>
+      <p>قال ﷺ: «من قال: سبحان الله وبحمده، في يوم مائة مرة، حُطّت خطاياه وإن كانت مثل زبد البحر» (متفق عليه).</p>
+      <h3>أحب الكلام إلى الله</h3>
+      <p>قال ﷺ: «أحب الكلام إلى الله أربع: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، لا يضرك بأيهن بدأت» (رواه مسلم).</p>
+      <h3>خير مما طلعت عليه الشمس</h3>
+      <p>قال ﷺ: «لأن أقول: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، أحب إلي مما طلعت عليه الشمس» (رواه مسلم).</p>
+      <h3>تملأ الميزان</h3>
+      <p>قال ﷺ: «الطُّهور شطر الإيمان، والحمد لله تملأ الميزان، وسبحان الله والحمد لله تملآن ما بين السماوات والأرض» (رواه مسلم).</p>
+      <h3>التسبيح بعد الصلاة</h3>
+      <p>قال ﷺ: «من سبّح الله في دبر كل صلاة ثلاثاً وثلاثين، وحمد الله ثلاثاً وثلاثين، وكبّر الله ثلاثاً وثلاثين، فتلك تسعة وتسعون، وقال تمام المائة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، غُفرت خطاياه وإن كانت مثل زبد البحر» (رواه مسلم).</p>
+      <p><strong>الخلاصة:</strong> اجعل لسانك رطباً بالتسبيح والتحميد في كل أحوالك، فإنها غراس الجنة وكنوز لا تنفد.</p>
+    `
+  },
+
+  s_tawhid_kalima: {
+    category: 'العبادة',
+    title: 'كلمة التوحيد: لا إله إلا الله',
+    body: `
+      <p>هي أعظم كلمة، وأصل الدين، ومفتاح الجنة. قال تعالى: ﴿فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ وَاسْتَغْفِرْ لِذَنبِكَ﴾ [محمد: 19].</p>
+      <h3>من مات عليها دخل الجنة</h3>
+      <p>قال النبي ﷺ: «من مات وهو يعلم أنه لا إله إلا الله دخل الجنة» (رواه مسلم). وقال: «من كان آخر كلامه لا إله إلا الله دخل الجنة» (رواه أبو داود وصححه الألباني).</p>
+      <h3>شرط الإخلاص</h3>
+      <p>سُئل النبي ﷺ: من أسعد الناس بشفاعتك يوم القيامة؟ فقال: «من قال: لا إله إلا الله خالصاً من قلبه» (رواه البخاري). فلا بد أن تقترن بالعلم واليقين والصدق والإخلاص والمحبة والانقياد، ولا تكفي بمجرد اللفظ.</p>
+      <h3>فضل الذكر بها</h3>
+      <p>قال ﷺ: «من قال: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، في يوم مائة مرة، كانت له عدل عشر رقاب، وكُتبت له مائة حسنة، ومُحيت عنه مائة سيئة، وكانت له حرزاً من الشيطان يومه ذلك حتى يمسي، ولم يأتِ أحد بأفضل مما جاء به إلا أحد عمل أكثر من ذلك» (متفق عليه).</p>
+      <h3>أفضل شعب الإيمان</h3>
+      <p>قال ﷺ: «الإيمان بضع وسبعون شعبة، فأفضلها قول لا إله إلا الله» (رواه مسلم).</p>
+      <h3>معناها ومقتضاها</h3>
+      <ul>
+        <li>نفي الألوهية عن كل ما سوى الله، وإثباتها لله وحده.</li>
+        <li>صرف جميع العبادات لله: الدعاء والذبح والنذر والتوكل والخوف والرجاء.</li>
+        <li>الكفر بالطاغوت والبراءة من الشرك وأهله.</li>
+        <li>الشهادة بأن محمداً رسول الله ﷺ، أي طاعته وتصديقه والاتباع لسنته.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> حقق كلمة التوحيد علماً وعملاً، فهي سبب النجاة في الدنيا والآخرة.</p>
+    `
+  },
+
+  s_kabair: {
+    category: 'العبادة',
+    title: 'الكبائر: اجتنبوها تُكفّر عنكم سيئاتكم',
+    body: `
+      <p>الكبائر هي الذنوب العظيمة التي ورد فيها وعيد شديد أو حدّ أو لعن. وقد وعد الله من اجتنبها بتكفير صغائره، فقال: ﴿إِن تَجْتَنِبُوا كَبَائِرَ مَا تُنْهَوْنَ عَنْهُ نُكَفِّرْ عَنكُمْ سَيِّئَاتِكُمْ وَنُدْخِلْكُم مُّدْخَلًا كَرِيمًا﴾ [النساء: 31].</p>
+      <h3>السبع الموبقات</h3>
+      <p>قال النبي ﷺ: «اجتنبوا السبع الموبقات» قالوا: يا رسول الله، وما هن؟ قال: «الشرك بالله، والسحر، وقتل النفس التي حرّم الله إلا بالحق، وأكل الربا، وأكل مال اليتيم، والتولّي يوم الزحف، وقذف المحصنات المؤمنات الغافلات» (متفق عليه).</p>
+      <h3>أكبر الكبائر</h3>
+      <p>قال ﷺ: «ألا أنبئكم بأكبر الكبائر؟» ثلاثاً، قالوا: بلى يا رسول الله، قال: «الإشراك بالله، وعقوق الوالدين» وكان متكئاً فجلس فقال: «ألا وقول الزور، وشهادة الزور» فما زال يكررها حتى قلنا: ليته سكت (متفق عليه).</p>
+      <h3>تكفير الصغائر بالطاعات</h3>
+      <p>قال ﷺ: «الصلوات الخمس، والجمعة إلى الجمعة، ورمضان إلى رمضان، مكفّرات ما بينهن إذا اجتنب الكبائر» (رواه مسلم).</p>
+      <h3>التوبة تمحو كل شيء</h3>
+      <p>قال تعالى: ﴿قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا﴾ [الزمر: 53].</p>
+      <h3>من الكبائر التي يتهاون بها الناس</h3>
+      <ul>
+        <li>ترك الصلاة، والتهاون في الزكاة، وعقوق الوالدين وقطيعة الرحم.</li>
+        <li>الغيبة والنميمة، وشهادة الزور، والكذب.</li>
+        <li>الغش والخيانة، والتعامل بالربا، وأكل أموال الناس بالباطل.</li>
+        <li>الزنا وشرب الخمر والمخدرات، والسرقة.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> ابتعد عن الكبائر، وجدّد التوبة، وأتبع السيئة الحسنة تمحها.</p>
+    `
+  },
+
+  s_hasad: {
+    category: 'الأخلاق',
+    title: 'الحسد والشحناء: داء القلوب',
+    body: `
+      <p>الحسد تمنّي زوال النعمة عن الغير، وهو من أمراض القلوب التي تفسد الدين والمجتمع. وقد أمر الله بالاستعاذة من شر الحاسد، فقال: ﴿وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾ [الفلق: 5].</p>
+      <h3>النهي عن التمني المذموم</h3>
+      <p>قال تعالى: ﴿وَلَا تَتَمَنَّوْا مَا فَضَّلَ اللَّهُ بِهِ بَعْضَكُمْ عَلَىٰ بَعْضٍ﴾ [النساء: 32].</p>
+      <h3>النهي النبوي</h3>
+      <p>قال النبي ﷺ: «لا تباغضوا، ولا تحاسدوا، ولا تدابروا، وكونوا عباد الله إخواناً، ولا يحل لمسلم أن يهجر أخاه فوق ثلاث» (متفق عليه).</p>
+      <h3>الغبطة المحمودة</h3>
+      <p>الغبطة أن تتمنى مثل ما عند غيرك دون أن تتمنى زوال نعمته، وقد رخّص فيها النبي ﷺ في أمرين: «لا حسد إلا في اثنتين: رجل آتاه الله مالاً فسلّطه على هلكته في الحق، ورجل آتاه الله الحكمة فهو يقضي بها ويعلّمها» (متفق عليه).</p>
+      <h3>الشحناء تحجب المغفرة</h3>
+      <p>قال ﷺ: «تُفتح أبواب الجنة يوم الاثنين ويوم الخميس، فيُغفر لكل عبد لا يشرك بالله شيئاً، إلا رجلاً كانت بينه وبين أخيه شحناء، فيقال: أنظروا هذين حتى يصطلحا» (رواه مسلم).</p>
+      <h3>أفضل الأعمال الإصلاح</h3>
+      <p>قال ﷺ: «ألا أخبركم بأفضل من درجة الصيام والصلاة والصدقة؟» قالوا: بلى، قال: «إصلاح ذات البين، فإن فساد ذات البين هي الحالقة» (رواه أبو داود والترمذي وصححه الألباني).</p>
+      <h3>علاج الحسد</h3>
+      <ul>
+        <li>الرضا بقسمة الله والإيمان بحكمته في توزيع الأرزاق.</li>
+        <li>الدعاء للمحسود بالبركة، وقول: «ما شاء الله، اللهم بارك فيه».</li>
+        <li>سلامة الصدر وتطهير القلب من الغل قبل النوم.</li>
+        <li>النظر إلى من هو دونك في الدنيا ومن هو فوقك في الدين.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> من سلم قلبه من الحسد والغل ذاق حلاوة الإيمان وفاز برضوان الله.</p>
+    `
+  },
+
+  s_husn_zann: {
+    category: 'الأخلاق',
+    title: 'حسن الظن بالله وبالمسلمين',
+    body: `
+      <p>حسن الظن عبادة قلبية ترفع صاحبها وتريحه، وهو أساس التعامل الطيب بين الناس. قال تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اجْتَنِبُوا كَثِيرًا مِّنَ الظَّنِّ إِنَّ بَعْضَ الظَّنِّ إِثْمٌ﴾ [الحجرات: 12].</p>
+      <h3>حسن الظن بالله</h3>
+      <p>قال النبي ﷺ: «لا يموتنّ أحدكم إلا وهو يحسن الظن بالله عز وجل» (رواه مسلم). وفي الحديث القدسي: «أنا عند ظن عبدي بي، وأنا معه إذا ذكرني» (متفق عليه). فمن ظن بالله خيراً وجده، ومن أحسن الظن حسن عمله.</p>
+      <h3>سوء الظن بالناس</h3>
+      <p>قال ﷺ: «إياكم والظن، فإن الظن أكذب الحديث، ولا تحسّسوا، ولا تجسّسوا، ولا تنافسوا، ولا تحاسدوا، ولا تباغضوا، ولا تدابروا، وكونوا عباد الله إخواناً» (متفق عليه).</p>
+      <h3>تحذير من اتهام النيات</h3>
+      <p>لما قتل أسامة بن زيد رضي الله عنه رجلاً قال لا إله إلا الله ظنّاً أنه قالها خوفاً من السيف، أنكر عليه النبي ﷺ وقال: «أفلا شققت عن قلبه حتى تعلم أقالها أم لا؟» (رواه مسلم).</p>
+      <h3>الستر والتماس العذر</h3>
+      <p>قال ﷺ: «من ستر مسلماً ستره الله في الدنيا والآخرة» (رواه مسلم). والأصل في المسلم السلامة، فلا يُظنّ به السوء بلا دليل.</p>
+      <h3>أسباب حسن الظن</h3>
+      <ul>
+        <li>تذكّر سعة رحمة الله وكرمه وإجابته للداعين.</li>
+        <li>التماس الأعذار للناس وحمل كلامهم على أحسن المحامل.</li>
+        <li>ترك التجسس والتتبع لعثرات الآخرين.</li>
+        <li>التثبت قبل الحكم وسؤال صاحب الشأن مباشرة.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> أحسن ظنك بربك وبإخوانك، تَعِشْ مطمئناً ويحبّك الناس.</p>
+    `
+  },
+
+  s_wafa: {
+    category: 'الأخلاق',
+    title: 'الوفاء بالعهد والوعد',
+    body: `
+      <p>الوفاء خلق الأنبياء والصالحين، وهو علامة صدق الإيمان. قال تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا أَوْفُوا بِالْعُقُودِ﴾ [المائدة: 1]، وقال: ﴿وَأَوْفُوا بِالْعَهْدِ ۖ إِنَّ الْعَهْدَ كَانَ مَسْئُولًا﴾ [الإسراء: 34].</p>
+      <h3>خصال النفاق</h3>
+      <p>قال النبي ﷺ: «أربع من كنّ فيه كان منافقاً خالصاً، ومن كانت فيه خصلة منهن كانت فيه خصلة من النفاق حتى يدعها: إذا اؤتمن خان، وإذا حدّث كذب، وإذا عاهد غدر، وإذا خاصم فجر» (متفق عليه).</p>
+      <h3>الغدر ينصب له لواء</h3>
+      <p>قال ﷺ: «لكل غادر لواء يوم القيامة يُرفع له بقدر غدرته» (رواه مسلم). فيفتضح أمام الخلائق.</p>
+      <h3>خصومة الله لمن غدر</h3>
+      <p>قال ﷺ: «قال الله تعالى: ثلاثة أنا خصمهم يوم القيامة: رجل أعطى بي ثم غدر، ورجل باع حراً فأكل ثمنه، ورجل استأجر أجيراً فاستوفى منه ولم يعطه أجره» (رواه البخاري).</p>
+      <h3>وفاء النبي ﷺ</h3>
+      <p>لما عاد حذيفة وأبوه من الحديبية بعد أن أخذهما كفار قريش وأخذوا عليهما العهد ألا يقاتلا مع النبي ﷺ، قال: «انصرفا، نفي لهم بعهدهم ونستعين الله عليهم» (رواه مسلم). وكان ﷺ يكرم صديقات خديجة وفاءً لها حتى بعد وفاتها (متفق عليه).</p>
+      <h3>مظاهر الوفاء</h3>
+      <ul>
+        <li>الوفاء بالمواعيد وعدم إخلافها دون عذر.</li>
+        <li>الوفاء بالعقود والشروط في البيع والإجارة والزواج.</li>
+        <li>الوفاء للوالدين والأصدقاء والأموات بالدعاء وإكرام أهلهم.</li>
+        <li>الوفاء بالنذر الذي هو طاعة لله.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> كن وفياً بعهدك ووعدك، فإن الوفاء يرفع قدرك عند الله وعند الناس.</p>
+    `
+  },
+
+  s_afw: {
+    category: 'الأخلاق',
+    title: 'العفو والصفح: خلق النبوة',
+    body: `
+      <p>العفو من أجمل الأخلاق وأعلاها، وقد قال الله تعالى: ﴿فَمَنْ عَفَا وَأَصْلَحَ فَأَجْرُهُ عَلَى اللَّهِ﴾ [الشورى: 40]، وقال: ﴿وَلْيَعْفُوا وَلْيَصْفَحُوا ۗ أَلَا تُحِبُّونَ أَن يَغْفِرَ اللَّهُ لَكُمْ ۗ وَاللَّهُ غَفُورٌ رَّحِيمٌ﴾ [النور: 22].</p>
+      <h3>سبب نزول آية النور</h3>
+      <p>حلف أبو بكر رضي الله عنه ألا ينفق على مِسطح بن أثاثة لأنه خاض في حادثة الإفك، فنزلت هذه الآية، فقال أبو بكر: بلى والله إني أحب أن يغفر الله لي، فرجع إلى النفقة عليه (متفق عليه).</p>
+      <h3>العفو يزيد العز</h3>
+      <p>قال النبي ﷺ: «ما نقصت صدقة من مال، وما زاد الله عبداً بعفو إلا عزاً، وما تواضع أحد لله إلا رفعه الله» (رواه مسلم).</p>
+      <h3>حال النبي ﷺ</h3>
+      <p>قالت عائشة رضي الله عنها: ما خُيّر رسول الله ﷺ بين أمرين إلا أخذ أيسرهما ما لم يكن إثماً، فإن كان إثماً كان أبعد الناس منه، وما انتقم لنفسه في شيء قط إلا أن تُنتهك حرمة الله فينتقم لله بها (متفق عليه).</p>
+      <h3>حلمه مع من أساء إليه</h3>
+      <p>قال أنس رضي الله عنه: كنت أمشي مع النبي ﷺ وعليه بُرد نجراني غليظ الحاشية، فأدركه أعرابي فجبذه جبذة شديدة حتى أثّرت حاشية البرد في صفحة عاتقه، ثم قال: يا محمد مُر لي من مال الله الذي عندك، فالتفت إليه النبي ﷺ فضحك، ثم أمر له بعطاء (متفق عليه).</p>
+      <h3>ثمرات العفو</h3>
+      <ul>
+        <li>رفعة المنزلة عند الله وعند الناس.</li>
+        <li>راحة القلب وسلامة الصدر من الغل.</li>
+        <li>تحويل العداوة إلى مودة، قال تعالى: ﴿ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ فَإِذَا الَّذِي بَيْنَكَ وَبَيْنَهُ عَدَاوَةٌ كَأَنَّهُ وَلِيٌّ حَمِيمٌ﴾ [فصلت: 34].</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> اعفُ عمن ظلمك تنل عفو الله، فإن الجزاء من جنس العمل.</p>
+    `
+  },
+
+  s_rifq: {
+    category: 'الأخلاق',
+    title: 'الرفق واللين: هدي النبي ﷺ',
+    body: `
+      <p>الرفق من أعظم أخلاق الإسلام، وهو اللين في القول والفعل واختيار الأيسر والأحسن في التعامل. قال الله تعالى لنبيه: ﴿فَبِمَا رَحْمَةٍ مِّنَ اللَّهِ لِنتَ لَهُمْ ۖ وَلَوْ كُنتَ فَظًّا غَلِيظَ الْقَلْبِ لَانفَضُّوا مِنْ حَوْلِكَ﴾ [آل عمران: 159].</p>
+      <h3>الله رفيق يحب الرفق</h3>
+      <p>قالت عائشة رضي الله عنها: قال رسول الله ﷺ: «يا عائشة، إن الله رفيق يحب الرفق في الأمر كله» (متفق عليه). وقال ﷺ: «إن الله يحب الرفق، ويعطي على الرفق ما لا يعطي على العنف، وما لا يعطي على ما سواه» (رواه مسلم).</p>
+      <h3>حرمان الرفق حرمان الخير</h3>
+      <p>قال ﷺ: «من يُحرم الرفق يُحرم الخير» (رواه مسلم).</p>
+      <h3>الرفق في التعليم</h3>
+      <p>بال أعرابي في المسجد فقام الصحابة إليه ليمنعوه، فقال النبي ﷺ: «دعوه، وأهريقوا على بوله ذنوباً من ماء، فإنما بُعثتم ميسّرين ولم تُبعثوا معسّرين» (رواه البخاري). وبعد أن فرغ دعاه فقال له: «إن هذه المساجد لا تصلح لشيء من هذا البول ولا القذر، إنما هي لذكر الله والصلاة وقراءة القرآن» (رواه مسلم).</p>
+      <h3>التيسير والتبشير</h3>
+      <p>قال ﷺ: «يسّروا ولا تعسّروا، وبشّروا ولا تنفّروا» (متفق عليه).</p>
+      <h3>أين نطبق الرفق؟</h3>
+      <ul>
+        <li>في الدعوة إلى الله بالحكمة والموعظة الحسنة.</li>
+        <li>في تربية الأولاد ومعاملة الزوجة والخدم.</li>
+        <li>في الأمر بالمعروف والنهي عن المنكر دون تعنيف.</li>
+        <li>في الحكم والإفتاء والقضاء بين الناس.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> ترفّق بالناس تكسب قلوبهم وتنل محبة الله، فالرفق مفتاح كل خير.</p>
+    `
+  },
+
+  s_awlad: {
+    category: 'الأخلاق',
+    title: 'تربية الأولاد في ضوء السنة',
+    body: `
+      <p>الأولاد أمانة في أعناق الوالدين وزينة الحياة الدنيا. قال تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا قُوا أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا﴾ [التحريم: 6].</p>
+      <h3>المسؤولية العظمى</h3>
+      <p>قال النبي ﷺ: «كلكم راعٍ وكلكم مسؤول عن رعيته، الإمام راعٍ ومسؤول عن رعيته، والرجل راعٍ في أهله ومسؤول عن رعيته، والمرأة راعية في بيت زوجها ومسؤولة عن رعيتها» (متفق عليه).</p>
+      <h3>العدل بين الأولاد</h3>
+      <p>قال ﷺ: «اتقوا الله واعدلوا بين أولادكم» (متفق عليه). فالتفريق في العطايا يورث الحقد والعقوق.</p>
+      <h3>تعليم العقيدة والصلاة</h3>
+      <p>قال ابن عباس رضي الله عنهما: كنت خلف النبي ﷺ يوماً فقال: «يا غلام، إني أعلّمك كلمات: احفظ الله يحفظك، احفظ الله تجده تجاهك، إذا سألت فاسأل الله، وإذا استعنت فاستعن بالله» (رواه الترمذي وصححه الألباني). وقال ﷺ: «مروا أولادكم بالصلاة وهم أبناء سبع سنين...» (رواه أبو داود وحسّنه الألباني)، فهي دعوة إلى التدرج في التعويد من الصغر.</p>
+      <h3>الرحمة والملاطفة</h3>
+      <p>كان النبي ﷺ يقبّل الحسن والحسين، ويحمل أمامة بنت زينب وهو يصلي (متفق عليه)، وقال: «من لا يَرحم لا يُرحم» (متفق عليه). فالحنان أساس التربية السليمة.</p>
+      <h3>التربية بالقدوة</h3>
+      <p>قال تعالى: ﴿وَأْمُرْ أَهْلَكَ بِالصَّلَاةِ وَاصْطَبِرْ عَلَيْهَا﴾ [طه: 132]. فالطفل يتعلم بما يرى أكثر مما يسمع.</p>
+      <h3>وسائل عملية</h3>
+      <ul>
+        <li>الدعاء لهم بالصلاح، كما دعا إبراهيم وزكريا عليهما السلام.</li>
+        <li>مصاحبتهم وغرس محبة القرآن والمسجد فيهم.</li>
+        <li>اختيار الصحبة الصالحة لهم ومراقبة ما يشاهدون ويسمعون.</li>
+        <li>تعليمهم الأذكار والآداب وتشجيعهم على الصدق والأمانة.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> من أحسن تربية أولاده ربح الأجر حياً وميتاً، فالولد الصالح يدعو لأبيه بعد موته.</p>
+    `
+  },
+
+  s_zawjain: {
+    category: 'الأخلاق',
+    title: 'حسن العشرة بين الزوجين',
+    body: `
+      <p>الزواج آية من آيات الله ونعمة عظيمة. قال تعالى: ﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾ [الروم: 21].</p>
+      <h3>المعاشرة بالمعروف</h3>
+      <p>قال تعالى: ﴿وَعَاشِرُوهُنَّ بِالْمَعْرُوفِ ۚ فَإِن كَرِهْتُمُوهُنَّ فَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَيَجْعَلَ اللَّهُ فِيهِ خَيْرًا كَثِيرًا﴾ [النساء: 19]. وقال: ﴿وَلَهُنَّ مِثْلُ الَّذِي عَلَيْهِنَّ بِالْمَعْرُوفِ﴾ [البقرة: 228].</p>
+      <h3>خيركم لأهله</h3>
+      <p>قال النبي ﷺ: «خيركم خيركم لأهله، وأنا خيركم لأهلي» (رواه الترمذي وابن ماجه وصححه الألباني).</p>
+      <h3>الوصية بالنساء</h3>
+      <p>قال ﷺ: «استوصوا بالنساء خيراً» (متفق عليه). وقال: «لا يفرك مؤمن مؤمنة، إن كره منها خلقاً رضي منها آخر» (رواه مسلم). أي لا يبغضها بغضاً كاملاً بل يوازن بين محاسنها وعيوبها.</p>
+      <h3>حقوق الزوجة</h3>
+      <p>سأله رجل: ما حق زوجة أحدنا عليه؟ قال: «أن تُطعمها إذا طعمت، وتكسوها إذا اكتسيت، ولا تضرب الوجه، ولا تقبّح، ولا تهجر إلا في البيت» (رواه أبو داود وحسّنه الألباني).</p>
+      <h3>هدي النبي ﷺ في بيته</h3>
+      <p>سُئلت عائشة رضي الله عنها: ماذا كان النبي ﷺ يصنع في بيته؟ قالت: كان يكون في مهنة أهله، فإذا حضرت الصلاة خرج إلى الصلاة (رواه البخاري). وقالت: سابقني النبي ﷺ فسبقته، ثم سابقته بعد ما حملتُ اللحم فسبقني، فقال: «هذه بتلك» (رواه أبو داود وصححه الألباني).</p>
+      <h3>حقوق الزوج</h3>
+      <p>للزوج حق القوامة والطاعة بالمعروف، قال تعالى: ﴿الرِّجَالُ قَوَّامُونَ عَلَى النِّسَاءِ﴾ [النساء: 34]، وقال ﷺ: «إذا صلّت المرأة خمسها، وصامت شهرها، وحفظت فرجها، وأطاعت زوجها، قيل لها: ادخلي الجنة من أي أبواب الجنة شئتِ» (رواه أحمد وصححه الألباني).</p>
+      <h3>أسباب السعادة الزوجية</h3>
+      <ul>
+        <li>التغافل عن الهفوات وحسن الظن وقلة العتاب.</li>
+        <li>الكلمة الطيبة والهدية والتعبير عن المحبة.</li>
+        <li>التشاور في الأمور واحترام الرأي.</li>
+        <li>الصلاة والقرآن جماعة في البيت، ودعاء كل منهما للآخر.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> البيت المسلم يبنى على التقوى والمودة، فاجعل رسول الله ﷺ قدوتك فيه.</p>
+    `
+  },
+
+  s_yatim: {
+    category: 'الأخلاق',
+    title: 'كفالة اليتيم: رفقة النبي ﷺ في الجنة',
+    body: `
+      <p>اليتيم من فقد أباه قبل البلوغ، وقد عُني الإسلام بالإحسان إليه عناية بالغة. والنبي ﷺ نفسه نشأ يتيماً، قال تعالى: ﴿أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ﴾ [الضحى: 6].</p>
+      <h3>رفقة النبي ﷺ</h3>
+      <p>قال ﷺ: «أنا وكافل اليتيم في الجنة هكذا» وأشار بالسبابة والوسطى وفرّج بينهما قليلاً (رواه البخاري). والكافل هو القائم بأمر اليتيم من نفقة وتربية ورعاية.</p>
+      <h3>الساعي على الأرملة والمسكين</h3>
+      <p>قال ﷺ: «الساعي على الأرملة والمسكين كالمجاهد في سبيل الله»، وأحسبه قال: «وكالقائم لا يفتر، وكالصائم لا يفطر» (متفق عليه).</p>
+      <h3>الوصية بالضعفاء</h3>
+      <p>قال ﷺ: «اللهم إني أُحرّج حق الضعيفين: اليتيم والمرأة» (رواه النسائي وابن ماجه وحسّنه الألباني). أي أُشدد في الإثم على من ضيّع حقهما.</p>
+      <h3>الوعيد الشديد في أكل مال اليتيم</h3>
+      <p>قال تعالى: ﴿إِنَّ الَّذِينَ يَأْكُلُونَ أَمْوَالَ الْيَتَامَىٰ ظُلْمًا إِنَّمَا يَأْكُلُونَ فِي بُطُونِهِمْ نَارًا ۖ وَسَيَصْلَوْنَ سَعِيرًا﴾ [النساء: 10]. وقد عدّه النبي ﷺ من السبع الموبقات (متفق عليه).</p>
+      <h3>الإحسان العاطفي</h3>
+      <p>قال تعالى: ﴿فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ﴾ [الضحى: 9]، فلا يُعامَل بقسوة، بل بحنان ومسح على رأسه. وقد جاء رجل يشكو قسوة قلبه إلى النبي ﷺ فقال له: «أتحب أن يلين قلبك وتدرك حاجتك؟ ارحم اليتيم، وامسح رأسه، وأطعمه من طعامك» (رواه الطبراني وحسّنه الألباني).</p>
+      <h3>صور الإحسان إلى اليتيم</h3>
+      <ul>
+        <li>الكفالة المالية والتعليمية والتربوية.</li>
+        <li>حفظ ماله وتنميته حتى يبلغ رشده.</li>
+        <li>إدخال السرور عليه في الأعياد والمناسبات.</li>
+        <li>دعم المؤسسات الخيرية المعنية برعاية الأيتام.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> من كفل يتيماً فقد حاز شرف مرافقة النبي ﷺ في الجنة، فلا تفرّط في هذا الفضل.</p>
+    `
+  },
+
+  s_mareed: {
+    category: 'الأخلاق',
+    title: 'عيادة المريض وآداب المرض',
+    body: `
+      <p>المرض ابتلاء من الله يرفع به الدرجات ويكفّر الخطايا، وعيادة المريض من حقوق المسلم على أخيه.</p>
+      <h3>فضل عيادة المريض</h3>
+      <p>قال النبي ﷺ: «من عاد مريضاً لم يزل في مخرفة الجنة حتى يرجع» (رواه مسلم). والمخرفة: ثمارها التي تُجتنى. وقال ﷺ: «ما من مسلم يعود مسلماً غدوة إلا صلى عليه سبعون ألف ملك حتى يمسي، وإن عاده عشية إلا صلى عليه سبعون ألف ملك حتى يصبح، وكان له خريف في الجنة» (رواه الترمذي وصححه الألباني).</p>
+      <h3>تكفير الخطايا</h3>
+      <p>قال ﷺ: «ما يصيب المسلم من نصب ولا وصب ولا هم ولا حزن ولا أذى ولا غم، حتى الشوكة يشاكها، إلا كفّر الله بها من خطاياه» (متفق عليه). وقال: «إن عِظم الجزاء مع عِظم البلاء، وإن الله إذا أحب قوماً ابتلاهم، فمن رضي فله الرضا، ومن سخط فله السخط» (رواه الترمذي وحسّنه الألباني).</p>
+      <h3>أدعية الزيارة</h3>
+      <ul>
+        <li>كان ﷺ إذا دخل على مريض قال: «لا بأس، طهور إن شاء الله» (رواه البخاري).</li>
+        <li>وكان يرقي بقوله: «اللهم ربّ الناس، أذهب البأس، اشفِ أنت الشافي، لا شفاء إلا شفاؤك، شفاءً لا يغادر سقماً» (متفق عليه).</li>
+        <li>ومن وضع يده على موضع الألم وقال: «بسم الله» ثلاثاً، ثم سبع مرات: «أعوذ بالله وقدرته من شر ما أجد وأحاذر» (رواه مسلم).</li>
+      </ul>
+      <h3>التداوي مشروع</h3>
+      <p>قال ﷺ: «ما أنزل الله داءً إلا أنزل له شفاءً» (رواه البخاري). وقال: «تداووا عباد الله، فإن الله لم يضع داءً إلا وضع له دواءً غير داء واحد: الهرم» (رواه أبو داود والترمذي وصححه الألباني).</p>
+      <h3>آداب العيادة</h3>
+      <ul>
+        <li>التخفيف في الجلوس وعدم إزعاج المريض.</li>
+        <li>الدعاء له وتطييب خاطره وتذكيره بالأجر والصبر.</li>
+        <li>مساعدة أهله وقضاء حوائجه.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> عُد مريضك وادعُ له، واصبر إن ابتُليت، فالمرض ليس إلا باباً لرفع الدرجات.</p>
+    `
+  },
+
+  s_ruqya: {
+    category: 'الأذكار',
+    title: 'الرقية الشرعية والتحصين من الشرور',
+    body: `
+      <p>الرقية الشرعية قراءة آيات من القرآن وأدعية نبوية على المريض أو المبتلى، وهي مشروعة بشرط أن تخلو من الشرك. وقد جعل الله القرآن شفاء، قال تعالى: ﴿وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ﴾ [الإسراء: 82].</p>
+      <h3>ضابط الرقية</h3>
+      <p>قال النبي ﷺ: «اعرضوا عليّ رقاكم، لا بأس بالرقى ما لم يكن فيه شرك» (رواه مسلم).</p>
+      <h3>الرقية بالفاتحة</h3>
+      <p>روى أبو سعيد الخدري رضي الله عنه أن نفراً من الصحابة نزلوا على حيّ من العرب فلُدغ سيدهم، فرقاه أحد الصحابة بسورة الفاتحة فبرأ كأنما نُشط من عقال، فأخذوا جُعلاً من الغنم، ولما سألوا النبي ﷺ ضحك وقال: «وما يدريك أنها رقية؟ قد أصبتم، اقسموا واضربوا لي معكم بسهم» (متفق عليه).</p>
+      <h3>التحصين اليومي</h3>
+      <ul>
+        <li>قراءة آية الكرسي والمعوذتين مع أذكار الصباح والمساء.</li>
+        <li>قال ﷺ: «من نزل منزلاً ثم قال: أعوذ بكلمات الله التامات من شر ما خلق، لم يضرّه شيء حتى يرتحل من منزله ذلك» (رواه مسلم).</li>
+        <li>كان ﷺ يعوّذ الحسن والحسين بقوله: «أعيذكما بكلمات الله التامة من كل شيطان وهامّة، ومن كل عين لامّة» (رواه البخاري).</li>
+      </ul>
+      <h3>العين حق</h3>
+      <p>قال ﷺ: «العين حق، ولو كان شيء سابق القدر لسبقته العين، وإذا استُغسلتم فاغسلوا» (رواه مسلم). ومن رأى ما يعجبه فليقل: «ما شاء الله، تبارك الله، اللهم بارك فيه».</p>
+      <h3>التحذير من السحرة والعرافين</h3>
+      <p>قال ﷺ: «من أتى عرّافاً فسأله عن شيء، لم تُقبل له صلاة أربعين ليلة» (رواه مسلم). فلا يجوز الذهاب إلى السحرة والمشعوذين أو تصديقهم، والمشروع هو الرقية بالقرآن والدعاء.</p>
+      <p><strong>الخلاصة:</strong> تحصّن بالقرآن والأذكار، وتوكل على الله، ولا تلجأ إلى ما حرّمه الله من السحر والشعوذة.</p>
+    `
+  },
+
+  s_ashr_dhulhijja: {
+    category: 'العبادة',
+    title: 'عشر ذي الحجة: أفضل أيام الدنيا',
+    body: `
+      <p>أقسم الله بها في كتابه فقال: ﴿وَالْفَجْرِ * وَلَيَالٍ عَشْرٍ﴾ [الفجر: 1-2]، وقال المفسرون: هي عشر ذي الحجة. ولها فضل عظيم في السنة.</p>
+      <h3>العمل الصالح فيها أحب إلى الله</h3>
+      <p>قال النبي ﷺ: «ما من أيام العمل الصالح فيهن أحب إلى الله من هذه الأيام» يعني أيام العشر، قالوا: يا رسول الله، ولا الجهاد في سبيل الله؟ قال: «ولا الجهاد في سبيل الله، إلا رجل خرج بنفسه وماله فلم يرجع من ذلك بشيء» (رواه البخاري).</p>
+      <h3>الذكر والتكبير</h3>
+      <p>قال تعالى: ﴿وَيَذْكُرُوا اسْمَ اللَّهِ فِي أَيَّامٍ مَّعْلُومَاتٍ﴾ [الحج: 28]. وذكر البخاري تعليقاً أن ابن عمر وأبا هريرة رضي الله عنهم كانا يخرجان إلى السوق في أيام العشر فيكبّران ويكبّر الناس بتكبيرهما.</p>
+      <h3>صيام يوم عرفة</h3>
+      <p>قال ﷺ: «صيام يوم عرفة أحتسب على الله أن يكفّر السنة التي قبله والسنة التي بعده» (رواه مسلم). وذلك لغير الحاج. وقال ﷺ: «خير الدعاء دعاء يوم عرفة، وخير ما قلتُ أنا والنبيون من قبلي: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير» (رواه الترمذي وحسّنه الألباني).</p>
+      <h3>الأضحية</h3>
+      <p>ضحّى النبي ﷺ بكبشين أملحين أقرنين، ذبحهما بيده وسمّى وكبّر (متفق عليه). وقال ﷺ: «إذا رأيتم هلال ذي الحجة وأراد أحدكم أن يضحّي فليمسك عن شعره وأظفاره» (رواه مسلم).</p>
+      <h3>أيام التشريق</h3>
+      <p>قال ﷺ: «أيام التشريق أيام أكل وشرب وذكر لله» (رواه مسلم).</p>
+      <h3>برنامج مقترح</h3>
+      <ul>
+        <li>المحافظة على الفرائض والنوافل والسنن الرواتب.</li>
+        <li>الإكثار من التهليل والتكبير والتحميد.</li>
+        <li>صيام ما تيسر من التسع، وخاصة يوم عرفة.</li>
+        <li>الصدقة وصلة الرحم وقراءة القرآن وبر الوالدين.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> اغتنم هذه الأيام المباركة فهي موسم عظيم للتوبة والتزود بالطاعات.</p>
+    `
+  },
+
+  s_laylat_qadr: {
+    category: 'العبادة',
+    title: 'ليلة القدر: خير من ألف شهر',
+    body: `
+      <p>ليلة القدر هي الليلة التي أنزل الله فيها القرآن، وفضّلها على سائر الليالي. قال تعالى: ﴿إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ * وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ * لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ﴾ [القدر: 1-3].</p>
+      <h3>مغفرة الذنوب</h3>
+      <p>قال النبي ﷺ: «من قام ليلة القدر إيماناً واحتساباً غفر له ما تقدم من ذنبه» (متفق عليه).</p>
+      <h3>تحرّيها في العشر الأواخر</h3>
+      <p>قال ﷺ: «تحرّوا ليلة القدر في الوتر من العشر الأواخر من رمضان» (رواه البخاري). فهي تُطلب في الليالي الوترية: الحادية والعشرين والثالثة والعشرين والخامسة والسابعة والتاسعة والعشرين.</p>
+      <h3>اجتهاد النبي ﷺ</h3>
+      <p>قالت عائشة رضي الله عنها: كان النبي ﷺ إذا دخل العشر أحيا الليل، وأيقظ أهله، وشدّ المئزر (متفق عليه). وكان يعتكف العشر الأواخر من رمضان حتى توفاه الله (متفق عليه).</p>
+      <h3>الدعاء الخاص</h3>
+      <p>قالت عائشة: يا رسول الله، أرأيت إن علمتُ أي ليلة ليلة القدر ما أقول فيها؟ قال: «قولي: اللهم إنك عفو تحب العفو فاعفُ عني» (رواه الترمذي وابن ماجه وصححه الألباني).</p>
+      <h3>القيام مع الإمام</h3>
+      <p>قال ﷺ: «إن الرجل إذا صلى مع الإمام حتى ينصرف حُسب له قيام ليلة» (رواه أبو داود والترمذي والنسائي وصححه الألباني).</p>
+      <h3>كيف نحيي هذه الليالي؟</h3>
+      <ul>
+        <li>صلاة التراويح والقيام وإطالة السجود والركوع.</li>
+        <li>تلاوة القرآن وتدبره، والإكثار من الدعاء والاستغفار.</li>
+        <li>الصدقة وتفطير الصائمين.</li>
+        <li>الاعتكاف في المسجد لمن استطاع، وإيقاظ الأهل للطاعة.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> لا تفوّت العشر الأواخر، وأكثر من الدعاء بالعفو، فمن حُرم خيرها فقد حُرم.</p>
+    `
+  },
+
+  s_akhlaq_nabi: {
+    category: 'الأخلاق',
+    title: 'من أخلاق النبي ﷺ',
+    body: `
+      <p>اختار الله لنبيه ﷺ أكمل الأخلاق، وأثنى عليه فقال: ﴿وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ﴾ [القلم: 4]. وجعله قدوة للمؤمنين: ﴿لَّقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ﴾ [الأحزاب: 21].</p>
+      <h3>خلقه القرآن</h3>
+      <p>سُئلت عائشة رضي الله عنها عن خُلق النبي ﷺ فقالت: «كان خُلقه القرآن» (رواه مسلم). أي يتمثل أوامره وآدابه في كل شأنه.</p>
+      <h3>مبعوث لإتمام الأخلاق</h3>
+      <p>قال ﷺ: «إنما بُعثتُ لأتمّم صالح الأخلاق» (رواه أحمد وصححه الألباني).</p>
+      <h3>أحسن الناس خلقاً</h3>
+      <p>قال أنس رضي الله عنه: كان رسول الله ﷺ أحسن الناس خلقاً (متفق عليه). وقال: خدمتُ النبي ﷺ عشر سنين، فما قال لي أُفٍّ قط، وما قال لشيء فعلته: لِمَ فعلته؟ ولا لشيء تركته: لِمَ تركته؟ (متفق عليه).</p>
+      <h3>نزاهة لسانه</h3>
+      <p>قال عبد الله بن عمرو رضي الله عنهما: لم يكن رسول الله ﷺ فاحشاً ولا متفحشاً (متفق عليه). وقالت عائشة: ما ضرب رسول الله ﷺ شيئاً قط بيده، ولا امرأة، ولا خادماً، إلا أن يجاهد في سبيل الله (رواه مسلم).</p>
+      <h3>بشاشته</h3>
+      <p>قال جرير بن عبد الله رضي الله عنه: ما حجبني رسول الله ﷺ منذ أسلمت، ولا رآني إلا تبسم في وجهي (متفق عليه).</p>
+      <h3>مخالطته للناس</h3>
+      <ul>
+        <li>كان يزور المرضى ويشهد الجنائز ويجيب دعوة الفقير والغني.</li>
+        <li>يخصف نعله ويرقع ثوبه، ويخدم أهله.</li>
+        <li>يداعب الأطفال ويسلم عليهم.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> تعلّم أخلاق نبيك ﷺ واقتدِ به في معاملتك، فهي أقصر طريق إلى محبة الله ومحبته.</p>
+    `
+  },
+
+  s_sahaba: {
+    category: 'العبادة',
+    title: 'فضل الصحابة رضي الله عنهم',
+    body: `
+      <p>الصحابة هم خير قرون هذه الأمة، صحبوا النبي ﷺ ونصروه وحملوا الدين إلينا. وقد زكّاهم الله في كتابه، فقال: ﴿وَالسَّابِقُونَ الْأَوَّلُونَ مِنَ الْمُهَاجِرِينَ وَالْأَنصَارِ وَالَّذِينَ اتَّبَعُوهُم بِإِحْسَانٍ رَّضِيَ اللَّهُ عَنْهُمْ وَرَضُوا عَنْهُ﴾ [التوبة: 100].</p>
+      <h3>الرضا عن أهل البيعة</h3>
+      <p>قال تعالى: ﴿لَّقَدْ رَضِيَ اللَّهُ عَنِ الْمُؤْمِنِينَ إِذْ يُبَايِعُونَكَ تَحْتَ الشَّجَرَةِ﴾ [الفتح: 18]. ووصفهم فقال: ﴿أَشِدَّاءُ عَلَى الْكُفَّارِ رُحَمَاءُ بَيْنَهُمْ﴾ [الفتح: 29].</p>
+      <h3>خير القرون</h3>
+      <p>قال النبي ﷺ: «خير الناس قرني، ثم الذين يلونهم، ثم الذين يلونهم» (متفق عليه).</p>
+      <h3>النهي عن سبّهم</h3>
+      <p>قال ﷺ: «لا تسبّوا أصحابي، فوالذي نفسي بيده لو أن أحدكم أنفق مثل أُحد ذهباً ما بلغ مُدّ أحدهم ولا نصيفه» (متفق عليه).</p>
+      <h3>محبة الأنصار</h3>
+      <p>قال ﷺ: «آية الإيمان حب الأنصار، وآية النفاق بغض الأنصار» (متفق عليه).</p>
+      <h3>المبشرون بالجنة</h3>
+      <p>قال ﷺ: «أبو بكر في الجنة، وعمر في الجنة، وعثمان في الجنة، وعلي في الجنة، وطلحة في الجنة، والزبير في الجنة، وعبد الرحمن بن عوف في الجنة، وسعد بن أبي وقاص في الجنة، وسعيد بن زيد في الجنة، وأبو عبيدة بن الجراح في الجنة» (رواه الترمذي وأبو داود وصححه الألباني).</p>
+      <h3>مواقف وفضائل</h3>
+      <ul>
+        <li>قال ﷺ عن أبي بكر: «لو كنت متخذاً خليلاً غير ربي لاتخذت أبا بكر خليلاً» (متفق عليه).</li>
+        <li>وقال في عائشة: «أحب الناس إلي عائشة، ومن الرجال أبوها» (متفق عليه).</li>
+        <li>وقال يوم خيبر: «لأعطينّ الراية غداً رجلاً يحب الله ورسوله، ويحبه الله ورسوله» فأعطاها علياً رضي الله عنه (متفق عليه).</li>
+        <li>وقال: «أذكّركم الله في أهل بيتي» (رواه مسلم)، فنحبهم ونحفظ حقهم دون غلو ولا جفاء.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> نحب جميع الصحابة ونترضى عنهم ونكفّ عمّا شجر بينهم، فهم أعلام الهدى وحملة الشريعة.</p>
+    `
+  },
+
+  s_hifz_quran: {
+    category: 'القرآن',
+    title: 'حفظ القرآن وتعاهده',
+    body: `
+      <p>القرآن الكريم ذكر محفوظ في الصدور والمصاحف. قال تعالى: ﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾ [القمر: 17]. وقد جعل الله لحامله فضلاً عظيماً.</p>
+      <h3>مع السفرة الكرام البررة</h3>
+      <p>قال النبي ﷺ: «الماهر بالقرآن مع السفرة الكرام البررة، والذي يقرأ القرآن ويتتعتع فيه وهو عليه شاق له أجران» (متفق عليه). فمن كان بطيئاً أو متعثراً في القراءة فله أجر القراءة وأجر المشقة.</p>
+      <h3>درجات الجنة بقدر ما يحفظ</h3>
+      <p>قال ﷺ: «يقال لصاحب القرآن: اقرأ وارتقِ ورتّل كما كنت ترتّل في الدنيا، فإن منزلتك عند آخر آية تقرؤها» (رواه أبو داود والترمذي وصححه الألباني).</p>
+      <h3>تاج الوالدين</h3>
+      <p>قال ﷺ: «من قرأ القرآن وعمل بما فيه، أُلبس والداه تاجاً يوم القيامة ضوؤه أحسن من ضوء الشمس في بيوت الدنيا» (رواه أبو داود وحسّنه الألباني).</p>
+      <h3>الحذر من النسيان</h3>
+      <p>قال ﷺ: «تعاهدوا هذا القرآن، فوالذي نفسي بيده لهو أشد تفلّتاً من الإبل في عُقُلها» (متفق عليه). فالمداومة على المراجعة شرط للحفظ.</p>
+      <h3>تحسين الصوت</h3>
+      <p>قال ﷺ: «زيّنوا القرآن بأصواتكم» (رواه أبو داود والنسائي وصححه الألباني). وقال: «ليس منا من لم يتغنَّ بالقرآن» (رواه البخاري)، أي يحسّن صوته به ويخشع.</p>
+      <h3>وسائل الحفظ</h3>
+      <ul>
+        <li>الإخلاص والدعاء بالتيسير، والبدء بجزء صغير وتثبيته.</li>
+        <li>الحفظ بعد الفجر عند صفاء الذهن، والمراجعة اليومية.</li>
+        <li>الاستماع للقراء المتقنين، وتصحيح التلاوة عند معلم.</li>
+        <li>العمل بما يحفظ، فالقرآن يُحفظ بالعمل أكثر.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> اجعل لك نصيباً في الحفظ والمراجعة ولو آية في اليوم، فالقرآن ربيع القلوب.</p>
+    `
+  },
+
+  s_kasb_halal: {
+    category: 'الأخلاق',
+    title: 'الكسب الحلال والأمانة في البيع',
+    body: `
+      <p>طلب الرزق الحلال عبادة، وقد أمر الله به فقال: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا كُلُوا مِن طَيِّبَاتِ مَا رَزَقْنَاكُمْ﴾ [البقرة: 172].</p>
+      <h3>الله طيب لا يقبل إلا طيباً</h3>
+      <p>قال النبي ﷺ: «أيها الناس، إن الله طيب لا يقبل إلا طيباً» وذكر الرجل يطيل السفر أشعث أغبر يمد يديه إلى السماء: يا رب يا رب، ومطعمه حرام ومشربه حرام وملبسه حرام وغُذي بالحرام، «فأنّى يُستجاب لذلك؟» (رواه مسلم).</p>
+      <h3>البركة في الصدق</h3>
+      <p>قال ﷺ: «البيّعان بالخيار ما لم يتفرقا، فإن صدقا وبيّنا بُورك لهما في بيعهما، وإن كتما وكذبا مُحقت بركة بيعهما» (متفق عليه).</p>
+      <h3>التحذير من الغش</h3>
+      <p>مرّ النبي ﷺ على صُبرة طعام فأدخل يده فيها فنالت أصابعه بللاً، فقال: «ما هذا يا صاحب الطعام؟» قال: أصابته السماء يا رسول الله، قال: «أفلا جعلته فوق الطعام كي يراه الناس؟ من غشّنا فليس منا» (رواه مسلم).</p>
+      <h3>السماحة في المعاملة</h3>
+      <p>قال ﷺ: «رحم الله رجلاً سمحاً إذا باع، وإذا اشترى، وإذا اقتضى» (رواه البخاري).</p>
+      <h3>التاجر الصدوق</h3>
+      <p>قال ﷺ: «التاجر الصدوق الأمين مع النبيين والصديقين والشهداء» (رواه الترمذي وحسّنه الألباني).</p>
+      <h3>العمل باليد</h3>
+      <p>قال ﷺ: «ما أكل أحد طعاماً قط خيراً من أن يأكل من عمل يده، وإن نبي الله داود كان يأكل من عمل يده» (رواه البخاري).</p>
+      <h3>خطر الربا</h3>
+      <p>قال تعالى: ﴿وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا﴾ [البقرة: 275]. وقال جابر رضي الله عنه: لعن رسول الله ﷺ آكل الربا وموكله وكاتبه وشاهديه، وقال: «هم سواء» (رواه مسلم).</p>
+      <p><strong>الخلاصة:</strong> اطلب الرزق من الحلال، واصدق في معاملتك، فالبركة في الحلال والمحق في الحرام.</p>
+    `
+  },
+
+  s_zulm: {
+    category: 'الأخلاق',
+    title: 'تحريم الظلم وعاقبته',
+    body: `
+      <p>الظلم من أعظم الذنوب وأشدّها عقوبة، وقد حرّمه الله على نفسه وجعله بين عباده محرّماً. وفي الحديث القدسي: «يا عبادي، إني حرّمت الظلم على نفسي وجعلته بينكم محرماً، فلا تظالموا» (رواه مسلم).</p>
+      <h3>ظلمات يوم القيامة</h3>
+      <p>قال النبي ﷺ: «اتقوا الظلم، فإن الظلم ظلمات يوم القيامة، واتقوا الشح، فإن الشح أهلك من كان قبلكم، حملهم على أن سفكوا دماءهم واستحلوا محارمهم» (رواه مسلم).</p>
+      <h3>الإمهال ثم الأخذ</h3>
+      <p>قال ﷺ: «إن الله ليُملي للظالم، حتى إذا أخذه لم يُفلته» ثم قرأ: ﴿وَكَذَٰلِكَ أَخْذُ رَبِّكَ إِذَا أَخَذَ الْقُرَىٰ وَهِيَ ظَالِمَةٌ ۚ إِنَّ أَخْذَهُ أَلِيمٌ شَدِيدٌ﴾ [هود: 102] (متفق عليه).</p>
+      <h3>دعوة المظلوم</h3>
+      <p>قال ﷺ لمعاذ حين بعثه إلى اليمن: «واتق دعوة المظلوم، فإنه ليس بينها وبين الله حجاب» (متفق عليه).</p>
+      <h3>القصاص يوم القيامة</h3>
+      <p>قال ﷺ: «لتؤدّنّ الحقوق إلى أهلها يوم القيامة، حتى يُقاد للشاة الجلحاء من الشاة القرناء» (رواه مسلم). وسأل أصحابه: «أتدرون ما المفلس؟» قالوا: المفلس فينا من لا درهم له ولا متاع، فقال: «إن المفلس من أمتي من يأتي يوم القيامة بصلاة وصيام وزكاة، ويأتي وقد شتم هذا، وقذف هذا، وأكل مال هذا، وسفك دم هذا، وضرب هذا، فيُعطى هذا من حسناته وهذا من حسناته، فإن فنيت حسناته قبل أن يُقضى ما عليه أُخذ من خطاياهم فطُرحت عليه ثم طُرح في النار» (رواه مسلم).</p>
+      <h3>اغتصاب الأرض</h3>
+      <p>قال ﷺ: «من ظلم قيد شبر من الأرض طُوّقه من سبع أرضين» (متفق عليه).</p>
+      <h3>نصر الظالم</h3>
+      <p>قال ﷺ: «انصر أخاك ظالماً أو مظلوماً» فقال رجل: أنصره إذا كان مظلوماً، أفرأيت إن كان ظالماً كيف أنصره؟ قال: «تحجزه، أو تمنعه، من الظلم فإن ذلك نصره» (رواه البخاري).</p>
+      <p><strong>الخلاصة:</strong> رُدّ الحقوق إلى أهلها واستسمح من ظلمتَهم قبل يوم لا درهم فيه ولا دينار.</p>
+    `
+  },
+
+  s_qadar: {
+    category: 'العبادة',
+    title: 'الإيمان بالقدر والرضا بقضاء الله',
+    body: `
+      <p>الإيمان بالقدر ركن من أركان الإيمان الستة، وهو أن تؤمن بأن الله علم كل شيء وكتبه وشاءه وخلقه. قال تعالى: ﴿قُل لَّن يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا هُوَ مَوْلَانَا﴾ [التوبة: 51].</p>
+      <h3>كل شيء بقدر</h3>
+      <p>قال النبي ﷺ: «كتب الله مقادير الخلائق قبل أن يخلق السماوات والأرض بخمسين ألف سنة» (رواه مسلم). وقال: «كل شيء بقدر، حتى العجز والكَيْس» (رواه مسلم).</p>
+      <h3>الأمر بالعمل لا بالاتكال</h3>
+      <p>لما أخبر ﷺ أن كل أحد قد كُتب مقعده من الجنة أو النار، قالوا: يا رسول الله، أفلا نتّكل على كتابنا وندع العمل؟ فقال: «اعملوا، فكلٌّ مُيسّر لما خُلق له» (متفق عليه). فالقدر لا يعارض الأخذ بالأسباب.</p>
+      <h3>عدم الندم على الفائت</h3>
+      <p>قال ﷺ: «وإن أصابك شيء فلا تقل: لو أني فعلتُ كان كذا وكذا، ولكن قل: قدّر الله وما شاء فعل، فإن لو تفتح عمل الشيطان» (رواه مسلم).</p>
+      <h3>حكمة المصائب</h3>
+      <p>قال تعالى: ﴿مَا أَصَابَ مِن مُّصِيبَةٍ فِي الْأَرْضِ وَلَا فِي أَنفُسِكُمْ إِلَّا فِي كِتَابٍ مِّن قَبْلِ أَن نَّبْرَأَهَا ۚ إِنَّ ذَٰلِكَ عَلَى اللَّهِ يَسِيرٌ * لِّكَيْلَا تَأْسَوْا عَلَىٰ مَا فَاتَكُمْ وَلَا تَفْرَحُوا بِمَا آتَاكُمْ﴾ [الحديد: 22-23].</p>
+      <h3>ثمرات الإيمان بالقدر</h3>
+      <ul>
+        <li>الطمأنينة والرضا، فلا يحزن العبد على فائت ولا يغتر بحاصل.</li>
+        <li>الشجاعة والثبات عند الشدائد لأن الأجل والرزق بيد الله.</li>
+        <li>الشكر عند النعمة والصبر عند البلاء.</li>
+        <li>التواضع وترك الفخر والعجب.</li>
+      </ul>
+      <h3>ضوابط في فهم القدر</h3>
+      <ul>
+        <li>لا يُحتجّ بالقدر على المعاصي، بل يُحتجّ به على المصائب.</li>
+        <li>للعبد مشيئة واختيار، وهي تابعة لمشيئة الله ﴿وَمَا تَشَاءُونَ إِلَّا أَن يَشَاءَ اللَّهُ﴾ [التكوير: 29].</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> خذ بالأسباب وارضَ بما قدّر الله، تعش مطمئن القلب ويكن الله معك.</p>
+    `
+  },
+
+  s_ihsan: {
+    category: 'العبادة',
+    title: 'مراتب الدين: الإسلام والإيمان والإحسان',
+    body: `
+      <p>حديث جبريل المشهور هو أصل في بيان الدين كله، رواه عمر بن الخطاب رضي الله عنه: «بينما نحن جلوس عند رسول الله ﷺ ذات يوم إذ طلع علينا رجل شديد بياض الثياب، شديد سواد الشعر، لا يُرى عليه أثر السفر ولا يعرفه منا أحد...» (رواه مسلم).</p>
+      <h3>الإسلام: أركان الظاهر</h3>
+      <p>قال ﷺ: «الإسلام أن تشهد أن لا إله إلا الله وأن محمداً رسول الله، وتقيم الصلاة، وتؤتي الزكاة، وتصوم رمضان، وتحج البيت إن استطعت إليه سبيلاً».</p>
+      <h3>الإيمان: أصول الباطن</h3>
+      <p>قال ﷺ: «أن تؤمن بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، وتؤمن بالقدر خيره وشرّه».</p>
+      <h3>الإحسان: أعلى المراتب</h3>
+      <p>قال ﷺ: «أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك». فالمحسن يعبد الله مستحضراً قربه ورقابته، فيتقن عبادته وعمله.</p>
+      <h3>علامات الساعة</h3>
+      <p>ثم سأله عن الساعة، فقال: «ما المسؤول عنها بأعلم من السائل»، وذكر من أماراتها: «أن تلد الأمة ربتها، وأن ترى الحفاة العراة العالة رعاء الشاء يتطاولون في البنيان».</p>
+      <h3>تعليم الدين</h3>
+      <p>وفي آخره قال النبي ﷺ لعمر: «أتدري من السائل؟» قلت: الله ورسوله أعلم، قال: «فإنه جبريل أتاكم يعلّمكم دينكم».</p>
+      <h3>الإحسان في كل شيء</h3>
+      <p>قال ﷺ: «إن الله كتب الإحسان على كل شيء، فإذا قتلتم فأحسنوا القتلة، وإذا ذبحتم فأحسنوا الذبحة، وليحدّ أحدكم شفرته وليُرح ذبيحته» (رواه مسلم). فالإحسان منهج حياة في العبادة والمعاملة والعمل.</p>
+      <h3>كيف نصل إلى مقام الإحسان؟</h3>
+      <ul>
+        <li>مراقبة الله في السر والعلن واستحضار أنه يراك.</li>
+        <li>إتقان العبادة بالخشوع وإتقان العمل بالأمانة.</li>
+        <li>الإكثار من ذكر الله وتدبر القرآن.</li>
+        <li>مجاهدة النفس وترك الذنوب والمعاصي.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> اجمع بين الإسلام والإيمان والإحسان، فبها يكتمل الدين وتحسن العاقبة.</p>
+    `
+  }
+
+});
+
+
+</script>
+<script>
+const MY_ARTICLES = {
+  birr: {
+    category: 'الأخلاق',
+    title: 'بر الوالدين: طريقك إلى الجنة',
+    body: `
+      <p>بر الوالدين من أعظم القربات إلى الله تعالى، وهو حق أوجبه الله على الأبناء، وقرنه بحقه سبحانه في كتابه الكريم. قال الله تعالى: ﴿وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا﴾ [الإسراء: 23].</p>
+      <h3>فضل البر وعظم أجره</h3>
+      <p>جاء رجل إلى النبي ﷺ فقال: "يا رسول الله، من أحق الناس بحسن صحابتي؟" قال: «أمك»، قال: ثم من؟ قال: «أمك»، قال: ثم من؟ قال: «أمك»، قال: ثم من؟ قال: «أبوك» (متفق عليه). وقد بيّن العلماء أن للأم ثلاثة أضعاف ما للأب من البر، لصعوبة الحمل والوضع والرضاع.</p>
+      <p>وقال ﷺ: «رغم أنف، ثم رغم أنف، ثم رغم أنف من أدرك أبويه عند الكبر، أحدهما أو كليهما، ثم لم يدخل الجنة» (رواه مسلم).</p>
+      <h3>البر بعد الموت</h3>
+      <p>سأل رجل النبي ﷺ: "هل بقي عليّ من بر أبويّ شيء أبرهما به بعد وفاتهما؟" قال: «نعم، الصلاة عليهما، والاستغفار لهما، وإنفاذ عهدهما، وإكرام صديقهما، وصلة الرحم التي لا توصل إلا بهما» (رواه أبو داود وابن ماجه وحسّنه الألباني).</p>
+      <p><strong>الخلاصة:</strong> بر الوالدين عبادة عظيمة، وطريق مختصر إلى الجنة، فلا تفرط فيهما في حياتهما ولا بعد مماتهما.</p>
+    `
+  },
+  adab_tilawa: {
+    category: 'القرآن',
+    title: 'آداب تلاوة القرآن الكريم',
+    body: `
+      <p>تلاوة القرآن من أفضل العبادات وأعظم القربات. قال النبي ﷺ: «خيركم من تعلم القرآن وعلمه» (رواه البخاري). ولكن لهذه التلاوة آداباً يجب مراعاتها لتحقيق الأجر الكامل.</p>
+      <h3>آداب ظاهرة</h3>
+      <ul>
+        <li><strong>الطهارة:</strong> يستحب للقارئ أن يكون على طهارة، ويندب له نظافة البدن والثياب والمكان، وطيب الرائحة.</li>
+        <li><strong>الاستعاذة والبسملة:</strong> قال تعالى: ﴿فَإِذَا قَرَأْتَ الْقُرْآنَ فَاسْتَعِذْ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ﴾ [النحل: 98].</li>
+        <li><strong>الترتيل:</strong> قال تعالى: ﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾ [المزمل: 4]. والترتيل هو التأني في القراءة وإعطاء كل حرف حقه.</li>
+      </ul>
+      <h3>آداب باطنة</h3>
+      <p>الأهم هو <strong>حضور القلب والتدبر</strong>. قال تعالى: ﴿كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ﴾ [ص: 29]. وقال: ﴿أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا﴾ [محمد: 24].</p>
+      <p><strong>الخلاصة:</strong> اجعل لتلاوتك نصيباً من التدبر، فقراءة آية بتدبر خير من قراءة ختمة بغير فهم.</p>
+    `
+  },
+  husn_khuluq: {
+    category: 'الأخلاق',
+    title: 'حسن الخلق: أثقل ما في الميزان',
+    body: `
+      <p>حسن الخلق من أعظم ما يقرب العبد إلى الله ورسوله. قال النبي ﷺ: «أكمل المؤمنين إيماناً أحسنهم خلقاً» (رواه أبو داود والترمذي وحسّنه الألباني).</p>
+      <h3>منزلة حسن الخلق</h3>
+      <p>قال ﷺ: «ما من شيء أثقل في ميزان المؤمن يوم القيامة من خُلُق حسن، وإن الله ليبغض الفاحش البذيء» (رواه الترمذي وصححه الألباني). وقال أيضاً: «إن المؤمن ليدرك بحسن خلقه درجة الصائم القائم» (رواه أبو داود وصححه الألباني).</p>
+      <p>بل جعل النبي ﷺ حسن الخلق سبباً لبلوغ أعلى الدرجات: «أنا زعيم ببيت في أعلى الجنة لمن حسّن خلقه» (رواه أبو داود وحسّنه الألباني).</p>
+      <h3>كيف تتحلى بحسن الخلق؟</h3>
+      <ul>
+        <li><strong>مع الناس:</strong> طلاقة الوجه، الكلمة الطيبة، كف الأذى.</li>
+        <li><strong>مع النفس:</strong> الصبر، الحلم، ترك الغضب.</li>
+        <li><strong>مع الله:</strong> الحياء منه، مراقبته في السر والعلن.</li>
+      </ul>
+      <p>وقال ﷺ: «البر حسن الخلق، والإثم ما حاك في نفسك وكرهت أن يطلع عليه الناس» (رواه مسلم).</p>
+    `
+  },
+  ilm: {
+    category: 'طلب العلم',
+    title: 'فضل طلب العلم في الإسلام',
+    body: `
+      <p>العلم في الإسلام ليس مجرد معرفة، بل هو حياة للقلوب ونور للبصائر. قال الله تعالى: ﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾ [المجادلة: 11].</p>
+      <h3>أول أمر في القرآن</h3>
+      <p>أول ما نزل من القرآن قوله تعالى: ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾ [العلق: 1]، وهذا دليل على أن العلم والقراءة هما أول خطوة في طريق الإيمان.</p>
+      <h3>أجر طالب العلم</h3>
+      <p>قال النبي ﷺ: «من سلك طريقاً يطلب فيه علماً، سلك الله به طريقاً من طرق الجنة» (رواه مسلم). وقال ﷺ: «طلب العلم فريضة على كل مسلم» (رواه ابن ماجه وصححه الألباني).</p>
+      <p>وقال تعالى: ﴿قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ﴾ [الزمر: 9].</p>
+      <p><strong>الخلاصة:</strong> اجعل لك نصيباً يومياً من طلب العلم، ولو آية تتدبرها أو حديثاً تحفظه.</p>
+    `
+  },
+  adhkar_waqt: {
+    category: 'الأذكار',
+    title: 'أوقات الأذكار: متى تقولها؟',
+    body: `
+      <p>للأذكار أوقات محددة وردت في السنة، والالتزام بها سبب لتحصيل الأجر الكامل. من أهم هذه الأوقات: أذكار الصباح والمساء، وأذكار ما بعد الصلوات.</p>
+      <h3>وقت أذكار الصباح والمساء</h3>
+      <p>أصح الأقوال في وقت أذكار الصباح: أنه من بعد صلاة الفجر إلى الضحى. وأما أذكار المساء، فأصح الأقوال: أنها من بعد صلاة العصر إلى غروب الشمس. وقد قال تعالى: ﴿وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ غُرُوبِهَا﴾ [طه: 130].</p>
+      <h3>أذكار ما بعد الصلاة</h3>
+      <p>قال النبي ﷺ: «من سبّح الله في دبر كل صلاة ثلاثاً وثلاثين، وحمد الله ثلاثاً وثلاثين، وكبّر الله ثلاثاً وثلاثين، فتلك تسعة وتسعون، وقال تمام المائة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، غُفرت خطاياه وإن كانت مثل زبد البحر» (رواه مسلم).</p>
+      <h3>أهمية التدبر</h3>
+      <p>الذكر بلا حضور قلب كجسد بلا روح. قال النووي: "المراد من الذكر حضور القلب". فاحرص على أن تفهم ما تقول، وتستشعر معانيه.</p>
+    `
+  },
+  tawba: {
+    category: 'العبادة',
+    title: 'التوبة: باب لا يُغلق',
+    body: `
+      <p>التوبة هي الرجوع إلى الله وترك المعصية. وهي واجبة على كل مسلم، قال تعالى: ﴿وَتُوبُوا إِلَى اللَّهِ جَمِيعًا أَيُّهَ الْمُؤْمِنُونَ لَعَلَّكُمْ تُفْلِحُونَ﴾ [النور: 31].</p>
+      <h3>شروط التوبة الصادقة</h3>
+      <ul>
+        <li><strong>الإقلاع عن الذنب:</strong> ترك المعصية فوراً.</li>
+        <li><strong>الندم:</strong> أن يندم القلب على ما فعل.</li>
+        <li><strong>العزم على عدم العودة:</strong> أن يعزم ألا يعود إلى الذنب.</li>
+        <li><strong>رد الحقوق:</strong> إن كان الذنب متعلقاً بحق آدمي، وجب رد الحق أو طلب السماحة.</li>
+      </ul>
+      <h3>فضل التوبة</h3>
+      <p>قال النبي ﷺ: «إن الله يبسط يده بالليل ليتوب مسيء النهار، ويبسط يده بالنهار ليتوب مسيء الليل» (رواه مسلم). وقال ﷺ: «لله أفرح بتوبة عبده من أحدكم سقط على بعيره في أرض فلاة» (متفق عليه).</p>
+      <p><strong>الخلاصة:</strong> لا تقنط من رحمة الله مهما عظم ذنبك، فباب التوبة مفتوح ما لم تطلع الشمس من مغربها.</p>
+    `
+  },
+  bir_waalidain_2: {
+    category: 'الأخلاق',
+    title: 'حقوق الوالدين بعد وفاتهما',
+    body: `
+      <p>كثير من الناس يظن أن بر الوالدين ينتهي بموتهما، والحقيقة أن للوالدين حقوقاً بعد الموت، وردت بها السنة النبوية.</p>
+      <h3>ماذا تفعل بعد موت والديك؟</h3>
+      <p>سُئل النبي ﷺ: "هل بقي عليّ من بر أبويّ شيء أبرهما به بعد وفاتهما؟" فقال: «نعم، الصلاة عليهما، والاستغفار لهما، وإنفاذ عهدهما من بعدهما، وصلة الرحم التي لا توصل إلا بهما، وإكرام صديقهما» (رواه أبو داود وابن ماجه وحسّنه الألباني).</p>
+      <h3>أهم هذه الحقوق</h3>
+      <ul>
+        <li><strong>الدعاء والاستغفار:</strong> قال تعالى: ﴿رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾ [الإسراء: 24].</li>
+        <li><strong>الصدقة عنهما:</strong> قال رجل: يا رسول الله، إن أمي افتُلتت نفسها وأظنها لو تكلمت تصدقت، أفأتصدق عنها؟ قال: «نعم» (متفق عليه).</li>
+        <li><strong>صلة أرحامهما وأصدقائهما:</strong> إكراماً لهما وحفظاً لوصيتهما.</li>
+      </ul>
+      <p>وقد قال النبي ﷺ: «إن من أبر البر أن يصل الرجل أهل ود أبيه بعد أن يولي الأب» (رواه مسلم).</p>
+    `
+  },
+  quran_fadl: {
+    category: 'القرآن',
+    title: 'فضل القرآن وقراءته',
+    body: `
+      <p>القرآن الكريم هو كلام الله تعالى، أنزله على نبيه محمد ﷺ هداية للناس. وتلاوته من أفضل العبادات وأعظم القربات.</p>
+      <h3>فضل تلاوة القرآن</h3>
+      <p>قال النبي ﷺ: «من قرأ حرفاً من كتاب الله فله به حسنة، والحسنة بعشر أمثالها، لا أقول: الم حرف، ولكن ألف حرف، ولام حرف، وميم حرف» (رواه الترمذي وصححه الألباني). وقال ﷺ: «اقرؤوا القرآن فإنه يأتي يوم القيامة شفيعاً لأصحابه» (رواه مسلم).</p>
+      <h3>سور لها فضل خاص</h3>
+      <p>وردت فضائل خاصة ببعض السور، منها:</p>
+      <ul>
+        <li><strong>سورة الكهف:</strong> تُستحب قراءتها يوم الجمعة، قال ﷺ: «من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين» (رواه الحاكم والبيهقي وصححه الألباني).</li>
+        <li><strong>سورة الملك:</strong> قال ﷺ: «إن سورة من القرآن ثلاثون آية شفعت لرجل حتى غفر له، وهي: تبارك الذي بيده الملك» (رواه الترمذي وحسّنه الألباني).</li>
+        <li><strong>سورة الإخلاص:</strong> قال ﷺ: «والذي نفسي بيده إنها لتعدل ثلث القرآن» (رواه البخاري).</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> اجعل لك ورداً يومياً من القرآن، ولو قليلاً، فالقليل الدائم خير من الكثير المنقطع.</p>
+    `
+  },
+  sabr: {
+    category: 'الأخلاق',
+    title: 'الصبر: مفتاح الفرج',
+    body: `
+      <p>الصبر من أعظم الأخلاق التي حث عليها الإسلام. قال تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾ [البقرة: 153].</p>
+      <h3>أنواع الصبر</h3>
+      <ul>
+        <li><strong>الصبر على الطاعة:</strong> كالصبر على الصلاة والصيام وبر الوالدين.</li>
+        <li><strong>الصبر عن المعصية:</strong> كالصبر عن الغيبة والنميمة والكذب.</li>
+        <li><strong>الصبر على البلاء:</strong> كالصبر على المرض والفقر والمصائب.</li>
+      </ul>
+      <h3>أجر الصابرين</h3>
+      <p>قال تعالى: ﴿إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍ﴾ [الزمر: 10]. وقال النبي ﷺ: «ما يُعطى أحدٌ عطاءً خيراً وأوسع من الصبر» (متفق عليه).</p>
+      <p>وقال ﷺ: «عجباً لأمر المؤمن، إن أمره كله خير، وليس ذاك لأحد إلا للمؤمن: إن أصابته سراء شكر فكان خيراً له، وإن أصابته ضراء صبر فكان خيراً له» (رواه مسلم).</p>
+    `
+  },
+  shukr: {
+    category: 'العبادة',
+    title: 'الشكر: عبادة القلب واللسان',
+    body: `
+      <p>الشكر هو الاعتراف بنعم الله تعالى، واستعمالها في طاعته. وهو عبادة عظيمة قرنها الله بذكره، فقال تعالى: ﴿فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ﴾ [البقرة: 152].</p>
+      <h3>أهمية الشكر</h3>
+      <p>قال تعالى: ﴿لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ﴾ [إبراهيم: 7]. فالشكر سبب لزيادة النعم. وقال النبي ﷺ لمعاذ: «يا معاذ، والله إني لأحبك، فلا تدعن في دبر كل صلاة أن تقول: اللهم أعني على ذكرك وشكرك وحسن عبادتك» (رواه أبو داود وصححه الألباني).</p>
+      <h3>كيف تشكر الله؟</h3>
+      <ul>
+        <li><strong>بالقلب:</strong> أن تعترف بأن كل نعمة من الله وحده.</li>
+        <li><strong>باللسان:</strong> أن تقول "الحمد لله" و"الشكر لله" في كل حال.</li>
+        <li><strong>بالعمل:</strong> أن تستعمل نعم الله في طاعته، لا في معصيته.</li>
+      </ul>
+      <p><strong>الخلاصة:</strong> من عرف نعمة الله شكره، ومن شكره زاده الله. فاجعل لسانك رطباً بالحمد والشكر.</p>
+    `
+  }
+};
+
+
+</script>
+<script>
 document.getElementById('year').textContent=new Date().getFullYear();
 (function(){
 const $=id=>document.getElementById(id);
 const H=$('h1');H.innerHTML=H.textContent.split(' ').map((w,i)=>'<span style="animation-delay:'+(.3+i*.2)+'s">'+w+'</span>').join(' ');
 
-/* ===== تحميل نصوص المقالات من ملفك القديم دون أي تعديل ===== */
-const SRC='./articles-data.html';
-fetch(SRC).then(r=>{if(!r.ok)throw 0;return r.text();}).then(t=>{
-  const s=[...t.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
-  new Function(s[0])();
-  const c=s[1],i=c.indexOf('const MY_ARTICLES'),j=c.indexOf('(function(){',i);
-  const mine=new Function(c.slice(i,j)+';return MY_ARTICLES;')();
-  start(Object.assign({},mine,window.EXTRA_ARTICLES||{}));
-}).catch(()=>{$('ct').textContent='تعذّر تحميل المقالات. تأكد من وجود الملف articles-data.html بجانب هذه الصفحة وافتح الموقع عبر الإنترنت.';});
+start(Object.assign({},MY_ARTICLES,window.EXTRA_ARTICLES||{}));
 
 function start(ART){
 const ICON={'العبادة':'🕌','الأخلاق':'🌿','القرآن':'📖','الأذكار':'📿','طلب العلم':'🕯️'};
@@ -221,6 +1146,7 @@ const mark=()=>{if(!S.days.includes(today())){S.days.push(today());S.days=S.days
 const streak=()=>{let n=0,d=new Date();if(!S.days.includes(dk(d)))d.setDate(d.getDate()-1);while(S.days.includes(dk(d))){n++;d.setDate(d.getDate()-1);}return n;};
 const DN=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
 
+$('s1').textContent=N;$('s2').textContent=new Set(items.map(i=>i.a.category)).size;$('s3').textContent=items.reduce((n,i)=>n+i.min,0);
 /* سراج القراءة */
 function sirag(){
   const n=Object.keys(S.read).filter(k=>ART[k]).length,st=streak();
@@ -250,7 +1176,7 @@ chips_();
 
 /* البطاقات */
 const grid=$('articlesGrid');grid.innerHTML='';
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'60px'});
+const io=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.style.setProperty('--d',(k++*80)+'ms');t.classList.add('in');io.unobserve(t);setTimeout(()=>t.style.setProperty('--d','0s'),1200);}});},{rootMargin:'0px 0px -6% 0px',threshold:.08});
 items.forEach((it,i)=>{
   const c=document.createElement('article');c.className='c';c.tabIndex=0;c.setAttribute('role','button');
   c.style.setProperty('--c',COL[it.a.category]||'#0b6b50');
@@ -261,16 +1187,29 @@ items.forEach((it,i)=>{
   const sb=c.querySelector('.st');
   sb.onclick=e=>{e.stopPropagation();S.saved[it.k]?delete S.saved[it.k]:S.saved[it.k]=1;save();ts(S.saved[it.k]?'حُفظ في محفوظاتي ☆':'أُزيل من المحفوظات');paint();apply();};
   c.onclick=()=>open(i);c.onkeydown=e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(i);}};
-  c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');});
-  it.el=c;grid.appendChild(c);io.observe(c);
+  c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');c.style.setProperty('--ry',((px-.5)*-7)+'deg');c.style.setProperty('--rx',((py-.5)*6)+'deg');c.classList.add('tl');});
+  c.addEventListener('pointerleave',()=>{c.classList.remove('tl');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});
+  c.style.setProperty('--dx',((i%3)-1)*24+'px');it.el=c;grid.appendChild(c);io.observe(c);
 });
 function paint(){items.forEach(it=>{it.el.querySelector('.st').textContent=S.saved[it.k]?'★':'☆';it.el.querySelector('.ok').textContent=S.read[it.k]?'✓ قرأته':'';});}
 function apply(){let n=0;
   items.forEach(it=>{const ok=(!cat||it.a.category===cat)&&(!q||it.q.includes(q))&&(tab==='all'||(tab==='unread'?!S.read[it.k]:S.saved[it.k]));it.el.hidden=!ok;if(ok)n++;});
-  $('em').hidden=n>0;$('ct').textContent=n+(n===1?' مقال':' مقالات');}
+  $('em').hidden=n>0;$('ct').textContent=n+(n===1?' مقال':' مقالات');
+  if(apply.f){let k=0;items.forEach(it=>{if(!it.el.hidden){const e=it.el;e.classList.add('in');e.classList.remove('pop');void e.offsetWidth;e.style.animationDelay=Math.min(k++,10)*50+'ms';e.classList.add('pop');}});}apply.f=1;}
 $('q').addEventListener('input',e=>{q=norm(e.target.value.trim());apply();});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('q').focus();}if(e.key==='Escape')close();});
-$('rnd').onclick=()=>{const u=items.map((x,i)=>i).filter(i=>!S.read[items[i].k]);const p=u.length?u:items.map((x,i)=>i);open(p[Math.floor(Math.random()*p.length)]);};
+let lastS=-1;
+function surprise(){const all=items.map((v,i)=>i).filter(i=>i!==lastS),un=all.filter(i=>!S.read[items[i].k]),p=un.length?un:all,i=p[Math.floor(Math.random()*p.length)];lastS=i;
+ const it=items[i],f=$('sc'),f1=(it.a.body.match(/<p>([\s\S]*?)<\/p>/)||[])[1]||it.a.body,e=txt(f1);
+ f.style.setProperty('--c',COL[it.a.category]||'#0b6b50');f.querySelector('.ar').textContent=ICON[it.a.category]||'✦';
+ f.querySelector('.pl').textContent=it.a.category+' · '+mins(it.min);f.querySelector('h3').textContent=it.a.title;
+ f.querySelector('p').textContent=e.length>230?e.slice(0,e.lastIndexOf(' ',230))+'…':e;
+ f.classList.remove('flip');void f.offsetWidth;f.classList.add('flip');$('sx').classList.add('on');
+ $('sgo').onclick=()=>{$('sx').classList.remove('on');open(i);};}
+const sclose=()=>$('sx').classList.remove('on');
+$('rnd').onclick=surprise;$('sx2').onclick=surprise;$('sxc').onclick=sclose;
+$('sx').addEventListener('click',e=>{if(e.target===$('sx'))sclose();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')sclose();});
 
 /* القارئ */
 const rd=$('rd'),rb=$('rb');let cur=0,fs=1.25,tm,last=0;
@@ -278,11 +1217,11 @@ try{fs=parseFloat(localStorage.getItem('zad_fs'))||1.25;}catch(e){}
 const setfs=d=>{fs=Math.min(1.9,Math.max(1,fs+d));$('ri').style.setProperty('--fs',fs+'rem');try{localStorage.setItem('zad_fs',fs);}catch(e){}};
 $('fp').onclick=()=>setfs(.1);$('fm').onclick=()=>setfs(-.1);
 function open(i,p){
-  const it=items[i];cur=i;mark();
+  const it=items[i];const dir=i>=cur?-1:1;cur=i;mark();
   const same=items.filter((x,j)=>j!==i&&x.a.category===it.a.category).sort(()=>Math.random()-.5).slice(0,2);
   $('rt').textContent=it.a.title;
   $('ri').innerHTML='<div class="t"></div><div class="m"><span></span><span></span></div>'+it.a.body+'<div class="dn" id="dn" hidden>تقبّل الله منك ✦</div><div class="rm"></div><div class="nv"><button type="button" data-d="1">→ السابق</button><button type="button" data-d="-1">التالي ←</button></div>';
-  const r=$('ri');r.querySelector('.t').textContent=it.a.title;
+  const r=$('ri');r.style.setProperty('--sd',dir*46+'px');r.classList.remove('sw');void r.offsetWidth;r.classList.add('sw');r.querySelector('.t').textContent=it.a.title;
   const m=r.querySelectorAll('.m span');m[0].textContent=it.a.category;m[1].textContent='⏱ '+mins(it.min);
   same.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent='اقرأ أيضًا: '+x.a.title;b.onclick=()=>open(items.indexOf(x));r.querySelector('.rm').appendChild(b);});
   const sv=document.createElement('button');sv.type='button';sv.textContent=S.saved[it.k]?'★ محفوظ':'☆ احفظ';
@@ -316,7 +1255,106 @@ let pi=0,ci=0,del=false;const ty=$('ty');
   if(!del&&ci===s.length){del=true;d=1800;}else if(del&&ci===0){del=false;pi=(pi+1)%P.length;d=400;}setTimeout(tick,d);})();
 })();
 </script>
-<script src="./addon.js?v=1"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),rd=$('rd'),ri=$('ri');if(!rd)return;
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}};
+const toast=m=>{const e=$('ts');if(!e)return;e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600);};
+
+/* التاريخ الهجري */
+try{const h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date());
+const d=document.createElement('div');d.className='hij';d.textContent='✦ '+h+' ✦';document.querySelector('.bism').after(d);}catch(e){}
+
+/* جزيئات ذهبية هادئة في الترويسة */
+const hero=document.querySelector('.hero');
+if(hero&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const c=document.createElement('canvas');c.className='dust';hero.prepend(c);const x=c.getContext('2d');let W,H,P=[],vis=true;
+ const rs=()=>{W=c.width=hero.clientWidth;H=c.height=hero.clientHeight;P=Array.from({length:innerWidth<600?14:28},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.5,v:Math.random()*.3+.1,a:Math.random()}));};
+ rs();addEventListener('resize',rs);new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+ (function f(){if(vis&&!document.hidden){x.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v;p.a+=.02;if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}x.globalAlpha=.25+.35*Math.abs(Math.sin(p.a));x.fillStyle='#d4a537';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();});}requestAnimationFrame(f);})();
+}
+
+/* أوضاع القراءة */
+const TH=['','sepia','night'],TN=['☀️','📜','🌙'];let ti=+(LS('zad_th')||0);
+function applyTh(){rd.classList.remove('sepia','night');if(TH[ti])rd.classList.add(TH[ti]);tb.textContent=TN[ti];}
+const rh=rd.querySelector('.rh');
+const tb=document.createElement('button');tb.type='button';tb.setAttribute('aria-label','وضع القراءة');tb.onclick=()=>{ti=(ti+1)%3;LS('zad_th',ti);applyTh();};
+const sb=document.createElement('button');sb.type='button';sb.textContent='🔊';sb.setAttribute('aria-label','قراءة صوتية');
+rh.insertBefore(sb,$('fm'));rh.insertBefore(tb,sb);applyTh();
+
+/* القراءة الصوتية */
+const syn=window.speechSynthesis;let playing=false,idx=0,nodes=[];
+function stopTTS(){playing=false;if(syn)syn.cancel();sb.textContent='🔊';nodes.forEach(n=>n.classList.remove('spk'));}
+function speak(){if(!playing||idx>=nodes.length){stopTTS();return;}
+ nodes.forEach(n=>n.classList.remove('spk'));const n=nodes[idx];n.classList.add('spk');n.scrollIntoView({block:'center',behavior:'smooth'});
+ const u=new SpeechSynthesisUtterance(n.textContent);u.lang='ar-SA';u.rate=.9;u.onend=()=>{idx++;speak();};u.onerror=()=>stopTTS();syn.speak(u);}
+sb.onclick=()=>{if(!syn){toast('متصفحك لا يدعم القراءة الصوتية');return;}
+ if(playing){stopTTS();return;}
+ nodes=[...ri.querySelectorAll('p,li,h3')].filter(n=>!n.closest('.rm,.nv,.dn'));idx=0;playing=true;sb.textContent='⏸';
+ if(!syn.getVoices().some(v=>v.lang.startsWith('ar')))toast('لا يوجد صوت عربي مثبّت في جهازك');
+ speak();};
+new MutationObserver(()=>{if(!rd.classList.contains('on'))stopTTS();}).observe(rd,{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>stopTTS()).observe(ri,{childList:true});
+
+/* بطاقة مشاركة من أي نص يظلله القارئ */
+const sh=document.createElement('button');sh.type='button';sh.className='shc';sh.textContent='🖼️ حوّله إلى بطاقة';sh.hidden=true;document.body.appendChild(sh);let sel='';
+document.addEventListener('selectionchange',()=>{const s=getSelection(),t=s.toString().trim();
+ const ok=t.length>8&&t.length<420&&s.anchorNode&&ri.contains(s.anchorNode);sel=ok?t:'';sh.hidden=!ok;});
+sh.onmousedown=e=>e.preventDefault();
+sh.onclick=async()=>{const text=sel;if(!text)return;try{await document.fonts.load('40px Amiri');}catch(e){}
+ const W=1080,Hh=1350,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');
+ const g=x.createRadialGradient(W/2,0,100,W/2,Hh/2,Hh);g.addColorStop(0,'#12896a');g.addColorStop(.55,'#0b6b50');g.addColorStop(1,'#06382c');x.fillStyle=g;x.fillRect(0,0,W,Hh);
+ x.strokeStyle='#d4a537';x.lineWidth=6;x.strokeRect(40,40,W-80,Hh-80);x.lineWidth=2;x.strokeRect(62,62,W-124,Hh-124);
+ x.save();x.translate(W/2,170);x.strokeStyle='#d4a537';x.lineWidth=3;for(let i=0;i<2;i++){x.rotate(Math.PI/4);x.strokeRect(-45,-45,90,90);}x.restore();
+ x.direction='rtl';x.textAlign='center';x.fillStyle='#f0d98a';x.font='42px Amiri,serif';x.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',W/2,320);
+ let fz=text.length>220?42:text.length>120?50:60;x.font='700 '+fz+'px Amiri,serif';x.fillStyle='#fff';
+ const words=text.split(/\s+/),lines=[];let l='';words.forEach(w=>{const t=l?l+' '+w:w;if(x.measureText(t).width>W-240&&l){lines.push(l);l=w;}else l=t;});lines.push(l);
+ const lh=fz*1.9,y0=Math.max(440,(Hh-lines.length*lh)/2+40);lines.forEach((s,i)=>x.fillText(s,W/2,y0+i*lh));
+ x.fillStyle='#d4a537';x.fillRect(W/2-60,Hh-210,120,3);x.font='34px Cairo,sans-serif';x.fillStyle='#f0d98a';x.fillText('✦ زاد عبيدة ✦',W/2,Hh-140);
+ x.font='26px Cairo,sans-serif';x.fillStyle='rgba(240,217,138,.7)';x.fillText('zad-oubaida.github.io/zad-almuslim',W/2,Hh-100);
+ c.toBlob(async b=>{const f=new File([b],'zad-oubaida.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'زاد عبيدة'});return;}catch(e){}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='zad-oubaida.png';a.click();toast('تم تنزيل البطاقة');},'image/png');};
+
+/* المستويات والأوسمة */
+const LV=[[0,'زائر','🌙'],[1,'بذرة العلم','🌱'],[5,'طالب','📚'],[10,'قارئ','🕯️'],[20,'مثابر','🌟'],[40,'ختمة المقالات','👑']];
+const lvl=n=>{let r=LV[0];LV.forEach(l=>{if(n>=l[0])r=l;});return r;};
+const badge=document.createElement('div');badge.className='bdg';$('sp').after(badge);
+function upd(){const n=parseInt($('rn').textContent)||0,l=lvl(n),nx=LV.find(v=>v[0]>n);
+ badge.textContent=l[2]+' '+l[1]+(nx?' — باقي '+(nx[0]-n)+' للمستوى التالي':'');
+ const old=+(LS('zad_lv')||0);if(l[0]>old){LS('zad_lv',l[0]);if(old||n)setTimeout(()=>toast('🎉 مستوى جديد: '+l[1]),1200);}}
+new MutationObserver(upd).observe($('rn'),{childList:true,characterData:true,subtree:true});upd();
+
+})();
+</script>
+<script>
+(function(){const h=document.documentElement,b=document.body;
+const isD=()=>h.getAttribute('data-theme')==='dark'||h.classList.contains('dark')||b.classList.contains('dark');
+const set=on=>{h.setAttribute('data-theme',on?'dark':'light');h.classList.toggle('dark',on);b.classList.toggle('dark',on);
+ try{localStorage.setItem('theme',on?'dark':'light');localStorage.setItem('zad_theme',on?'dark':'light');}catch(e){}
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=on?'#06382c':'#0d7a5f';
+ [document.getElementById('tgl'),document.getElementById('themeToggle')].forEach(x=>x&&(x.textContent=on?'☀️':'🌙'));};
+let sv=null;try{sv=localStorage.getItem('zad_theme')||localStorage.getItem('theme');}catch(e){}
+set(sv?sv==='dark':(isD()||matchMedia('(prefers-color-scheme:dark)').matches));
+document.getElementById('tgl').onclick=()=>set(!isD());
+const nb=document.getElementById('themeToggle');
+if(nb)nb.addEventListener('click',()=>{const was=isD(),sn=h.className+h.getAttribute('data-theme')+b.className;
+ setTimeout(()=>{if(h.className+h.getAttribute('data-theme')+b.className===sn)set(!was);else set(isD());},60);},true);
+})();
+</script>
+<script>
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const g=document.createElement('div');g.id='gl';document.body.appendChild(g);
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let x=0,y=0,tx=0,ty=0,raf=0;
+const put=()=>g.style.transform='translate3d('+x+'px,'+y+'px,0)';
+function loop(){x+=(tx-x)*.2;y+=(ty-y)*.2;put();raf=Math.abs(tx-x)+Math.abs(ty-y)>.4?requestAnimationFrame(loop):0;}
+const mv=(a,b)=>{tx=a;ty=b;if(!raf)raf=requestAnimationFrame(loop);};
+if(fine){addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){g.style.opacity=1;mv(e.clientX,e.clientY);}},{passive:true});document.documentElement.addEventListener('mouseleave',()=>g.style.opacity=0);}
+else{addEventListener('touchstart',e=>{const t=e.touches[0];x=tx=t.clientX;y=ty=t.clientY;put();g.style.opacity=1;},{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0];mv(t.clientX,t.clientY);},{passive:true});
+addEventListener('touchend',()=>g.style.opacity=0,{passive:true});addEventListener('touchcancel',()=>g.style.opacity=0,{passive:true});}
+})();
+</script>
 <script src="./assets/mobile-menu.js?v=20261201-2"></script>
 </body>
 </html>

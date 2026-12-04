@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d7a5f">
+<title>إدارة الرسائل — زاد عبيدة</title>
+<link rel="icon" type="image/png" href="./logo-zad-almuslim.webp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/style.css?v=20261128-2">
+<style>
+.admin-wrap{max-width:900px;margin:40px auto;padding:0 16px}
+.admin-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+.admin-panel h1,.admin-panel h2{font-family:Cairo,sans-serif;color:var(--primary)}
+.admin-field{display:block;width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--text);font:inherit}
+.admin-btn{border:0;border-radius:var(--radius-sm);padding:10px 16px;background:var(--primary);color:white;font:700  .95rem Cairo,sans-serif;cursor:pointer;margin:4px}
+.admin-btn.secondary{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.admin-btn.danger{background:#a93232}
+.admin-btn:disabled{opacity:.6;cursor:not-allowed}
+.message-card{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:var(--card)}
+.message-meta{color:var(--text-muted);font-size:.88rem;line-height:1.8}
+.message-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;margin:12px 0}
+.admin-status{min-height:24px;color:var(--text-muted)}
+.hidden{display:none!important}
+@media(max-width:600px){.admin-panel{padding:16px}.admin-btn{width:100%;margin:5px 0}}
+</style>
+</head>
+<body>
+<main class="admin-wrap">
+  <section class="admin-panel">
+    <h1>صندوق رسائل زاد عبيدة</h1>
+    <p>هذه صفحة إدارية خاصة. سجّل الدخول بحساب الإدارة الذي أنشأته في Supabase.</p>
+    <form id="loginForm">
+      <label for="adminEmail">البريد الإلكتروني</label>
+      <input class="admin-field" id="adminEmail" type="email" autocomplete="username" required>
+      <label for="adminPassword">كلمة المرور</label>
+      <input class="admin-field" id="adminPassword" type="password" autocomplete="current-password" required>
+      <button class="admin-btn" id="loginButton" type="submit">تسجيل الدخول</button>
+    </form>
+    <p id="loginStatus" class="admin-status" role="status" aria-live="polite"></p>
+    <div id="inboxControls" class="hidden">
+      <button class="admin-btn secondary" id="refreshButton" type="button">تحديث الرسائل</button>
+      <button class="admin-btn secondary" id="logoutButton" type="button">تسجيل الخروج</button>
+      <p id="inboxStatus" class="admin-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <section id="inbox" class="admin-panel hidden">
+    <h2>الرسائل الواردة</h2>
+    <div id="messageList"></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const ADMIN_UID='a3f2e228-5403-46af-a635-739d14745c5b';
+  const client=window.supabase.createClient(
+    'https://yhxreubqxnvqppmqhozf.supabase.co',
+    'sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X'
+  );
+  const $=id=>document.getElementById(id);
+  const loginForm=$('loginForm'), loginStatus=$('loginStatus'), inboxStatus=$('inboxStatus');
+  function showLoggedIn(on){
+    loginForm.classList.toggle('hidden',on);
+    $('inboxControls').classList.toggle('hidden',!on);
+    $('inbox').classList.toggle('hidden',!on);
+  }
+  function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+  async function loadMessages(){
+    inboxStatus.textContent='جارٍ تحميل الرسائل...';
+    const {data,error}=await client.from('feedback').select('id,created_at,name,email,message,status').order('created_at',{ascending:false});
+    if(error){inboxStatus.textContent='تعذر تحميل الرسائل. تحقق من اتصالك وصلاحيات الحساب.';console.error(error);return;}
+    const list=$('messageList');list.replaceChildren();
+    if(!data.length)list.append(node('p','message-meta','لا توجد رسائل حتى الآن.'));
+    data.forEach(item=>{
+      const card=node('article','message-card');
+      const date=new Date(item.created_at).toLocaleString('ar-DZ');
+      card.append(node('div','message-meta','التاريخ: '+date));
+      card.append(node('div','message-meta','الاسم: '+(item.name||'لم يذكر')));
+      card.append(node('div','message-meta','البريد: '+(item.email||'لم يترك بريده')));
+      card.append(node('div','message-meta','الحالة: '+(item.status==='read'?'مقروءة':item.status==='approved'?'معتمدة':'جديدة')));
+      card.append(node('p','message-body',item.message));
+      const actions=node('div','');
+      if(item.email){
+        const reply=node('a','admin-btn','الرد عبر البريد');
+        reply.href='mailto:'+encodeURIComponent(item.email)+'?subject='+encodeURIComponent('بخصوص رسالتك إلى زاد عبيدة');
+        actions.append(reply);
+      }
+      if(item.status==='new'){
+        const read=node('button','admin-btn secondary','تحديد كمقروءة');
+        read.type='button';read.addEventListener('click',()=>changeStatus(item.id,'read'));actions.append(read);
+      }else if(item.status==='read'){
+        const approve=node('button','admin-btn secondary','اعتماد الرسالة');
+        approve.type='button';approve.addEventListener('click',()=>changeStatus(item.id,'approved'));actions.append(approve);
+      }
+      const del=node('button','admin-btn danger','حذف الرسالة');
+      del.type='button';del.addEventListener('click',()=>deleteMessage(item.id));actions.append(del);
+      card.append(actions);list.append(card);
+    });
+    inboxStatus.textContent='عدد الرسائل: '+data.length;
+  }
+  async function changeStatus(id,status){
+    const {error}=await client.from('feedback').update({status}).eq('id',id);
+    if(error){inboxStatus.textContent='تعذر تحديث حالة الرسالة.';console.error(error);return;}
+    loadMessages();
+  }
+  async function deleteMessage(id){
+    if(!confirm('هل تريد حذف هذه الرسالة نهائيًا؟'))return;
+    const {error}=await client.from('feedback').delete().eq('id',id);
+    if(error){inboxStatus.textContent='تعذر حذف الرسالة.';console.error(error);return;}
+    loadMessages();
+  }
+  loginForm.addEventListener('submit',async event=>{
+    event.preventDefault();$('loginButton').disabled=true;loginStatus.textContent='جارٍ تسجيل الدخول...';
+    const {data,error}=await client.auth.signInWithPassword({email:$('adminEmail').value.trim(),password:$('adminPassword').value});
+    $('loginButton').disabled=false;
+    if(error){loginStatus.textContent='تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.';return;}
+    if(data.user.id!==ADMIN_UID){await client.auth.signOut();loginStatus.textContent='هذا الحساب غير مخوّل لإدارة الرسائل.';return;}
+    loginStatus.textContent='تم تسجيل الدخول بنجاح.';showLoggedIn(true);loadMessages();
+  });
+  $('refreshButton').addEventListener('click',loadMessages);
+  $('logoutButton').addEventListener('click',async()=>{await client.auth.signOut();showLoggedIn(false);loginStatus.textContent='تم تسجيل الخروج.';});
+  client.auth.getSession().then(async({data})=>{
+    const user=data.session&&data.session.user;
+    if(user&&user.id===ADMIN_UID){showLoggedIn(true);loadMessages();}
+    else if(user){await client.auth.signOut();}
+  });
+})();
+</script>
+</body>
+</html>

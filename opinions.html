@@ -11,23 +11,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/style.css?v=20261128-2">
-  <style>
-    .opinions-container { max-width: 800px; margin: 0 auto; }
-    .opinion-card {
-      background: var(--card); border-radius: var(--radius); padding: 24px;
-      box-shadow: var(--shadow); border: 1px solid var(--line); margin-bottom: 20px;
-    }
-    .opinion-card h3 { color: var(--primary); margin-bottom: 12px; font-family: 'Cairo', sans-serif; }
-    .opinion-text { font-size: 1.1rem; line-height: 1.9; color: var(--text); margin-bottom: 10px; }
-    .opinion-author { font-size: 0.85rem; color: var(--text-muted); }
-    .submit-btn {
-      display: block; width: 100%; padding: 14px;
-      background: var(--primary); color: #fff; border: none;
-      border-radius: var(--radius-sm); font-weight: bold; font-size: 1.1rem;
-      cursor: pointer; font-family: inherit; text-align: center; text-decoration: none;
-      margin-bottom: 30px;
-    }
-    .submit-btn:hover { background: var(--primary-dark); }
+  <style id="opinions-page-design">
+    main.opinions-main{padding:54px 0 76px!important;position:relative}
+    .opinions-container{width:min(880px,100%);margin:0 auto}
+    .opinions-hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:42px 24px 38px;margin-bottom:30px;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));border-radius:28px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--primary) 17%,transparent),transparent 72%),var(--card);box-shadow:var(--shadow)}
+    .opinions-hero:before{content:"✦";position:absolute;z-index:-1;inset-inline-start:22px;top:-28px;font:8rem/1 'Amiri',serif;color:color-mix(in srgb,var(--accent) 12%,transparent)}
+    .opinions-mark{display:inline-flex;align-items:center;gap:8px;padding:5px 16px;margin-bottom:12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:99px;background:var(--accent-light);color:var(--accent-ink);font-size:.82rem;font-weight:700}
+    .opinions-hero h1{font:700 clamp(2rem,5vw,2.8rem)/1.4 'Amiri',serif;color:var(--ink);margin:0 0 8px}
+    .opinions-hero p{max-width:590px;margin:0 auto;color:var(--text-muted);font-size:1rem;line-height:1.9}
+    .opinion-card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,32px);box-shadow:var(--shadow);margin:0 0 24px}
+    #feedbackForm{border-top:3px solid var(--primary)}
+    #feedbackForm h3{font:700 1.45rem/1.5 'Amiri',serif;color:var(--ink);margin:0 0 5px}
+    .opinion-author{font-size:.88rem;color:var(--text-muted);line-height:1.8}
+    #feedbackForm label{display:block;margin:17px 0 6px;color:var(--text);font-size:.92rem;font-weight:700}
+    #feedbackForm input,#feedbackForm textarea{display:block;width:100%;min-height:48px;padding:12px 15px;margin:0!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--bg)!important;color:var(--text)!important;font:inherit!important;transition:border-color .2s,box-shadow .2s}
+    #feedbackForm textarea{min-height:150px;resize:vertical;line-height:1.9}
+    #feedbackForm input:focus,#feedbackForm textarea:focus{outline:0;border-color:var(--primary)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 16%,transparent)}
+    #feedbackForm input::placeholder,#feedbackForm textarea::placeholder{color:var(--text-muted);opacity:.8}
+    .submit-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:13px 20px;background:linear-gradient(120deg,var(--primary),var(--primary-dark));color:#fff;border:0;border-radius:13px;font:700 1rem 'Cairo',sans-serif;cursor:pointer;box-shadow:0 8px 20px color-mix(in srgb,var(--primary) 22%,transparent);transition:transform .2s,filter .2s}
+    .submit-btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+    .submit-btn:disabled{opacity:.65;cursor:wait;transform:none}
+    #feedbackStatus{margin-top:12px;min-height:1.5em;font-weight:700}
+    #opinionsList{display:grid;grid-template-columns:1fr;gap:16px;margin-top:30px}
+    #opinionsList .opinion-card{margin:0;padding:24px 26px;border-inline-start:4px solid var(--accent)}
+    #opinionsList .opinion-card h3{font:700 1.2rem 'Amiri',serif;color:var(--ink);margin:0 0 10px}
+    .opinion-text{font:1.08rem/2 'Amiri',serif;color:var(--text);margin:0 0 10px}
+    #opinionsList .opinion-author{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+    @media(min-width:760px){#opinionsList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){main.opinions-main{padding:28px 0 48px!important}.opinions-hero{padding:30px 16px 26px;border-radius:20px;margin-bottom:20px}.opinion-card{border-radius:17px;padding:19px!important}#opinionsList{margin-top:22px}}
+    @media(prefers-reduced-motion:reduce){.submit-btn{transition:none}}
   </style>
 
   
@@ -62,12 +74,13 @@
   </div>
 </nav>
 
-<main class="wrap" style="padding:40px 0">
+<main class="wrap opinions-main">
   <div class="opinions-container">
-    <div class="section-head">
-      <h1>💬 آراء واقتراحات</h1>
-      <p>شاركنا رأيك أو اقتراحك، وسننشره هنا بعد المراجعة</p>
-    </div>
+    <header class="opinions-hero">
+      <span class="opinions-mark">✦ مساحة التواصل والمشاركة</span>
+      <h1>آراؤكم ومقترحاتكم</h1>
+      <p>رأيكم يساهم في تطوير زاد عبيدة. شاركونا اقتراحاتكم أو أبلغونا عن أي ملاحظة، وسنراجع رسائلكم بعناية.</p>
+    </header>
 
     <form id="feedbackForm" class="opinion-card" novalidate>
       <h3>أرسل رأيك أو اقتراحك</h3>

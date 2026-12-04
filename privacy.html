@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d7a5f">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071410">
 <meta name="description" content="سياسة الخصوصية في زاد عبيدة: توضيح الأذونات والتخزين المحلي والخدمات الخارجية.">
+<title>سياسة الخصوصية — زاد عبيدة</title>
+<link rel="icon" type="image/png" href="./logo-zad-almuslim.webp.png">
 <link rel="canonical" href="https://zad-oubaida.github.io/zad-almuslim/privacy.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="زاد عبيدة">
@@ -13,89 +15,344 @@
 <meta property="og:description" content="كيف يتعامل زاد عبيدة مع الأذونات والبيانات المحلية والخدمات الخارجية.">
 <meta property="og:url" content="https://zad-oubaida.github.io/zad-almuslim/privacy.html">
 <meta property="og:image" content="https://zad-oubaida.github.io/zad-almuslim/logo-zad-almuslim.webp.png">
+<meta property="og:image:alt" content="شعار زاد عبيدة">
 <meta name="twitter:card" content="summary_large_image">
-<title>سياسة الخصوصية — زاد عبيدة</title>
-<link rel="icon" type="image/png" href="./logo-zad-almuslim.webp.png">
+<meta name="twitter:title" content="سياسة الخصوصية — زاد عبيدة">
+<meta name="twitter:description" content="سياسة الخصوصية في زاد عبيدة: توضيح الأذونات والتخزين المحلي والخدمات الخارجية.">
+<meta name="twitter:image" content="https://zad-oubaida.github.io/zad-almuslim/logo-zad-almuslim.webp.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/style.css?v=20261128-3">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"سياسة الخصوصية — زاد عبيدة","description":"سياسة الخصوصية في زاد عبيدة: توضيح الأذونات والتخزين المحلي والخدمات الخارجية.","url":"https://zad-oubaida.github.io/zad-almuslim/privacy.html","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://zad-oubaida.github.io/zad-almuslim/#website","name":"زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/"}}</script>
+<script>
+(function(){try{var t=localStorage.getItem('zad_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
+</script>
 <style>
-.privacy-main{padding-top:38px;padding-bottom:64px}
-.privacy-card{max-width:900px;margin-inline:auto}
-.privacy-card h3{
-  display:flex;align-items:center;justify-content:center;gap:16px;
-  margin:34px 0 14px;color:var(--ink);font-size:1.25rem;
-  line-height:1.6;text-align:center;
+:root{
+  --bg:#071410;--card:#0d1f19;--card2:#132c24;--line:#1f3f33;--text:#eaf4f0;--muted:#9cb8ac;
+  --primary:#1f9174;--mint:#9be8c9;--gold:#e3ad3f;--gold2:#f6dc9b;--gold-soft:rgba(227,173,63,.14);
+  --shadow:0 14px 34px rgba(0,0,0,.4);--pat:.07;--r:18px;
 }
-.privacy-card h3::before,.privacy-card h3::after{
-  content:"";flex:1;max-width:150px;height:1px;
-  background:linear-gradient(90deg,transparent,var(--accent));
+[data-theme="light"]{
+  --bg:#f5f8f4;--card:#fff;--card2:#edf5ef;--line:#d8e5dc;--text:#14241d;--muted:#55695f;
+  --primary:#0d7a5f;--mint:#0b6952;--gold:#a97612;--gold2:#7a5410;--gold-soft:rgba(169,118,18,.1);
+  --shadow:0 10px 26px rgba(13,60,45,.1);--pat:.12;
 }
-.privacy-card h3::after{background:linear-gradient(270deg,transparent,var(--accent))}
-.privacy-card p,.privacy-card li{line-height:2.05}
-.privacy-card ul{padding-inline-start:24px;margin:8px 0 18px}
-.privacy-card li{margin:5px 0}
-.privacy-updated{color:var(--text-muted);font-size:.88rem;margin-top:-6px}
-.privacy-contact{display:inline-block;margin-top:8px}
-@media(max-width:600px){
-  .privacy-main{padding-top:24px}
-  .privacy-card{padding:20px 16px}
-  .privacy-card h3{gap:9px;margin:28px 0 12px;font-size:1.12rem}
-  .privacy-card h3::before,.privacy-card h3::after{max-width:48px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.9;overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(1080px,92%);margin-inline:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;top:-60px;inset-inline-start:12px;z-index:1000;background:var(--primary);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none}
+.skip:focus{top:12px}
+#bar{position:fixed;top:0;inset-inline:0;height:3px;z-index:200;background:linear-gradient(90deg,var(--primary),var(--gold));transform-origin:right;transform:scaleX(0)}
+
+/* الشريط العلوي */
+.nav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid color-mix(in srgb,var(--gold) 55%,var(--line))}
+.brand b{color:var(--mint);font-family:'Amiri',serif;font-size:1.38rem;line-height:1.2}
+.links{display:flex;align-items:center;white-space:nowrap;gap:2px}
+.links>a,.dropdown-trigger{padding:6px 8px;border-radius:10px;text-decoration:none;font-size:.83rem;font-weight:600;color:var(--text);transition:background .2s,color .2s}
+.links>a:hover,.dropdown-trigger:hover{background:var(--card2);color:var(--mint)}
+.dropdown{position:relative}
+.dropdown-trigger{display:block;border:0;background:transparent;font-family:inherit;cursor:pointer}
+.dropdown-content{display:none;position:absolute;top:100%;right:0;z-index:20;min-width:190px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.dropdown-content a{display:block;padding:9px 14px;border-radius:9px;text-decoration:none;font-size:.88rem;font-weight:600}
+.dropdown-content a:hover{background:var(--card2);color:var(--mint)}
+.dropdown:focus-within .dropdown-content,.dropdown.open .dropdown-content{display:block}
+@media(hover:hover){.dropdown:hover .dropdown-content{display:block}}
+.tools{display:flex;gap:8px;flex-shrink:0}
+.ibtn{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font-size:1.1rem;transition:border-color .2s,background .2s}
+.ibtn:hover{border-color:var(--gold);background:var(--card2)}
+#menu{display:none}
+
+/* الواجهة */
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:48px 0 54px;border-bottom:1px solid var(--line);--mx:50%;--my:40%;
+  background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--primary) 20%,transparent),transparent 65%)}
+.pat,.pat-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke-width='1'%3E%3Cpath d='M45 5 55 25 75 15 65 35 85 45 65 55 75 75 55 65 45 85 35 65 15 75 25 55 5 45 25 35 15 15 35 25Z' stroke='%23e3ad3f'/%3E%3Ccircle cx='45' cy='45' r='7' stroke='%233fbf98'/%3E%3C/svg%3E");background-size:90px}
+.pat{opacity:var(--pat);-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 78%)}
+.pat-glow{opacity:.85;filter:brightness(1.6);-webkit-mask-image:radial-gradient(circle 170px at var(--mx) var(--my),#000,transparent);mask-image:radial-gradient(circle 170px at var(--mx) var(--my),#000,transparent)}
+[data-theme="light"] .pat-glow{filter:none}
+.shield{width:104px;height:116px;margin:0 auto 6px;color:var(--gold);overflow:visible}
+.shield path,.shield circle{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .2s cubic-bezier(.5,0,.2,1) forwards}
+.shield .m{stroke:var(--mint);animation-delay:.9s}
+.shield .k{fill:var(--gold);stroke:none;opacity:0;animation:pop .6s 2.3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1}}
+.chip{display:inline-block;background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 38%,transparent);padding:2px 14px;border-radius:99px;font-size:.8rem;font-weight:700}
+h1{font-family:'Amiri',serif;font-weight:700;font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.45;color:var(--mint);margin:6px 0 8px}
+h1 .w{display:inline-block;opacity:0;filter:blur(9px);transform:translateY(16px);animation:wIn .9s calc(var(--i)*.15s + .4s) cubic-bezier(.2,.7,.2,1) forwards}
+h1 .w.g{color:var(--gold)}@keyframes wIn{to{opacity:1;filter:none;transform:none}}
+.lead{max-width:620px;margin:0 auto;color:var(--muted)}
+.upd{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:3px 16px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 75%,transparent);color:var(--muted);font-size:.85rem}
+.upd::before{content:"✦";color:var(--gold)}
+
+/* باختصار */
+.brief{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);margin-top:-30px;position:relative;z-index:2}
+.bc{padding:20px 22px;background:var(--card);border:1px solid color-mix(in srgb,var(--gold) 32%,var(--line));border-radius:var(--r);box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+.bc:hover{transform:translateY(-4px);border-color:var(--gold)}
+.bc i{display:grid;place-items:center;width:44px;height:44px;margin-bottom:10px;border-radius:13px;background:var(--card2);border:1px solid var(--line);font-style:normal;font-size:1.35rem}
+.bc b{display:block;color:var(--mint);font-family:'Amiri',serif;font-size:1.2rem}
+.bc span{color:var(--muted);font-size:.9rem;line-height:1.8}
+
+/* التخطيط: فهرس جانبي + محتوى */
+.lay{display:grid;grid-template-columns:230px 1fr;gap:34px;margin-top:44px;align-items:start}
+.toc{position:sticky;top:90px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.toc h2{font-family:'Amiri',serif;font-size:1.2rem;color:var(--gold);margin-bottom:8px}
+.toc ol{list-style:none;display:grid;gap:2px;counter-reset:t}
+.toc a{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:.86rem;font-weight:600;transition:all .2s;border-inline-start:2px solid transparent}
+.toc a::before{counter-increment:t;content:counter(t,arabic-indic);color:var(--gold);font-family:'Amiri',serif;font-size:1rem}
+.toc a:hover{color:var(--mint);background:var(--card2)}
+.toc a.on{color:var(--text);background:var(--gold-soft);border-inline-start-color:var(--gold)}
+.doc{display:grid;gap:20px}
+.sec{position:relative;padding:26px 28px 26px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.no{flex:none;display:grid;place-items:center;width:46px;height:54px;border-radius:999px 999px 8px 8px;border:2px solid var(--gold);background:var(--gold-soft);color:var(--gold);font-family:'Amiri',serif;font-size:1.5rem;font-weight:700}
+.sec h2{font-family:'Amiri',serif;font-size:clamp(1.4rem,3vw,1.8rem);color:var(--mint);line-height:1.5}
+.sec p{line-height:2.1}.sec p+p{margin-top:12px}
+.sec a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.sec ul{list-style:none;display:grid;gap:8px;margin-top:12px}
+.sec li{position:relative;padding-inline-start:26px;line-height:2}
+.sec li::before{content:"✦";position:absolute;inset-inline-start:0;color:var(--gold);font-size:.8rem;top:.3em}
+.svc{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:14px}
+.svc div{padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card2);transition:border-color .2s}
+.svc div:hover{border-color:var(--gold)}
+.svc b{display:block;color:var(--mint);font-size:.95rem}.svc span{color:var(--muted);font-size:.84rem;line-height:1.7}
+.ctl{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:6px}
+.ctl div{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card2)}
+.ctl i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold);color:var(--gold);font-style:normal;font-size:.9rem}
+.ctl span{font-size:.92rem;line-height:1.85}
+.mail{display:inline-flex;gap:10px;align-items:center;margin-top:12px;padding:10px 20px;border-radius:14px;background:var(--card2);border:1px solid var(--line);text-decoration:none!important;color:var(--mint)!important;font-weight:700;unicode-bidi:plaintext;transition:border-color .2s}
+.mail:hover{border-color:var(--gold)}
+
+/* التذييل */
+footer{margin-top:72px;border-top:1px solid var(--line);background:var(--card);padding:40px 0 20px}
+.fi{display:grid;gap:26px;grid-template-columns:1.3fr 1fr 1fr}
+footer h4{color:var(--gold);font-family:'Amiri',serif;font-size:1.25rem;margin-bottom:8px}
+footer p{color:var(--muted);font-size:.92rem;line-height:1.9}
+footer p a{text-decoration:none;transition:color .2s}footer p a:hover{color:var(--mint)}
+.fb{text-align:center;margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+#top{position:fixed;bottom:20px;inset-inline-start:20px;opacity:0;pointer-events:none;transition:opacity .25s;background:var(--primary);color:#fff;border:0;box-shadow:var(--shadow)}
+#top.on{opacity:1;pointer-events:auto}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .lay{grid-template-columns:1fr}
+  .toc{position:static;padding:12px}
+  .toc ol{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:none;gap:6px}
+  .toc ol::-webkit-scrollbar{display:none}
+  .toc a{white-space:nowrap;border:1px solid var(--line);border-radius:99px}
+  .toc a.on{border-color:var(--gold)}
+  .toc h2{display:none}
+}
+@media(max-width:860px){
+  #menu{display:grid}
+  .links{display:none;position:absolute;top:68px;inset-inline:0;flex-direction:column;white-space:normal;align-items:stretch;gap:4px;padding:14px 4%;background:var(--bg);border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+  .links>a,.dropdown-trigger{padding:12px 16px;font-size:.95rem}
+  .dropdown-content{position:static;box-shadow:none;border:0;background:var(--card2);margin-top:4px}
+  .dropdown-content a{text-align:center}
+  .brief{grid-template-columns:1fr;margin-top:-22px}
+  .fi{grid-template-columns:1fr 1fr}
+  .sec{padding:22px 18px}
+}
+@media(max-width:520px){.fi{grid-template-columns:1fr}.no{width:40px;height:48px;font-size:1.3rem}}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .shield path,.shield circle{stroke-dashoffset:0}.shield .k{opacity:1}
+  h1 .w{opacity:1;filter:none;transform:none}.js .rv{opacity:1;transform:none}.pat-glow{display:none}
 }
 </style>
-  <meta property="og:image:alt" content="شعار زاد عبيدة">
-  <meta name="twitter:title" content="سياسة الخصوصية — زاد عبيدة">
-  <meta name="twitter:description" content="سياسة الخصوصية في زاد عبيدة: توضيح الأذونات والتخزين المحلي والخدمات الخارجية.">
-  <meta name="twitter:image" content="https://zad-oubaida.github.io/zad-almuslim/logo-zad-almuslim.webp.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"سياسة الخصوصية — زاد عبيدة","description":"سياسة الخصوصية في زاد عبيدة: توضيح الأذونات والتخزين المحلي والخدمات الخارجية.","url":"https://zad-oubaida.github.io/zad-almuslim/privacy.html","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://zad-oubaida.github.io/zad-almuslim/#website","name":"زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/"}}</script>
 </head>
 <body>
-<nav class="navbar">
-<div class="wrap nav-inner">
-<a href="./index.html" class="brand" aria-label="زاد عبيدة"><img src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة"><span>زاد عبيدة</span></a>
-<div class="nav-links standard-nav" id="navLinks"><a href="./index.html">الرئيسية</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><a href="./sahihayn.html">الصحيحان</a><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">أذكار المسلم <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html">أذكار الصباح</a><a href="./azkar-evening.html">أذكار المساء</a><a href="./azkar-sleep.html">أذكار النوم</a><a href="./index.html#mine">أذكاري</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">زاد المسلم <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">مزيد <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a></div></div></div>
-<div class="nav-tools"><button class="icon-btn" id="themeToggle" type="button" aria-label="الوضع الليلي أو النهاري" title="تبديل الوضع">🌙</button><button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">☰</button></div>
-</div>
+<a href="#main" class="skip">تخطَّ إلى المحتوى</a>
+<div id="bar" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="التنقل الرئيسي">
+  <div class="wrap nav-in">
+    <a href="./index.html" class="brand" aria-label="زاد عبيدة"><img src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة" width="40" height="40"><b>زاد عبيدة</b></a>
+    <div class="links" id="links">
+      <a href="./index.html">الرئيسية</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><a href="./sahihayn.html">الصحيحان</a>
+      <div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">أذكار المسلم ⌄</button><div class="dropdown-content"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html">أذكار الصباح</a><a href="./azkar-evening.html">أذكار المساء</a><a href="./azkar-sleep.html">أذكار النوم</a><a href="./index.html#mine">أذكاري</a></div></div>
+      <div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">زاد المسلم ⌄</button><div class="dropdown-content"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></div>
+      <div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">مزيد ⌄</button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a></div></div>
+    </div>
+    <div class="tools"><button class="ibtn" id="theme" type="button" aria-label="تبديل المظهر">◐</button><button class="ibtn" id="menu" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="links">☰</button></div>
+  </div>
 </nav>
-<main class="wrap privacy-main" id="main">
-<header class="section-head"><small>الوضوح والثقة</small><h1>سياسة الخصوصية</h1><p>توضيح لكيفية تعامل زاد عبيدة مع الأذونات والبيانات والخدمات الخارجية.</p><div class="orn"><i></i>۞<i></i></div></header>
-<article class="card prose privacy-card">
-<p class="privacy-updated">آخر تحديث: 28 نوفمبر 2026</p>
-<p>نحترم خصوصية زوار «زاد عبيدة». يمكن تصفح محتوى الموقع دون إنشاء حساب. توضح هذه السياسة الأذونات التي قد تطلبها بعض الوظائف، والبيانات التي قد تحفظ على جهازك، والخدمات الخارجية التي تتصل بها بعض الصفحات.</p>
-<h3>1. البيانات المحفوظة على جهازك</h3>
-<p>قد تحفظ بعض الصفحات تفضيلاتك أو تقدمك أو العناصر التي تضيفها إلى المفضلة داخل مساحة التخزين المحلية في المتصفح (Local Storage)، مثل الوضع الليلي وبعض خيارات القراءة والورد اليومي ومفضلة القراء. تبقى هذه البيانات عادةً في المتصفح نفسه، وقد تُحذف عند مسح بيانات الموقع أو تغيير الجهاز أو المتصفح.</p>
-<h3>2. الموقع الجغرافي</h3>
-<p>لا يطلب الموقع موقعك الجغرافي إلا عندما تضغط على زر «تحديد موقعي بدقة» وتمنح الإذن من المتصفح. تستخدم صفحة مواقيت الصلاة الإحداثيات لحساب المواقيت محليًا على جهازك، وتحفظ اختيار الموقع في تخزين المتصفح لتسهيل الزيارة التالية. يمكنك رفض الإذن أو سحبه من إعدادات المتصفح.</p>
-<h3>3. الإشعارات</h3>
-<p>تحتاج إشعارات المتصفح إلى تفعيلك لها ومنح الإذن. قد تستخدم خدمة Webpushr الخارجية عند الاشتراك في التنبيهات. يمكنك إيقاف الإشعارات من إعدادات الموقع في المتصفح أو الهاتف. تشغيل صوت الأذان داخل الصفحة لا يعني ضمان تشغيله بعد إغلاق التطبيق أو المتصفح.</p>
-<h3>4. الخدمات الخارجية</h3>
-<p>تتصل بعض الوظائف بمزودين خارجيين لتقديم خدمات محددة. عند الاتصال بهذه الجهات قد تتلقى معلومات تقنية لازمة للاتصال، مثل عنوان الشبكة ونوع المتصفح وبيانات الطلب. وتشمل الخدمات المستخدمة في صفحات الموقع:</p>
-<ul>
-<li>Google Fonts لتحميل بعض الخطوط.</li>
-<li>MP3 Quran لجلب قائمة القراء وبيانات المصاحف وروابط التلاوات الصوتية.</li>
-<li>AlQuran.cloud لجلب التفسير عند طلبه من صفحة القرآن أو الوظائف التي تستعمل الخدمة.</li>
-<li>Google Forms لاستقبال الآراء والاقتراحات التي تختار إرسالها.</li>
-<li>Webpushr لتقديم خدمة الاشتراك في الإشعارات.</li>
-<li>Unsplash لاستضافة صورة خارجية مستخدمة في صفحة التعريف بالموقع.</li>
-<li>Sunnah.com وShamela لعرض مراجع وروابط خارجية متعلقة بالمصادر الحديثية.</li>
-<li>cdn.staticfile.net لتحميل مكتبة ترجمة تستخدمها إحدى الصفحات.</li>
-<li>YouTube وInstagram وFacebook عند فتح روابطها أو محتواها الخارجي.</li>
-</ul>
-<p>عند استخدام خدمة أو فتح رابط خارجي، تنطبق أيضًا سياسة الخصوصية الخاصة بمزود الخدمة. لا يتحكم الموقع في كيفية معالجة تلك الجهات للبيانات أو مدة احتفاظها بها.</p>
-<h3>5. النماذج والتواصل</h3>
-<p>قد تنتقل المعلومات التي تختار كتابتها وإرسالها في نموذج الآراء إلى مزود النموذج الخارجي. لا تضع معلومات حساسة أو بيانات لا ترغب في مشاركتها داخل النماذج أو الرسائل العامة.</p>
-<p>للاستفسارات المتعلقة بالخصوصية: <a class="privacy-contact" href="mailto:zadoubaida@gmail.com">zadoubaida@gmail.com</a>.</p>
-<h3>6. التحكم في الأذونات والبيانات</h3>
-<ul><li>يمكنك رفض إذن الموقع الجغرافي أو سحبه من إعدادات المتصفح.</li><li>يمكنك إيقاف الإشعارات من إعدادات المتصفح أو الهاتف.</li><li>يمكنك مسح بيانات الموقع المحلية من إعدادات المتصفح، مع العلم أن ذلك قد يعيد بعض التفضيلات والإنجازات إلى حالتها الابتدائية.</li><li>يمكنك استخدام الموقع دون تفعيل الموقع الجغرافي أو الإشعارات؛ لكن بعض الوظائف المرتبطة بهذين الإذنين لن تعمل.</li></ul>
-<h3>7. تحديث السياسة</h3>
-<p>قد تُحدّث هذه السياسة عند تغيير وظائف الموقع أو الخدمات الخارجية. يظهر تاريخ آخر تحديث في أعلى الصفحة.</p>
-</article>
+
+<header class="hero" id="hero">
+  <div class="pat" aria-hidden="true"></div><div class="pat-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <svg class="shield" viewBox="0 0 100 112" aria-hidden="true">
+      <path pathLength="1" d="M50 6 90 20v32c0 26-17 44-40 54C27 96 10 78 10 52V20z"/>
+      <path class="m" pathLength="1" d="M50 18 79 28v24c0 19-12 33-29 41C33 85 21 71 21 52V28z"/>
+      <circle class="m" pathLength="1" cx="50" cy="50" r="12"/>
+      <circle class="k" cx="50" cy="50" r="4"/>
+    </svg>
+    <span class="chip">الوضوح والثقة</span>
+    <h1><span class="w" style="--i:0">سياسة</span> <span class="w g" style="--i:1">الخصوصية</span></h1>
+    <p class="lead">توضيح لكيفية تعامل زاد عبيدة مع الأذونات والبيانات والخدمات الخارجية.</p>
+    <span class="upd">آخر تحديث: 4 ديسمبر 2026</span>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+  <div class="brief">
+    <div class="bc rv"><i aria-hidden="true">🔓</i><b>بلا حساب</b><span>تتصفح كل المحتوى دون تسجيل أو إنشاء حساب.</span></div>
+    <div class="bc rv"><i aria-hidden="true">📱</i><b>بياناتك على جهازك</b><span>التفضيلات والتقدم تُحفظ في متصفحك فقط، وتحذفها متى شئت.</span></div>
+    <div class="bc rv"><i aria-hidden="true">📍</i><b>الإذن بيدك</b><span>الموقع والإشعارات لا يعملان إلا بعد موافقتك الصريحة.</span></div>
+  </div>
+
+  <div class="lay">
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <h2>الفهرس</h2>
+      <ol id="toc">
+        <li><a href="#s1">البيانات المحفوظة على جهازك</a></li>
+        <li><a href="#s2">الموقع الجغرافي</a></li>
+        <li><a href="#s3">الإشعارات</a></li>
+        <li><a href="#s4">الخدمات الخارجية</a></li>
+        <li><a href="#s5">النماذج والتواصل</a></li>
+        <li><a href="#s6">التحكم في الأذونات والبيانات</a></li>
+        <li><a href="#s7">تحديث السياسة</a></li>
+      </ol>
+    </aside>
+
+    <div class="doc">
+      <p class="rv" style="color:var(--muted);line-height:2.1">نحترم خصوصية زوار «زاد عبيدة». يمكن تصفح محتوى الموقع دون إنشاء حساب. توضح هذه السياسة الأذونات التي قد تطلبها بعض الوظائف، والبيانات التي قد تحفظ على جهازك، والخدمات الخارجية التي تتصل بها بعض الصفحات.</p>
+
+      <section class="sec rv" id="s1">
+        <div class="sec-h"><span class="no" aria-hidden="true">١</span><h2>البيانات المحفوظة على جهازك</h2></div>
+        <p>قد تحفظ بعض الصفحات تفضيلاتك أو تقدمك أو العناصر التي تضيفها إلى المفضلة داخل مساحة التخزين المحلية في المتصفح (Local Storage)، مثل الوضع الليلي وبعض خيارات القراءة والورد اليومي ومفضلة القراء. وتشمل كذلك صفحة المقالات: المقالات التي قرأتها أو حفظتها، وسلسلة أيام القراءة، وموضع توقفك في المقال، وحجم الخط الذي اخترته.</p>
+        <p>تبقى هذه البيانات عادةً في المتصفح نفسه، وقد تُحذف عند مسح بيانات الموقع أو تغيير الجهاز أو المتصفح.</p>
+      </section>
+
+      <section class="sec rv" id="s2">
+        <div class="sec-h"><span class="no" aria-hidden="true">٢</span><h2>الموقع الجغرافي</h2></div>
+        <p>لا يطلب الموقع موقعك الجغرافي إلا عندما تضغط على زر «تحديد موقعي بدقة» وتمنح الإذن من المتصفح. تستخدم صفحة مواقيت الصلاة الإحداثيات لحساب المواقيت محليًا على جهازك، وتحفظ اختيار الموقع في تخزين المتصفح لتسهيل الزيارة التالية. يمكنك رفض الإذن أو سحبه من إعدادات المتصفح.</p>
+      </section>
+
+      <section class="sec rv" id="s3">
+        <div class="sec-h"><span class="no" aria-hidden="true">٣</span><h2>الإشعارات</h2></div>
+        <p>تحتاج إشعارات المتصفح إلى تفعيلك لها ومنح الإذن. قد تستخدم خدمة Webpushr الخارجية عند الاشتراك في التنبيهات. يمكنك إيقاف الإشعارات من إعدادات الموقع في المتصفح أو الهاتف.</p>
+        <p>تشغيل صوت الأذان داخل الصفحة لا يعني ضمان تشغيله بعد إغلاق التطبيق أو المتصفح.</p>
+      </section>
+
+      <section class="sec rv" id="s4">
+        <div class="sec-h"><span class="no" aria-hidden="true">٤</span><h2>الخدمات الخارجية</h2></div>
+        <p>تتصل بعض الوظائف بمزودين خارجيين لتقديم خدمات محددة. عند الاتصال بهذه الجهات قد تتلقى معلومات تقنية لازمة للاتصال، مثل عنوان الشبكة ونوع المتصفح وبيانات الطلب. وتشمل الخدمات المستخدمة في صفحات الموقع:</p>
+        <div class="svc">
+          <div><b>Google Fonts</b><span>لتحميل بعض الخطوط.</span></div>
+          <div><b>MP3 Quran</b><span>لجلب قائمة القراء وبيانات المصاحف وروابط التلاوات الصوتية.</span></div>
+          <div><b>AlQuran.cloud</b><span>لجلب التفسير عند طلبه من صفحة القرآن أو الوظائف التي تستعمل الخدمة.</span></div>
+          <div><b>Google Forms</b><span>لاستقبال الآراء والاقتراحات التي تختار إرسالها.</span></div>
+          <div><b>Webpushr</b><span>لتقديم خدمة الاشتراك في الإشعارات.</span></div>
+          <div><b>Unsplash</b><span>لاستضافة صورة خارجية مستخدمة في صفحة التعريف بالموقع.</span></div>
+          <div><b>Sunnah.com وShamela</b><span>لعرض مراجع وروابط خارجية متعلقة بالمصادر الحديثية.</span></div>
+          <div><b>cdn.staticfile.net</b><span>لتحميل مكتبة ترجمة تستخدمها إحدى الصفحات.</span></div>
+          <div><b>YouTube وInstagram وFacebook</b><span>عند فتح روابطها أو محتواها الخارجي.</span></div>
+        </div>
+        <p style="margin-top:16px">عند استخدام خدمة أو فتح رابط خارجي، تنطبق أيضًا سياسة الخصوصية الخاصة بمزود الخدمة. لا يتحكم الموقع في كيفية معالجة تلك الجهات للبيانات أو مدة احتفاظها بها.</p>
+      </section>
+
+      <section class="sec rv" id="s5">
+        <div class="sec-h"><span class="no" aria-hidden="true">٥</span><h2>النماذج والتواصل</h2></div>
+        <p>قد تنتقل المعلومات التي تختار كتابتها وإرسالها في نموذج الآراء إلى مزود النموذج الخارجي. لا تضع معلومات حساسة أو بيانات لا ترغب في مشاركتها داخل النماذج أو الرسائل العامة.</p>
+        <p>للاستفسارات المتعلقة بالخصوصية:</p>
+        <a class="mail" dir="ltr" href="mailto:zadoubaida@gmail.com">✉️ zadoubaida@gmail.com</a>
+      </section>
+
+      <section class="sec rv" id="s6">
+        <div class="sec-h"><span class="no" aria-hidden="true">٦</span><h2>التحكم في الأذونات والبيانات</h2></div>
+        <div class="ctl">
+          <div><i aria-hidden="true">✓</i><span>يمكنك رفض إذن الموقع الجغرافي أو سحبه من إعدادات المتصفح.</span></div>
+          <div><i aria-hidden="true">✓</i><span>يمكنك إيقاف الإشعارات من إعدادات المتصفح أو الهاتف.</span></div>
+          <div><i aria-hidden="true">✓</i><span>يمكنك مسح بيانات الموقع المحلية من إعدادات المتصفح، مع العلم أن ذلك قد يعيد بعض التفضيلات والإنجازات إلى حالتها الابتدائية.</span></div>
+          <div><i aria-hidden="true">✓</i><span>يمكنك استخدام الموقع دون تفعيل الموقع الجغرافي أو الإشعارات؛ لكن بعض الوظائف المرتبطة بهذين الإذنين لن تعمل.</span></div>
+        </div>
+      </section>
+
+      <section class="sec rv" id="s7">
+        <div class="sec-h"><span class="no" aria-hidden="true">٧</span><h2>تحديث السياسة</h2></div>
+        <p>قد تُحدّث هذه السياسة عند تغيير وظائف الموقع أو الخدمات الخارجية. يظهر تاريخ آخر تحديث في أعلى الصفحة.</p>
+      </section>
+    </div>
+  </div>
 </main>
-<footer><div class="wrap"><div class="footer-inner"><div><h4>زاد عبيدة</h4><p>محتوى إسلامي نافع مع توضيح المصادر.</p></div><div><h4>روابط سريعة</h4><p><a href="./index.html">الرئيسية</a><br><a href="./about.html">عن الموقع</a><br><a href="./opinions.html">آراؤكم</a></p></div><div><h4>تواصل</h4><p><a href="mailto:zadoubaida@gmail.com">البريد الإلكتروني</a><br><a href="https://www.instagram.com/zad_oubaida/" target="_blank" rel="noopener noreferrer">إنستغرام</a></p></div></div><div class="footer-bottom">© <span id="year"></span> زاد عبيدة — نخبة من الشباب يترأسهم عبيدة</div></div></footer>
-<script src="./assets/app.js?v=20261128-3"></script>
+
+<footer>
+  <div class="wrap">
+    <div class="fi">
+      <div><h4>زاد عبيدة</h4><p>محتوى إسلامي نافع مع توضيح المصادر.</p></div>
+      <div><h4>روابط سريعة</h4><p><a href="./index.html">الرئيسية</a><br><a href="./about.html">عن الموقع</a><br><a href="./opinions.html">آراؤكم</a></p></div>
+      <div><h4>تواصل</h4><p><a href="mailto:zadoubaida@gmail.com">البريد الإلكتروني</a><br><a href="https://www.instagram.com/zad_oubaida/" target="_blank" rel="noopener noreferrer">إنستغرام</a></p></div>
+    </div>
+    <div class="fb">© <span id="year">2026</span> زاد عبيدة — مشروع أسسه عبيدة</div>
+  </div>
+</footer>
+
+<button class="ibtn" id="top" type="button" aria-label="العودة للأعلى">↑</button>
+
+<script>
+(function(){
+  var d=document,root=d.documentElement,$=function(i){return d.getElementById(i)};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('js');
+  $('year').textContent=new Date().getFullYear();
+
+  function meta(){var m=d.querySelector('meta[name=theme-color]');if(m)m.content=root.getAttribute('data-theme')==='light'?'#f5f8f4':'#071410'}
+  meta();
+  $('theme').onclick=function(){
+    var n=root.getAttribute('data-theme')==='light'?'dark':'light';
+    root.setAttribute('data-theme',n);meta();
+    try{localStorage.setItem('zad_theme',n)}catch(e){}
+  };
+
+  var mb=$('menu'),ln=$('links');
+  function close(){ln.classList.remove('open');mb.setAttribute('aria-expanded','false')}
+  mb.onclick=function(){var o=ln.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+  ln.addEventListener('click',function(e){if(e.target.tagName==='A')close()});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+
+  var bar=$('bar'),top=$('top'),tick=false;
+  function sc(){
+    var h=root.scrollHeight-innerHeight,y=scrollY;
+    bar.style.transform='scaleX('+(h>0?y/h:0)+')';
+    top.classList.toggle('on',y>600);tick=false;
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(sc)}},{passive:true});sc();
+  top.onclick=function(){scrollTo({top:0})};
+
+  var items=d.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    items.forEach(function(el){io.observe(el)});
+  }else items.forEach(function(el){el.classList.add('in')});
+
+  /* الفهرس يتتبع القسم الحالي */
+  var links=[].slice.call(d.querySelectorAll('#toc a')),secs=links.map(function(a){return d.querySelector(a.getAttribute('href'))});
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){var i=secs.indexOf(e.target);links.forEach(function(a,j){a.classList.toggle('on',j===i)});}
+    })},{rootMargin:'-20% 0px -65% 0px'});
+    secs.forEach(function(s){if(s)so.observe(s)});
+  }
+
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+    var hero=$('hero');
+    hero.addEventListener('pointermove',function(e){
+      var r=hero.getBoundingClientRect();
+      hero.style.setProperty('--mx',(e.clientX-r.left)+'px');
+      hero.style.setProperty('--my',(e.clientY-r.top)+'px');
+    });
+  }
+})();
+</script>
 <script src="./assets/mobile-menu.js?v=20261201-2"></script>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body>
 </html>

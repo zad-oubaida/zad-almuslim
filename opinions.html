@@ -109,5 +109,38 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 <script src="./assets/mobile-menu.js?v=20261201-2"></script>
+
+<style id="zad-cookie-consent-style">
+#zad-cookie-consent{position:fixed;right:22px;bottom:22px;z-index:1000;width:min(390px,calc(100vw - 32px));padding:20px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);direction:rtl;text-align:right}
+#zad-cookie-consent[hidden]{display:none}
+#zad-cookie-consent h2{font:700 1.35rem 'Cairo',sans-serif;color:var(--primary);margin:0 0 7px}
+#zad-cookie-consent p{font-size:.96rem;line-height:1.85;color:var(--text-muted);margin:0 0 14px}
+#zad-cookie-consent .zad-cookie-actions{display:flex;gap:9px;flex-wrap:wrap}
+#zad-cookie-consent button{min-height:42px;padding:8px 18px;border-radius:var(--radius-sm);font:700 .96rem 'Cairo',sans-serif;cursor:pointer}
+#zad-cookie-accept{background:var(--primary);border:1px solid var(--primary);color:#fff}
+#zad-cookie-reject{background:var(--card);border:1px solid var(--line);color:var(--text)}
+@media(max-width:520px){#zad-cookie-consent{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100vw - 24px);padding:16px}}
+</style>
+<section id="zad-cookie-consent" role="dialog" aria-modal="false" aria-labelledby="zad-cookie-title" aria-describedby="zad-cookie-description" hidden>
+  <h2 id="zad-cookie-title">خصوصيتك تهمّنا</h2>
+  <p id="zad-cookie-description">قد يستخدم الموقع ملفات تعريف الارتباط وتقنيات التخزين المحلي لحفظ تفضيلاتك وتشغيل بعض الخدمات. اختر ما يناسبك؛ وسيُحفظ اختيارك على هذا الجهاز.</p>
+  <div class="zad-cookie-actions">
+    <button id="zad-cookie-accept" type="button">موافق</button>
+    <button id="zad-cookie-reject" type="button">لا أوافق</button>
+  </div>
+</section>
+<script id="zad-cookie-consent-script">
+(function(){
+  var key='zad_cookie_choice_v1',panel=document.getElementById('zad-cookie-consent');
+  if(!panel)return;
+  var choice=null;
+  try{choice=localStorage.getItem(key)}catch(e){}
+  if(choice!=='accepted'&&choice!=='rejected')panel.hidden=false;
+  function save(value){try{localStorage.setItem(key,value)}catch(e){}panel.hidden=true}
+  document.getElementById('zad-cookie-accept').addEventListener('click',function(){save('accepted')});
+  document.getElementById('zad-cookie-reject').addEventListener('click',function(){save('rejected')});
+})();
+</script>
+
 </body>
 </html>

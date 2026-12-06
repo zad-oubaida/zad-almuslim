@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://zad-oubaida.github.io/zad-almuslim/#website","name":"زاد عبيدة","alternateName":"Zad Oubaida","url":"https://zad-oubaida.github.io/zad-almuslim/","inLanguage":"ar","sameAs":["https://www.instagram.com/zad_oubaida/","https://www.facebook.com/profile.php?id=61595379137805","https://www.youtube.com/@oubaida_dz"]}</script>
 <script>try{var t=localStorage.getItem('zad_theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(){try{if(!sessionStorage.getItem('zad_intro_seen')){document.documentElement.classList.add('zad-intro-active');sessionStorage.setItem('zad_intro_seen','1')}}catch(e){document.documentElement.classList.add('zad-intro-active')}})();</script>
 <style>
 :root{--bg:#f8f8f3;--sf:#fff;--sf2:#f1f5f1;--mint:#eef4f0;--ink:#1c2b25;--mut:#4a5a52;--ln:#e3e8e1;--pri:#0b6b50;--link:#0b6b50;--hd:#0b4f3b;--gold:#f2c14e;--goldx:#946d00;--gt:#fff6dc;--gl:#f0db9b;--ft:#05402f;--h1:#ebf3ee;--h2:#f9f8f3;--sh:0 10px 30px rgba(11,79,59,.08);--orn:#a9cdbb;--orn2:#e2c875}
 [data-theme=dark]{--bg:#0d1511;--sf:#14211b;--sf2:#101a15;--mint:#1b2b24;--ink:#e8f0ec;--mut:#b4c6bc;--ln:#27382f;--pri:#1f8a6c;--link:#7fdcbc;--hd:#a6ecd3;--goldx:#e6c466;--gt:#2b2511;--gl:#5a4a1b;--ft:#07241b;--h1:#10201a;--h2:#0d1511;--sh:0 10px 30px rgba(0,0,0,.35);--orn:#2f6150;--orn2:#7a6527}
@@ -411,6 +412,19 @@ footer{background:linear-gradient(145deg,#0b4c4e,#062b2e);margin-top:72px}
 .prayer-modes .btn{color:var(--link)}
 .prayer-modes .btn.p{color:#fff!important;background:var(--pri);border-color:var(--pri)}
 [data-theme="dark"] .prayer-modes .btn.p{color:#071e20!important;background:#39a9a8;border-color:#39a9a8}
+
+/* Lightweight homepage-only Arabic calligraphy intro */
+html.zad-intro-active{overflow:hidden}
+#zad-intro{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 45%,#0d6650 0%,#084a3a 48%,#06382f 100%);opacity:1;visibility:visible;transition:opacity .38s ease,visibility .38s ease;pointer-events:auto}
+#zad-intro:before{content:"";position:absolute;inset:18px;border:1px solid rgba(242,193,78,.16);border-radius:22px;pointer-events:none}
+#zad-intro svg{position:relative;width:min(88vw,760px);height:auto;overflow:visible}
+#zad-intro text{font-family:Amiri,serif;font-size:126px;font-weight:700;text-anchor:middle;direction:rtl;unicode-bidi:plaintext;fill:#f2c14e;fill-opacity:0;stroke:#f2c14e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;paint-order:stroke;stroke-dasharray:2400;stroke-dashoffset:2400;animation:zadIntroTrace 2.35s cubic-bezier(.55,.05,.25,1) forwards,zadIntroFill .28s 2.12s ease-out forwards}
+#zad-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes zadIntroTrace{to{stroke-dashoffset:0}}
+@keyframes zadIntroFill{to{fill-opacity:1;stroke-width:1.1}}
+@media(max-width:520px){#zad-intro{padding:18px}#zad-intro:before{inset:12px;border-radius:16px}#zad-intro text{font-size:112px;stroke-width:1.6}}
+@media(prefers-reduced-motion:reduce){html.zad-intro-active{overflow:auto}#zad-intro{display:none!important}}
+
 </style>
 
   <link rel="canonical" href="https://zad-oubaida.github.io/zad-almuslim/">
@@ -429,6 +443,12 @@ footer{background:linear-gradient(145deg,#0b4c4e,#062b2e);margin-top:72px}
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"زاد عبيدة | أذكار ومواقيت الصلاة وقرآن","description":"مساحة عربية هادئة للأذكار والقرآن ومواقيت الصلاة، مع مصادر واضحة وتثبّت قبل النشر.","url":"https://zad-oubaida.github.io/zad-almuslim/","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://zad-oubaida.github.io/zad-almuslim/#website","name":"زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/"}}</script>
 </head>
 <body>
+<div id="zad-intro" aria-hidden="true">
+  <svg viewBox="0 0 900 220" role="presentation" focusable="false">
+    <text x="450" y="145">زاد عبيدة</text>
+  </svg>
+</div>
+<script>(function(){var intro=document.getElementById('zad-intro');if(!intro||!document.documentElement.classList.contains('zad-intro-active'))return;window.setTimeout(function(){intro.classList.add('is-leaving');window.setTimeout(function(){intro.remove();document.documentElement.classList.remove('zad-intro-active')},420)},2500)})();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="orn" viewBox="-100 -100 200 200"><g class="ol"><path d="M0 -96L96 0L0 96L-96 0Z"/><path d="M67.9 -67.9L67.9 67.9L-67.9 67.9L-67.9 -67.9Z"/><path d="M22.2 -53.6L53.6 22.2L-22.2 53.6L-53.6 -22.2Z"/><path d="M53.6 -22.2L22.2 53.6L-53.6 22.2L-22.2 -53.6Z"/><path d="M11.5 -27.7L27.7 -11.5L27.7 11.5L11.5 27.7L-11.5 27.7L-27.7 11.5L-27.7 -11.5L-11.5 -27.7Z"/><circle r="12"/><circle r="99"/><circle cx="32.1" cy="-77.6" r="5"/><circle cx="77.6" cy="-32.1" r="5"/><circle cx="77.6" cy="32.1" r="5"/><circle cx="32.1" cy="77.6" r="5"/><circle cx="-32.1" cy="77.6" r="5"/><circle cx="-77.6" cy="32.1" r="5"/><circle cx="-77.6" cy="-32.1" r="5"/><circle cx="-32.1" cy="-77.6" r="5"/></g></symbol>
 <pattern id="gp" width="64" height="64" patternUnits="userSpaceOnUse"><g class="pl"><path d="M32 5L59 32L32 59L5 32ZM51.1 12.9L51.1 51.1L12.9 51.1L12.9 12.9Z"/><path d="M32 20L44 32L32 44L20 32ZM40.5 23.5L40.5 40.5L23.5 40.5L23.5 23.5Z"/><path d="M0 10L10 0M54 0L64 10M64 54L54 64M10 64L0 54"/></g></pattern>

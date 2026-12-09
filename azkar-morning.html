@@ -120,7 +120,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d7
       <img src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة">
       <span>زاد عبيدة</span>
     </a>
-    <div class="nav-links standard-nav" id="navLinks"><a href="./index.html">الرئيسية</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><a href="./sahihayn.html">الصحيحان</a><div class="dropdown"><button type="button" class="dropdown-trigger active" aria-haspopup="true" aria-expanded="false">أذكار المسلم <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html" aria-current="true">أذكار الصباح</a><a href="./azkar-evening.html">أذكار المساء</a><a href="./azkar-sleep.html">أذكار النوم</a><a href="./index.html#mine">أذكاري</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">زاد المسلم <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">مزيد <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a></div></div></div>
+    <div class="nav-links standard-nav" id="navLinks"><a href="./index.html">الرئيسية</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><a href="./sahihayn.html">الصحيحان</a><div class="dropdown"><button type="button" class="dropdown-trigger active" aria-haspopup="true" aria-expanded="false">أذكار المسلم <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html" aria-current="true">أذكار الصباح</a><a href="./azkar-evening.html">أذكار المساء</a><a href="./azkar-sleep.html">أذكار النوم</a><a href="./index.html#mine">أذكاري</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">زاد عبيدة <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">مزيد <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a></div></div></div>
     <div class="nav-tools">
       <button class="icon-btn" id="themeToggle" type="button" aria-label="الوضع الليلي">🌙</button>
       <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
@@ -277,7 +277,17 @@ window.ZAD_AZKAR.morning = [
   var TYPE = document.body.dataset.azkar || 'morning';
   var D = (window.ZAD_AZKAR && window.ZAD_AZKAR[TYPE]) || [];
   var NAME = ({morning:'أذكار الصباح',evening:'أذكار المساء',sleep:'أذكار النوم'})[TYPE] || 'الأذكار';
-  if (!D.length) return;
+  if (!Array.isArray(D) || !D.length) {
+    var titleEl = document.getElementById('st');
+    var textEl = document.getElementById('sx');
+    var sourceEl = document.getElementById('ss');
+    var stageEl = document.getElementById('stage');
+    if (titleEl) titleEl.textContent = 'تعذّر تحميل الأذكار';
+    if (textEl) textEl.textContent = 'لم تُحمّل بيانات أذكار الصباح. أعد تحميل الصفحة، وإذا استمرت المشكلة فتحقق من اتصالك.';
+    if (sourceEl) sourceEl.hidden = true;
+    if (stageEl) stageEl.setAttribute('role', 'alert');
+    return;
+  }
 
   var K = 'zad_' + TYPE + '_v6';
   var HK = 'zad_' + TYPE + '_hist_v1';

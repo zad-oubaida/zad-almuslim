@@ -331,6 +331,29 @@
       </figure>
     </header>
 
+    <!-- الحساب والمزامنة السحابية: اختيارية بالكامل -->
+    <section class="card" id="wirdAccountCard" style="border-color:var(--gold)">
+      <h3>☁️ حفظ وردك بين أجهزتك</h3>
+      <p class="card-sub">يمكنك استعمال الورد دون حساب. سجّل الدخول اختياريًا لمزامنة تقدمك بين أجهزتك. لن نحذف تقدمك المحفوظ على هذا الجهاز.</p>
+      <div id="wirdAccountSignedOut">
+        <form id="wirdAuthForm">
+          <label for="wirdAuthEmail">البريد الإلكتروني</label>
+          <input id="wirdAuthEmail" type="email" required autocomplete="email" maxlength="254" style="display:block;width:100%;padding:12px;margin:7px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit">
+          <label for="wirdAuthPassword">كلمة المرور</label>
+          <input id="wirdAuthPassword" type="password" required autocomplete="current-password" minlength="8" style="display:block;width:100%;padding:12px;margin:7px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit">
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn-main" id="wirdSignIn" type="submit">تسجيل الدخول</button>
+            <button class="btn-main" id="wirdSignUp" type="button">إنشاء حساب</button>
+          </div>
+        </form>
+      </div>
+      <div id="wirdAccountSignedIn" hidden>
+        <p id="wirdAccountEmail" style="font-weight:700"></p>
+        <button class="btn-main" id="wirdSignOut" type="button">تسجيل الخروج</button>
+      </div>
+      <p id="wirdCloudStatus" class="card-sub" role="status" aria-live="polite" style="margin:14px 0 0"></p>
+    </section>
+
     <!-- السلسلة + التقدم -->
     <section class="grid2">
       <article class="card streak">
@@ -433,6 +456,7 @@
 <button class="back-to-top" id="backToTop" type="button" aria-label="العودة إلى الأعلى">↑</button>
 
 <script src="./assets/data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./assets/app.js"></script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -775,6 +799,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     ch = { startDate: todayKey, celebrated: false };
     const saved = save(KEYS.ch, ch);
     renderChallenge();
+    scheduleCloudSave();
     toast(saved ? 'بدأ التحدي! 🏆 بالتوفيق' : 'تعذّر حفظ التحدي على هذا الجهاز.');
   });
 
@@ -861,6 +886,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
       toast('تنبيه: تعذّر تأكيد حفظ التقدم على هذا الجهاز. تحقق من مساحة التخزين أو إعدادات المتصفح.');
       return;
     }
+    scheduleCloudSave();
     if (nowAll && !was) {
       confetti(); buzz([30, 40, 30]);
       toast('تقبّل الله طاعتك 🤍 أتممت ورد اليوم');
@@ -878,8 +904,176 @@ document.getElementById('year').textContent = new Date().getFullYear();
     try { localStorage.removeItem(KEYS.day); localStorage.removeItem(KEYS.counts); } catch (e) {}
     hist.delete(todayKey); persistHist();
     renderAll();
+    scheduleCloudSave();
     toast('تمت إعادة تعيين ورد اليوم ✓');
   });
+
+  /* ================== مزامنة سحابية اختيارية ================== */
+  const cloudStatus = $('wirdCloudStatus');
+  const supabaseClient = window.supabase && window.supabase.createClient(
+    'https://yhxreubqxnvqppmqhozf.supabase.co',
+    'sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X'
+  );
+  let cloudUser = null;
+  let cloudTimer = null;
+  let cloudBusy = false;
+  let cloudPending = false;
+  let authMode = 'signin';
+
+  function readJSON(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+    catch (_) { return fallback; }
+  }
+  function collectLocalProgress() {
+    const days = {};
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key) continue;
+        let match = key.match(/^zad_wird_(\d{4}-\d{2}-\d{2})$/);
+        if (match) {
+          const date = match[1];
+          days[date] = days[date] || { state: {}, counts: {} };
+          days[date].state = readJSON(key, {});
+        }
+        match = key.match(/^zad_wird_counts_(\d{4}-\d{2}-\d{2})$/);
+        if (match) {
+          const date = match[1];
+          days[date] = days[date] || { state: {}, counts: {} };
+          days[date].counts = readJSON(key, {});
+        }
+      }
+    } catch (_) {}
+    days[todayKey] = days[todayKey] || { state: {}, counts: {} };
+    days[todayKey].state = state;
+    days[todayKey].counts = counts;
+    return {
+      version: 1,
+      days,
+      history: Array.from(hist),
+      challenge: ch || {},
+      updatedAt: new Date().toISOString()
+    };
+  }
+  function mergeProgress(remote) {
+    const local = collectLocalProgress();
+    const incoming = remote && typeof remote === 'object' ? remote : {};
+    const mergedDays = { ...(incoming.days || {}) };
+    Object.keys(local.days).forEach(date => {
+      const a = mergedDays[date] || { state: {}, counts: {} };
+      const b = local.days[date] || { state: {}, counts: {} };
+      const mergedState = { ...(a.state || {}) };
+      Object.keys(b.state || {}).forEach(id => { mergedState[id] = !!(mergedState[id] || b.state[id]); });
+      const mergedCounts = { ...(a.counts || {}) };
+      Object.keys(b.counts || {}).forEach(id => { mergedCounts[id] = Math.max(Number(mergedCounts[id]) || 0, Number(b.counts[id]) || 0); });
+      mergedDays[date] = { state: mergedState, counts: mergedCounts };
+    });
+    const mergedHistory = new Set([...(Array.isArray(incoming.history) ? incoming.history : []), ...local.history]);
+    const mergedChallenge = local.challenge && local.challenge.startDate ? local.challenge : (incoming.challenge || {});
+    Object.keys(mergedDays).forEach(date => {
+      const item = mergedDays[date] || {};
+      save('zad_wird_' + date, item.state || {});
+      save('zad_wird_counts_' + date, item.counts || {});
+    });
+    hist = mergedHistory;
+    ch = mergedChallenge;
+    state = mergedDays[todayKey] ? (mergedDays[todayKey].state || {}) : {};
+    counts = mergedDays[todayKey] ? (mergedDays[todayKey].counts || {}) : {};
+    save(KEYS.hist, Array.from(hist));
+    save(KEYS.ch, ch);
+    save(KEYS.day, state);
+    save(KEYS.counts, counts);
+    renderAll();
+    return { version: 1, days: mergedDays, history: Array.from(mergedHistory), challenge: mergedChallenge, updatedAt: new Date().toISOString() };
+  }
+  async function pushCloudProgress() {
+    if (!cloudUser || !supabaseClient) return;
+    if (cloudBusy) { cloudPending = true; return; }
+    cloudBusy = true;
+    do {
+      cloudPending = false;
+      const progress = collectLocalProgress();
+      const { error } = await supabaseClient.from('user_progress').upsert({
+        user_id: cloudUser.id,
+        progress,
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'user_id' });
+      if (error) {
+        cloudStatus.textContent = 'تعذرت مزامنة التقدم الآن. تقدمك المحلي ما زال محفوظًا على هذا الجهاز.';
+        console.error('[Wird cloud sync]', error);
+      } else {
+        cloudStatus.textContent = '✓ تمت مزامنة وردك مع حسابك.';
+      }
+    } while (cloudPending && cloudUser);
+    cloudBusy = false;
+  }
+  function scheduleCloudSave() {
+    if (!cloudUser) return;
+    clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(pushCloudProgress, 700);
+  }
+  async function loadCloudProgress(user) {
+    cloudUser = user;
+    $('wirdAccountSignedOut').hidden = true;
+    $('wirdAccountSignedIn').hidden = false;
+    $('wirdAccountEmail').textContent = 'مسجّل الدخول: ' + (user.email || 'حسابك');
+    cloudStatus.textContent = 'جارٍ تحميل تقدمك ومزامنته...';
+    const { data, error } = await supabaseClient.from('user_progress').select('progress').eq('user_id', user.id).maybeSingle();
+    if (error) {
+      cloudStatus.textContent = 'تعذر تحميل التقدم السحابي. تقدم هذا الجهاز لم يتغير.';
+      console.error('[Wird cloud load]', error);
+      return;
+    }
+    const merged = mergeProgress(data && data.progress ? data.progress : {});
+    const { error: saveError } = await supabaseClient.from('user_progress').upsert({
+      user_id: user.id, progress: merged, updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id' });
+    cloudStatus.textContent = saveError
+      ? 'تم تحميل البيانات محليًا، لكن تعذّر إكمال المزامنة.'
+      : '✓ تمت مزامنة تقدمك. بيانات الجهاز والحساب جُمعت دون حذف التقدم الموجود.';
+    if (saveError) console.error('[Wird cloud merge]', saveError);
+  }
+  async function signInOrUp(mode) {
+    if (!supabaseClient) { cloudStatus.textContent = 'خدمة الحسابات غير متاحة الآن.'; return; }
+    const email = $('wirdAuthEmail').value.trim();
+    const password = $('wirdAuthPassword').value;
+    if (!email || password.length < 8) { cloudStatus.textContent = 'أدخل بريدًا صحيحًا وكلمة مرور من 8 أحرف على الأقل.'; return; }
+    $('wirdSignIn').disabled = true; $('wirdSignUp').disabled = true;
+    cloudStatus.textContent = mode === 'signup' ? 'جارٍ إنشاء الحساب...' : 'جارٍ تسجيل الدخول...';
+    let result;
+    if (mode === 'signup') {
+      result = await supabaseClient.auth.signUp({ email, password });
+    } else {
+      result = await supabaseClient.auth.signInWithPassword({ email, password });
+    }
+    $('wirdSignIn').disabled = false; $('wirdSignUp').disabled = false;
+    if (result.error) { cloudStatus.textContent = 'تعذر إتمام العملية: ' + result.error.message; return; }
+    if (mode === 'signup' && !result.data.session) {
+      cloudStatus.textContent = 'أُنشئ الحساب. افتح رسالة التأكيد التي أُرسلت إلى بريدك، ثم سجّل الدخول.';
+      return;
+    }
+    if (result.data.user) await loadCloudProgress(result.data.user);
+  }
+  $('wirdAuthForm').addEventListener('submit', event => { event.preventDefault(); signInOrUp('signin'); });
+  $('wirdSignUp').addEventListener('click', () => signInOrUp('signup'));
+  $('wirdSignOut').addEventListener('click', async () => {
+    if (!supabaseClient) return;
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) { cloudStatus.textContent = 'تعذر تسجيل الخروج. حاول مجددًا.'; return; }
+    cloudUser = null;
+    $('wirdAccountSignedOut').hidden = false;
+    $('wirdAccountSignedIn').hidden = true;
+    cloudStatus.textContent = 'تم تسجيل الخروج. سيبقى تقدمك محفوظًا على هذا الجهاز.';
+  });
+  if (supabaseClient) {
+    supabaseClient.auth.getSession().then(({ data, error }) => {
+      if (error) { cloudStatus.textContent = 'تعذر التحقق من جلسة الحساب.'; return; }
+      if (data.session && data.session.user) loadCloudProgress(data.session.user);
+      else cloudStatus.textContent = 'الحساب اختياري؛ يمكنك متابعة وردك دون تسجيل الدخول.';
+    });
+  } else {
+    cloudStatus.textContent = 'تعذر تحميل مكتبة الحسابات. يمكنك استعمال الورد محليًا كالمعتاد.';
+  }
 
   renderAll();
 })();

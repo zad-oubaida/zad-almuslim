@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d7a5f">
+<title>حسابي | زاد عبيدة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f8f5;--card:#fff;--ink:#18352c;--muted:#64766f;--green:#0d7a5f;--green2:#0b634d;--gold:#c69a45;--line:#dce8e1;--soft:#eaf4ee;--shadow:0 18px 55px rgba(13,75,55,.10)}
+[data-theme=dark]{color-scheme:dark;--bg:#101b17;--card:#192720;--ink:#edf7f0;--muted:#a9b9b0;--green:#42b58e;--green2:#2b9c78;--gold:#d7b36a;--line:#30463b;--soft:#21372d;--shadow:0 18px 55px rgba(0,0,0,.24)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Arial,sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}.top{height:76px;border-bottom:1px solid var(--line);background:var(--card)}.topin{max-width:1100px;height:100%;padding:0 20px;margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{font-family:Amiri,serif;font-size:27px;font-weight:700;color:var(--green)}.toplinks{display:flex;gap:18px;align-items:center}.toplinks a{font-weight:700}.toplinks a:hover{color:var(--green)}.theme{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:9px 12px;cursor:pointer}
+main{max-width:1050px;margin:44px auto;padding:0 18px 60px}.intro{text-align:center;margin-bottom:25px}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:.4px}.intro h1{font-family:Amiri,serif;font-size:42px;margin:8px 0;color:var(--green)}.intro p{color:var(--muted);margin:0;line-height:1.8}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}.panel h2{font-size:23px;margin:0 0 8px}.desc{color:var(--muted);line-height:1.8;margin:0 0 20px}.field{display:block;margin:14px 0 6px;font-weight:700}.input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;outline:none}.input:focus{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 15%,transparent)}.btn{border:0;border-radius:12px;padding:12px 18px;background:var(--green);color:white;font:700 16px Tajawal;cursor:pointer}.btn:hover{background:var(--green2)}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:var(--soft);color:var(--green);border:1px solid var(--line)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.status{min-height:28px;margin:16px 0 0;color:var(--muted);line-height:1.7}.status.error{color:#c34d42}.status.ok{color:var(--green)}.hidden{display:none!important}.note{margin-top:22px;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--muted);line-height:1.8}.profile{display:flex;align-items:center;gap:14px;padding:15px;background:var(--soft);border-radius:14px;margin:18px 0}.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:22px}.profile strong{display:block}.profile small{color:var(--muted);word-break:break-word}
+@media(max-width:760px){main{margin:28px auto}.layout{grid-template-columns:1fr}.intro h1{font-size:35px}.panel{padding:21px}.toplinks{gap:10px}.toplinks a{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="./index.html">زاد عبيدة</a><nav class="toplinks"><a href="./index.html">الرئيسية</a><a href="./wird.html">الورد اليومي</a><button class="theme" id="themeBtn" type="button" aria-label="تبديل الوضع">◐</button></nav></div></header>
+<main>
+<section class="intro"><div class="eyebrow">حسابك في زاد عبيدة</div><h1>مرحبًا بك</h1><p>أنشئ حسابًا اختياريًا لحفظ تقدم وردك ومزامنته بين أجهزتك.</p></section>
+<div class="layout">
+<section class="panel" id="registerPanel">
+<h2>إنشاء حساب جديد</h2><p class="desc">أدخل بريدك الإلكتروني وكلمة مرور، ثم أدخل رمز التحقق الذي يصلك في البريد.</p>
+<form id="registerForm">
+<label class="field" for="regEmail">البريد الإلكتروني</label><input class="input" id="regEmail" type="email" autocomplete="email" maxlength="254" required>
+<label class="field" for="regPassword">كلمة المرور</label><input class="input" id="regPassword" type="password" autocomplete="new-password" minlength="8" required>
+<div class="actions"><button class="btn" id="registerBtn" type="submit">إنشاء الحساب وإرسال الرمز</button></div>
+</form>
+<div id="verifyBox" class="hidden">
+<label class="field" for="otpCode">رمز التحقق المرسل إلى بريدك</label><input class="input" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل الرمز">
+<div class="actions"><button class="btn" id="verifyBtn" type="button">تأكيد البريد</button><button class="btn secondary" id="resendBtn" type="button">إعادة إرسال الرمز</button></div>
+</div>
+<p class="status" id="registerStatus" role="status" aria-live="polite"></p>
+</section>
+<section class="panel" id="loginPanel">
+<h2>تسجيل الدخول</h2><p class="desc">إذا كان لديك حساب بالفعل، أدخل بياناتك للمتابعة.</p>
+<form id="loginForm">
+<label class="field" for="loginEmail">البريد الإلكتروني</label><input class="input" id="loginEmail" type="email" autocomplete="email" maxlength="254" required>
+<label class="field" for="loginPassword">كلمة المرور</label><input class="input" id="loginPassword" type="password" autocomplete="current-password" required>
+<div class="actions"><button class="btn" id="loginBtn" type="submit">تسجيل الدخول</button></div>
+</form>
+<p class="status" id="loginStatus" role="status" aria-live="polite"></p>
+</section>
+</div>
+<section class="panel hidden" id="accountPanel" style="margin-top:20px">
+<h2>حسابك</h2><div class="profile"><div class="avatar">✓</div><div><strong>تم تسجيل الدخول</strong><small id="profileEmail"></small></div></div>
+<p class="desc">حسابك جاهز. يمكنك العودة إلى الورد اليومي لمزامنة تقدمك.</p><div class="actions"><a class="btn" href="./wird.html">الانتقال إلى الورد اليومي</a><button class="btn secondary" id="logoutBtn" type="button">تسجيل الخروج</button></div><p class="status" id="accountStatus" role="status" aria-live="polite"></p>
+</section>
+<div class="note">الحساب اختياري. يمكنك استعمال الموقع والورد دون تسجيل، وسيبقى تقدمك المحلي على جهازك. لا تشارك كلمة مرورك أو رمز التحقق مع أي شخص.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const status=(id,msg,type='')=>{$(id).textContent=msg;$(id).className='status '+type};
+const client=window.supabase&&window.supabase.createClient('https://yhxreubqxnvqppmqhozf.supabase.co','sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X');
+let pendingEmail='';
+const setBusy=(id,busy,label)=>{const el=$(id);el.disabled=busy;if(label)el.textContent=busy?'جارٍ التنفيذ...':label};
+$('themeBtn').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('zad_theme',dark?'dark':'light')}catch(e){}});
+try{if(localStorage.getItem('zad_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
+if(!client){status('registerStatus','تعذر تحميل خدمة الحسابات. تحقق من اتصال الإنترنت.','error');status('loginStatus','خدمة الحسابات غير متاحة الآن.','error');return}
+function showAccount(user){$('registerPanel').classList.add('hidden');$('loginPanel').classList.add('hidden');$('accountPanel').classList.remove('hidden');$('profileEmail').textContent=user.email||'حسابك'}
+$('registerForm').addEventListener('submit',async e=>{
+ e.preventDefault();const email=$('regEmail').value.trim().toLowerCase(),password=$('regPassword').value;
+ if(password.length<8){status('registerStatus','كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.','error');return}
+ pendingEmail=email;setBusy('registerBtn',true);
+ try{
+  const {data,error}=await client.auth.signUp({email,password});
+  if(error)throw error;
+  if(data.session&&data.user){showAccount(data.user);status('accountStatus','تم إنشاء الحساب وتسجيل الدخول.','ok');return}
+  $('verifyBox').classList.remove('hidden');
+  status('registerStatus','تم إرسال طلب التسجيل. افحص بريدك وأدخل رمز التحقق هنا. إذا وصلتك رسالة تحتوي رابطًا فقط، فيجب تعديل قالب البريد في Supabase ليعرض رمز التحقق.','ok');
+ }catch(err){status('registerStatus',err.message||'تعذر إنشاء الحساب. حاول مجددًا.','error')}
+ finally{setBusy('registerBtn',false,'إنشاء الحساب وإرسال الرمز')}
+});
+$('verifyBtn').addEventListener('click',async()=>{
+ const token=$('otpCode').value.trim();if(!pendingEmail||!token){status('registerStatus','أدخل رمز التحقق أولًا.','error');return}
+ setBusy('verifyBtn',true);
+ try{const {data,error}=await client.auth.verifyOtp({email:pendingEmail,token,type:'signup'});if(error)throw error;if(data.user){showAccount(data.user);status('accountStatus','تم تأكيد البريد الإلكتروني بنجاح.','ok')}else status('registerStatus','لم يتم تأكيد الحساب. تحقق من الرمز.','error')}
+ catch(err){status('registerStatus',err.message||'الرمز غير صحيح أو انتهت صلاحيته.','error')}
+ finally{setBusy('verifyBtn',false,'تأكيد البريد')}
+});
+$('resendBtn').addEventListener('click',async()=>{
+ if(!pendingEmail){status('registerStatus','أدخل بريدك وأنشئ الحساب أولًا.','error');return}
+ setBusy('resendBtn',true);
+ try{const {error}=await client.auth.resend({type:'signup',email:pendingEmail});if(error)throw error;status('registerStatus','تم طلب إعادة إرسال رسالة التحقق.','ok')}
+ catch(err){status('registerStatus',err.message||'تعذرت إعادة الإرسال.','error')}
+ finally{setBusy('resendBtn',false,'إعادة إرسال الرمز')}
+});
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();setBusy('loginBtn',true);
+ try{const {data,error}=await client.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;showAccount(data.user);status('accountStatus','تم تسجيل الدخول بنجاح.','ok')}
+ catch(err){status('loginStatus',err.message||'تعذر تسجيل الدخول. تحقق من البيانات.','error')}
+ finally{setBusy('loginBtn',false,'تسجيل الدخول')}
+});
+$('logoutBtn').addEventListener('click',async()=>{
+ setBusy('logoutBtn',true);
+ try{const {error}=await client.auth.signOut();if(error)throw error;$('accountPanel').classList.add('hidden');$('registerPanel').classList.remove('hidden');$('loginPanel').classList.remove('hidden');status('loginStatus','تم تسجيل الخروج.','ok')}
+ catch(err){status('accountStatus',err.message||'تعذر تسجيل الخروج.','error')}
+ finally{setBusy('logoutBtn',false,'تسجيل الخروج')}
+});
+client.auth.getSession().then(({data,error})=>{if(error){status('loginStatus','تعذر التحقق من جلسة الحساب.','error');return}if(data.session&&data.session.user)showAccount(data.session.user)}).catch(()=>status('loginStatus','تعذر الاتصال بخدمة الحسابات.','error'));
+})();
+</script>
+</body>
+</html>

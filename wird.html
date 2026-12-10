@@ -799,6 +799,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     ch = { startDate: todayKey, celebrated: false };
     const saved = save(KEYS.ch, ch);
     renderChallenge();
+    scheduleCloudSave();
     toast(saved ? 'بدأ التحدي! 🏆 بالتوفيق' : 'تعذّر حفظ التحدي على هذا الجهاز.');
   });
 
@@ -1069,11 +1070,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
       if (error) { cloudStatus.textContent = 'تعذر التحقق من جلسة الحساب.'; return; }
       if (data.session && data.session.user) loadCloudProgress(data.session.user);
       else cloudStatus.textContent = 'الحساب اختياري؛ يمكنك متابعة وردك دون تسجيل الدخول.';
-    });
-    supabaseClient.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_IN' && session && session.user && (!cloudUser || cloudUser.id !== session.user.id)) {
-        setTimeout(() => loadCloudProgress(session.user), 0);
-      }
     });
   } else {
     cloudStatus.textContent = 'تعذر تحميل مكتبة الحسابات. يمكنك استعمال الورد محليًا كالمعتاد.';

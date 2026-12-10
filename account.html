@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d7a5f">
+<meta name="robots" content="noindex,nofollow">
 <title>حسابي | زاد عبيدة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,6 +59,9 @@ const $=id=>document.getElementById(id);
 const status=(id,msg,type='')=>{$(id).textContent=msg;$(id).className='status '+type};
 const client=window.supabase&&window.supabase.createClient('https://yhxreubqxnvqppmqhozf.supabase.co','sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let pendingEmail='';
+try{pendingEmail=sessionStorage.getItem('zad_pending_signup_email')||'';if(pendingEmail)$('regEmail').value=pendingEmail}catch(e){}
+function rememberPendingEmail(email){pendingEmail=email;try{sessionStorage.setItem('zad_pending_signup_email',email)}catch(e){}}
+function clearPendingEmail(){pendingEmail='';try{sessionStorage.removeItem('zad_pending_signup_email')}catch(e){}}
 const setBusy=(id,busy,label)=>{const el=$(id);el.disabled=busy;if(label)el.textContent=busy?'جارٍ التنفيذ...':label};
 const confirmationUrl=()=>new URL('./account.html',window.location.href).href;
 async function handleEmailCallback(){
@@ -72,7 +76,7 @@ async function handleEmailCallback(){
   try{
    const {data,error}=await client.auth.verifyOtp({token_hash:tokenHash,type:'signup'});
    if(error)throw error;
-   if(data.user){showAccount(data.user);status('accountStatus','تم التحقق من حسابك بنجاح! يمكنك الآن تسجيل الدخول والانتقال إلى الورد اليومي.','ok');window.history.replaceState({},document.title,window.location.pathname)}
+   if(data.user){clearPendingEmail();showAccount(data.user);status('accountStatus','تم التحقق من حسابك بنجاح! يمكنك الآن تسجيل الدخول والانتقال إلى الورد اليومي.','ok');window.history.replaceState({},document.title,window.location.pathname)}
   }catch(err){status('registerStatus',err.message||'تعذر تأكيد الرابط. قد يكون منتهي الصلاحية أو مستخدمًا من قبل.','error')}
  }
 }
@@ -83,11 +87,11 @@ function showAccount(user){$('registerPanel').classList.add('hidden');$('loginPa
 $('registerForm').addEventListener('submit',async e=>{
  e.preventDefault();const email=$('regEmail').value.trim().toLowerCase(),password=$('regPassword').value;
  if(password.length<8){status('registerStatus','كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.','error');return}
- pendingEmail=email;setBusy('registerBtn',true);
+ rememberPendingEmail(email);setBusy('registerBtn',true);
  try{
   const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:confirmationUrl()}});
   if(error)throw error;
-  if(data.session&&data.user){showAccount(data.user);status('accountStatus','تم إنشاء الحساب وتسجيل الدخول.','ok');return}
+  if(data.session&&data.user){clearPendingEmail();showAccount(data.user);status('accountStatus','تم إنشاء الحساب وتسجيل الدخول.','ok');return}
   $('verifyBox').classList.remove('hidden');
   status('registerStatus','تم إرسال رابط التحقق إلى بريدك الإلكتروني. افتح الرسالة واضغط على الرابط لتأكيد حسابك. إذا لم تجده، افحص مجلد الرسائل غير المرغوب فيها.','ok');
  }catch(err){status('registerStatus',err.message||'تعذر إنشاء الحساب. حاول مجددًا.','error')}

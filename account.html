@@ -22,15 +22,15 @@ main{max-width:1050px;margin:44px auto;padding:0 18px 60px}.intro{text-align:cen
 <section class="intro"><div class="eyebrow">حسابك في زاد عبيدة</div><h1>مرحبًا بك</h1><p>أنشئ حسابًا اختياريًا لحفظ تقدم وردك ومزامنته بين أجهزتك.</p></section>
 <div class="layout">
 <section class="panel" id="registerPanel">
-<h2>إنشاء حساب جديد</h2><p class="desc">أدخل بريدك الإلكتروني وكلمة مرور، ثم أدخل رمز التحقق الذي يصلك في البريد.</p>
+<h2>إنشاء حساب جديد</h2><p class="desc">أدخل بريدك الإلكتروني وكلمة مرور. سنرسل إليك رابطًا لتأكيد البريد الإلكتروني؛ افتح الرابط للعودة إلى هذه الصفحة وتفعيل حسابك.</p>
 <form id="registerForm">
 <label class="field" for="regEmail">البريد الإلكتروني</label><input class="input" id="regEmail" type="email" autocomplete="email" maxlength="254" required>
 <label class="field" for="regPassword">كلمة المرور</label><input class="input" id="regPassword" type="password" autocomplete="new-password" minlength="8" required>
-<div class="actions"><button class="btn" id="registerBtn" type="submit">إنشاء الحساب وإرسال الرمز</button></div>
+<div class="actions"><button class="btn" id="registerBtn" type="submit">إنشاء الحساب وإرسال رابط التأكيد</button></div>
 </form>
 <div id="verifyBox" class="hidden">
-<label class="field" for="otpCode">رمز التحقق المرسل إلى بريدك</label><input class="input" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل الرمز">
-<div class="actions"><button class="btn" id="verifyBtn" type="button">تأكيد البريد</button><button class="btn secondary" id="resendBtn" type="button">إعادة إرسال الرمز</button></div>
+<label class="field" for="otpCode">إذا وصلك رمز تحقق بدل الرابط، أدخله هنا</label><input class="input" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="رمز التحقق (اختياري)">
+<div class="actions"><button class="btn" id="verifyBtn" type="button">تأكيد الرمز</button><button class="btn secondary" id="resendBtn" type="button">إعادة إرسال رابط التأكيد</button></div>
 </div>
 <p class="status" id="registerStatus" role="status" aria-live="polite"></p>
 </section>
@@ -56,9 +56,22 @@ main{max-width:1050px;margin:44px auto;padding:0 18px 60px}.intro{text-align:cen
 'use strict';
 const $=id=>document.getElementById(id);
 const status=(id,msg,type='')=>{$(id).textContent=msg;$(id).className='status '+type};
-const client=window.supabase&&window.supabase.createClient('https://yhxreubqxnvqppmqhozf.supabase.co','sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X');
+const client=window.supabase&&window.supabase.createClient('https://yhxreubqxnvqppmqhozf.supabase.co','sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let pendingEmail='';
 const setBusy=(id,busy,label)=>{const el=$(id);el.disabled=busy;if(label)el.textContent=busy?'جارٍ التنفيذ...':label};
+const confirmationUrl=()=>new URL('./account.html',window.location.href).href;
+async function handleEmailCallback(){
+ const params=new URLSearchParams(window.location.search);
+ const errorText=params.get('error_description')||params.get('error');
+ if(errorText){status('registerStatus','تعذر تأكيد البريد: '+errorText,'error');return}
+ const tokenHash=params.get('token_hash');
+ const type=params.get('type');
+ if(tokenHash&&type==='signup'){
+  status('registerStatus','جارٍ تأكيد بريدك الإلكتروني...');
+  try{const {data,error}=await client.auth.verifyOtp({token_hash:tokenHash,type:'signup'});if(error)throw error;if(data.user){showAccount(data.user);status('accountStatus','تم تأكيد بريدك الإلكتروني وتفعيل حسابك بنجاح.','ok');window.history.replaceState({},document.title,window.location.pathname)}}
+  catch(err){status('registerStatus',err.message||'تعذر تأكيد الرابط. قد يكون منتهي الصلاحية أو مستخدمًا من قبل.','error')}
+ }
+}
 $('themeBtn').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('zad_theme',dark?'dark':'light')}catch(e){}});
 try{if(localStorage.getItem('zad_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
 if(!client){status('registerStatus','تعذر تحميل خدمة الحسابات. تحقق من اتصال الإنترنت.','error');status('loginStatus','خدمة الحسابات غير متاحة الآن.','error');return}
@@ -68,13 +81,13 @@ $('registerForm').addEventListener('submit',async e=>{
  if(password.length<8){status('registerStatus','كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.','error');return}
  pendingEmail=email;setBusy('registerBtn',true);
  try{
-  const {data,error}=await client.auth.signUp({email,password});
+  const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:confirmationUrl()}});
   if(error)throw error;
   if(data.session&&data.user){showAccount(data.user);status('accountStatus','تم إنشاء الحساب وتسجيل الدخول.','ok');return}
   $('verifyBox').classList.remove('hidden');
-  status('registerStatus','تم إرسال طلب التسجيل. افحص بريدك وأدخل رمز التحقق هنا. إذا وصلتك رسالة تحتوي رابطًا فقط، فيجب تعديل قالب البريد في Supabase ليعرض رمز التحقق.','ok');
+  status('registerStatus','تم إنشاء طلب التسجيل. افتح رسالة التأكيد التي تصلك عبر البريد واضغط على رابط التأكيد؛ ستعود إلى هذه الصفحة تلقائيًا. افحص مجلد الرسائل غير المرغوب فيها إذا لم تجد الرسالة.','ok');
  }catch(err){status('registerStatus',err.message||'تعذر إنشاء الحساب. حاول مجددًا.','error')}
- finally{setBusy('registerBtn',false,'إنشاء الحساب وإرسال الرمز')}
+ finally{setBusy('registerBtn',false,'إنشاء الحساب وإرسال رابط التأكيد')}
 });
 $('verifyBtn').addEventListener('click',async()=>{
  const token=$('otpCode').value.trim();if(!pendingEmail||!token){status('registerStatus','أدخل رمز التحقق أولًا.','error');return}
@@ -86,9 +99,9 @@ $('verifyBtn').addEventListener('click',async()=>{
 $('resendBtn').addEventListener('click',async()=>{
  if(!pendingEmail){status('registerStatus','أدخل بريدك وأنشئ الحساب أولًا.','error');return}
  setBusy('resendBtn',true);
- try{const {error}=await client.auth.resend({type:'signup',email:pendingEmail});if(error)throw error;status('registerStatus','تم طلب إعادة إرسال رسالة التحقق.','ok')}
+ try{const {error}=await client.auth.resend({type:'signup',email:pendingEmail,options:{emailRedirectTo:confirmationUrl()}});if(error)throw error;status('registerStatus','تم طلب إعادة إرسال رابط التأكيد. افحص بريدك ومجلد الرسائل غير المرغوب فيها.','ok')}
  catch(err){status('registerStatus',err.message||'تعذرت إعادة الإرسال.','error')}
- finally{setBusy('resendBtn',false,'إعادة إرسال الرمز')}
+ finally{setBusy('resendBtn',false,'إعادة إرسال رابط التأكيد')}
 });
 $('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();setBusy('loginBtn',true);
@@ -102,7 +115,7 @@ $('logoutBtn').addEventListener('click',async()=>{
  catch(err){status('accountStatus',err.message||'تعذر تسجيل الخروج.','error')}
  finally{setBusy('logoutBtn',false,'تسجيل الخروج')}
 });
-client.auth.getSession().then(({data,error})=>{if(error){status('loginStatus','تعذر التحقق من جلسة الحساب.','error');return}if(data.session&&data.session.user)showAccount(data.session.user)}).catch(()=>status('loginStatus','تعذر الاتصال بخدمة الحسابات.','error'));
+handleEmailCallback().finally(()=>client.auth.getSession().then(({data,error})=>{if(error){status('loginStatus','تعذر التحقق من جلسة الحساب.','error');return}if(data.session&&data.session.user){showAccount(data.session.user);if(!new URLSearchParams(window.location.search).has('token_hash'))status('accountStatus','تم تسجيل الدخول أو تأكيد البريد بنجاح.','ok')}}).catch(()=>status('loginStatus','تعذر الاتصال بخدمة الحسابات.','error')));
 })();
 </script>
 </body>

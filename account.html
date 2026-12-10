@@ -29,8 +29,8 @@ main{max-width:1050px;margin:44px auto;padding:0 18px 60px}.intro{text-align:cen
 <div class="actions"><button class="btn" id="registerBtn" type="submit">إنشاء الحساب وإرسال رابط التأكيد</button></div>
 </form>
 <div id="verifyBox" class="hidden">
-<label class="field" for="otpCode">إذا وصلك رمز تحقق بدل الرابط، أدخله هنا</label><input class="input" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="رمز التحقق (اختياري)">
-<div class="actions"><button class="btn" id="verifyBtn" type="button">تأكيد الرمز</button><button class="btn secondary" id="resendBtn" type="button">إعادة إرسال رابط التأكيد</button></div>
+<p class="desc" style="margin:12px 0 0">تم إرسال رابط التحقق إلى بريدك الإلكتروني. افتح الرسالة واضغط على الرابط لتفعيل حسابك.</p>
+<div class="actions"><button class="btn secondary" id="resendBtn" type="button">إعادة إرسال رابط التحقق</button></div>
 </div>
 <p class="status" id="registerStatus" role="status" aria-live="polite"></p>
 </section>
@@ -62,14 +62,18 @@ const setBusy=(id,busy,label)=>{const el=$(id);el.disabled=busy;if(label)el.text
 const confirmationUrl=()=>new URL('./account.html',window.location.href).href;
 async function handleEmailCallback(){
  const params=new URLSearchParams(window.location.search);
- const errorText=params.get('error_description')||params.get('error');
+ const hashParams=new URLSearchParams(window.location.hash.replace(/^#/,''));
+ const errorText=params.get('error_description')||params.get('error')||hashParams.get('error_description')||hashParams.get('error');
  if(errorText){status('registerStatus','تعذر تأكيد البريد: '+errorText,'error');return}
  const tokenHash=params.get('token_hash');
- const type=params.get('type');
+ const type=params.get('type')||hashParams.get('type');
  if(tokenHash&&type==='signup'){
   status('registerStatus','جارٍ تأكيد بريدك الإلكتروني...');
-  try{const {data,error}=await client.auth.verifyOtp({token_hash:tokenHash,type:'signup'});if(error)throw error;if(data.user){showAccount(data.user);status('accountStatus','تم تأكيد بريدك الإلكتروني وتفعيل حسابك بنجاح.','ok');window.history.replaceState({},document.title,window.location.pathname)}}
-  catch(err){status('registerStatus',err.message||'تعذر تأكيد الرابط. قد يكون منتهي الصلاحية أو مستخدمًا من قبل.','error')}
+  try{
+   const {data,error}=await client.auth.verifyOtp({token_hash:tokenHash,type:'signup'});
+   if(error)throw error;
+   if(data.user){showAccount(data.user);status('accountStatus','تم التحقق من حسابك بنجاح! يمكنك الآن تسجيل الدخول والانتقال إلى الورد اليومي.','ok');window.history.replaceState({},document.title,window.location.pathname)}
+  }catch(err){status('registerStatus',err.message||'تعذر تأكيد الرابط. قد يكون منتهي الصلاحية أو مستخدمًا من قبل.','error')}
  }
 }
 $('themeBtn').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('zad_theme',dark?'dark':'light')}catch(e){}});
@@ -85,16 +89,9 @@ $('registerForm').addEventListener('submit',async e=>{
   if(error)throw error;
   if(data.session&&data.user){showAccount(data.user);status('accountStatus','تم إنشاء الحساب وتسجيل الدخول.','ok');return}
   $('verifyBox').classList.remove('hidden');
-  status('registerStatus','تم إنشاء طلب التسجيل. افتح رسالة التأكيد التي تصلك عبر البريد واضغط على رابط التأكيد؛ ستعود إلى هذه الصفحة تلقائيًا. افحص مجلد الرسائل غير المرغوب فيها إذا لم تجد الرسالة.','ok');
+  status('registerStatus','تم إرسال رابط التحقق إلى بريدك الإلكتروني. افتح الرسالة واضغط على الرابط لتأكيد حسابك. إذا لم تجده، افحص مجلد الرسائل غير المرغوب فيها.','ok');
  }catch(err){status('registerStatus',err.message||'تعذر إنشاء الحساب. حاول مجددًا.','error')}
  finally{setBusy('registerBtn',false,'إنشاء الحساب وإرسال رابط التأكيد')}
-});
-$('verifyBtn').addEventListener('click',async()=>{
- const token=$('otpCode').value.trim();if(!pendingEmail||!token){status('registerStatus','أدخل رمز التحقق أولًا.','error');return}
- setBusy('verifyBtn',true);
- try{const {data,error}=await client.auth.verifyOtp({email:pendingEmail,token,type:'signup'});if(error)throw error;if(data.user){showAccount(data.user);status('accountStatus','تم تأكيد البريد الإلكتروني بنجاح.','ok')}else status('registerStatus','لم يتم تأكيد الحساب. تحقق من الرمز.','error')}
- catch(err){status('registerStatus',err.message||'الرمز غير صحيح أو انتهت صلاحيته.','error')}
- finally{setBusy('verifyBtn',false,'تأكيد البريد')}
 });
 $('resendBtn').addEventListener('click',async()=>{
  if(!pendingEmail){status('registerStatus','أدخل بريدك وأنشئ الحساب أولًا.','error');return}
@@ -115,7 +112,17 @@ $('logoutBtn').addEventListener('click',async()=>{
  catch(err){status('accountStatus',err.message||'تعذر تسجيل الخروج.','error')}
  finally{setBusy('logoutBtn',false,'تسجيل الخروج')}
 });
-handleEmailCallback().finally(()=>client.auth.getSession().then(({data,error})=>{if(error){status('loginStatus','تعذر التحقق من جلسة الحساب.','error');return}if(data.session&&data.session.user){showAccount(data.session.user);if(!new URLSearchParams(window.location.search).has('token_hash'))status('accountStatus','تم تسجيل الدخول أو تأكيد البريد بنجاح.','ok')}}).catch(()=>status('loginStatus','تعذر الاتصال بخدمة الحسابات.','error')));
+handleEmailCallback().finally(()=>client.auth.getSession().then(({data,error})=>{
+ if(error){status('loginStatus','تعذر التحقق من جلسة الحساب.','error');return}
+ if(data.session&&data.session.user){
+  showAccount(data.session.user);
+  const callbackParams=new URLSearchParams(window.location.search);
+  const callbackHash=new URLSearchParams(window.location.hash.replace(/^#/,''));
+  const verified=callbackParams.get('type')==='signup'||callbackHash.get('type')==='signup'||callbackParams.has('token_hash');
+  status('accountStatus',verified?'تم التحقق من حسابك بنجاح! يمكنك الآن تسجيل الدخول والانتقال إلى الورد اليومي.':'تم تسجيل الدخول بنجاح.','ok');
+  if(verified)window.history.replaceState({},document.title,window.location.pathname);
+ }
+}).catch(()=>status('loginStatus','تعذر الاتصال بخدمة الحسابات.','error')));
 })();
 </script>
 </body>

@@ -2,15 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d7a5f">
   <meta name="description" content="أذكار المساء مع العدّادات اليومية والمصادر — زاد عبيدة">
   <title>أذكار المساء — زاد عبيدة</title>
   <link rel="icon" type="image/png" href="./logo-zad-almuslim.webp.png">
-  <link rel="apple-touch-icon" href="./logo-zad-almuslim.webp.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/style.css?v=20261128-2">
   <style>
 
@@ -92,48 +91,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d7
 @media(max-width:560px){.zp{padding:0 11px 52px}.zhero{padding:34px 14px 22px;margin:14px 0;border-radius:23px}.z-ayah{padding:8px 12px}.ztabs a{padding:7px 13px}.ztop-panel,.zidx,.zfav-panel{padding:14px;border-radius:18px}.stage{padding:28px 15px 22px;border-radius:23px}.sx{line-height:2.05}.ring{width:146px;height:146px}.zt{gap:6px}.zt button{padding:8px 11px;font-size:.78rem}.zweek-dot{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
-
-
-/* توحيد بطاقات أذكار المساء مع هوية صفحة أذكار النوم */
-.azkar-main.zp{max-width:760px;padding:0 14px 72px;margin:0 auto}
-.azkar-container{max-width:none;margin:0 auto}
-.azkar-main .zhero{margin-bottom:18px}
-.azkar-main .section-head{display:none}
-.azkar-main .progress-wrap{background:var(--sl-card);border:1px solid var(--sl-line);border-radius:22px;padding:16px 18px;margin:16px 0 20px;box-shadow:0 10px 28px rgba(16,79,82,.055)}
-.azkar-main .progress-text{color:var(--sl-ink)}
-.azkar-main .progress-bar{height:9px;background:var(--sl-line);border-radius:999px}
-.azkar-main .progress-fill{background:linear-gradient(90deg,#167e80,#8ddcdd,#d4b365)}
-.azkar-main .toolbar{justify-content:flex-start;margin:0 0 12px;gap:8px}
-.azkar-main .toolbar .search-box{flex:1 1 100%;max-width:none}
-.azkar-main .toolbar input{width:100%;min-height:46px;border:1px solid var(--sl-line);border-radius:14px;background:var(--sl-card);color:var(--sl-ink);padding:10px 14px}
-.azkar-main .tool-btn{min-height:44px;border:1px solid var(--sl-line);border-radius:999px;background:var(--sl-card);color:var(--sl-teal);padding:8px 14px}
-.azkar-main .tool-btn:hover{background:#e4f4f3;color:#15595b}
-[data-theme="dark"] .azkar-main .tool-btn,body.dark .azkar-main .tool-btn{background:var(--sl-card);color:#b8eeee}
-.azkar-main .result-count{text-align:center;color:var(--sl-muted);min-height:1.5em}
-.azkar-main .azkar-list{display:grid;gap:14px;max-width:none}
-.azkar-main .azkar-item{background:var(--sl-card);border:1px solid var(--sl-line);border-radius:22px;padding:20px;box-shadow:0 10px 28px rgba(16,79,82,.055);color:var(--sl-ink)}
-.azkar-main .azkar-item.done{border-color:var(--sl-teal);background:var(--sl-card)}
-.azkar-main .azkar-item h3{font-family:Amiri,serif;color:var(--sl-teal);font-size:1.35rem;margin:0 0 12px}
-.azkar-main .azkar-text{font-family:Amiri,serif;color:var(--sl-ink);font-size:clamp(1.25rem,3.7vw,1.65rem);line-height:2.15;white-space:pre-line;text-align:center;padding:12px 4px}
-.azkar-main .azkar-ref{color:var(--sl-muted);font-size:.86rem;line-height:1.8;border-top:1px solid var(--sl-line);padding-top:10px;margin-top:8px}
-.azkar-main .azkar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
-.azkar-main .action-btn{min-height:42px;border:1px solid var(--sl-line);border-radius:999px;background:var(--sl-bg);color:var(--sl-teal);padding:8px 13px;font-weight:700}
-.azkar-main .action-btn.count-main{background:var(--sl-teal);border-color:var(--sl-teal);color:#fff;padding:9px 20px}
-.azkar-main .count-badge{background:#e4f4f3;color:#15595b;border-radius:999px;padding:7px 12px;font-weight:800}
-.azkar-main .count-badge.full{background:var(--sl-teal);color:#fff}
-[data-theme="dark"] .azkar-main .count-badge,body.dark .azkar-main .count-badge{background:#19383b;color:#b8eeee}
-[data-theme="dark"] .azkar-main .count-badge.full,body.dark .azkar-main .count-badge.full{background:var(--sl-teal);color:#fff}
-.azkar-main .action-btn:disabled{opacity:.45}
-.azkar-main .empty-state{background:var(--sl-card);border:1px solid var(--sl-line);border-radius:18px;color:var(--sl-muted)}
-@media(max-width:560px){
- .azkar-main.zp{padding:0 11px 52px}
- .azkar-main .azkar-item{padding:15px;border-radius:19px}
- .azkar-main .azkar-actions{gap:6px}
- .azkar-main .action-btn{padding:8px 11px;font-size:.8rem}
- .azkar-main .azkar-text{line-height:2}
-}
-
 </style>
+
 
   
   <link rel="canonical" href="https://zad-oubaida.github.io/zad-almuslim/azkar-evening.html">
@@ -141,62 +100,48 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d7
   <meta property="og:site_name" content="زاد عبيدة">
   <meta property="og:locale" content="ar_AR">
   <meta property="og:title" content="أذكار المساء — زاد عبيدة">
-  <meta property="og:description" content="أذكار المساء مع النصوص والمصادر والعدّادات اليومية.">
+  <meta property="og:description" content="أذكار المساء والاستيقاظ مع النصوص والمصادر.">
   <meta property="og:url" content="https://zad-oubaida.github.io/zad-almuslim/azkar-evening.html">
   <meta property="og:image" content="https://zad-oubaida.github.io/zad-almuslim/logo-zad-almuslim.webp.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image:alt" content="شعار زاد عبيدة">
   <meta name="twitter:title" content="أذكار المساء — زاد عبيدة">
-  <meta name="twitter:description" content="أذكار المساء مع العدّادات اليومية والمصادر — زاد عبيدة">
+  <meta name="twitter:description" content="أذكار المساء الصحيحة مع العدّادات — زاد عبيدة">
   <meta name="twitter:image" content="https://zad-oubaida.github.io/zad-almuslim/logo-zad-almuslim.webp.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"أذكار المساء — زاد عبيدة","description":"أذكار المساء مع العدّادات اليومية والمصادر — زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/azkar-evening.html","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://zad-oubaida.github.io/zad-almuslim/#website","name":"زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"أذكار المساء — زاد عبيدة","description":"أذكار المساء الصحيحة مع العدّادات — زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/azkar-evening.html","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://zad-oubaida.github.io/zad-almuslim/#website","name":"زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/"}}</script>
 </head>
 <body>
-<a href="#main" class="skip-link">تخطَّ إلى المحتوى</a>
-
-<nav class="navbar" aria-label="التنقل الرئيسي">
+<nav class="navbar">
   <div class="wrap nav-inner">
     <a href="./index.html" class="brand" aria-label="زاد عبيدة">
       <img src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة">
       <span>زاد عبيدة</span>
     </a>
-    <div class="nav-links standard-nav" id="navLinks"><a href="./index.html">الرئيسية</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><a href="./sahihayn.html">الصحيحان</a><div class="dropdown"><button type="button" class="dropdown-trigger active" aria-haspopup="true" aria-expanded="false">أذكار المسلم <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html">أذكار الصباح</a><a href="./azkar-evening.html" aria-current="true">أذكار المساء</a><a href="./azkar-sleep.html">أذكار النوم</a><a href="./index.html#mine">أذكاري</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">زاد عبيدة <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">مزيد <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a></div></div></div>
+    <div class="nav-links standard-nav" id="navLinks"><a href="./index.html">الرئيسية</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><a href="./sahihayn.html">الصحيحان</a><div class="dropdown"><button type="button" class="dropdown-trigger active" aria-haspopup="true" aria-expanded="false">أذكار المسلم <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html">أذكار الصباح</a><a href="./azkar-evening.html">أذكار المساء</a><a href="./azkar-evening.html" aria-current="true">أذكار المساء</a><a href="./index.html#mine">أذكاري</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">زاد عبيدة <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">مزيد <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a></div></div></div>
 <div class="nav-tools">
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي">🌙</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="الوضع الليلي">🌙</button>
       <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
     </div>
   </div>
 </nav>
 
-<main class="zp azkar-main" id="main">
-  <div class="azkar-container">
-    <header class="zhero">
-      <div class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-      <h1>أذكار المساء</h1>
-      <p>اختم يومك بذكر الله، واجعل لسانك رطبًا بذكره.</p>
-      <div class="z-ayah">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ<small>سورة الرعد · الآية ٢٨</small></div>
-      <nav class="ztabs" aria-label="أذكار المسلم"><a href="./azkar-morning.html">الصباح</a><a href="./azkar-evening.html" class="on" aria-current="page">المساء</a><a href="./azkar-sleep.html">النوم</a></nav>
-    </header>
-
-    <div class="progress-wrap" aria-live="polite">
-      <div class="progress-text"><span id="progressLabel">أتممتَ 0 من 0</span><span id="progressPct">0%</span></div>
-      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
-    </div>
-
-    <div class="toolbar">
-      <div class="search-box">
-        <input type="search" id="azkarSearch" placeholder="ابحث في الأذكار..." aria-label="بحث في الأذكار" autocomplete="off">
-      </div>
-      <button type="button" class="tool-btn" id="fontMinus" aria-label="تصغير الخط">أ−</button>
-      <button type="button" class="tool-btn" id="fontPlus" aria-label="تكبير الخط">أ+</button>
-      <button type="button" class="tool-btn" id="resetAll">↺ إعادة الكل</button>
-    </div>
-    <div class="result-count" id="resultCount" aria-live="polite"></div>
-
-    <div class="azkar-list" id="azkarList"></div>
-  </div>
+<main class="zp" id="main">
+<header class="zhero">
+<div class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+<h1>أذكار المساء</h1>
+<p>اجعل ختام يومك ذكرًا لله، واملأ مساءك طمأنينةً وذكرًا.</p>
+<div class="z-ayah">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ<small>سورة الرعد · الآية ٢٨</small></div>
+<nav class="ztabs" aria-label="أذكار المسلم"><a href="./azkar-morning.html">الصباح</a><a href="./azkar-evening.html">المساء</a><a href="./azkar-evening.html" class="on" aria-current="page">النوم</a></nav>
+</header>
+<div class="ztop-panel"><div class="zmeta-row"><b id="pt">الذكر 1 من 20</b><div class="zbadges"><span class="zbadge" id="doneStats">مكتمل: 0 / 20</span><span class="zbadge gold" id="streakBadge">مواظبة الأسبوع: 0/7</span></div></div><div class="zpb"><i id="pf"></i></div><div class="zsub-row"><div class="zweek-dots" id="weekDots" aria-label="سجل آخر سبع ليال"></div><button type="button" class="zjump-btn" id="jumpRemaining" hidden>أول ذكر متبقٍ ←</button></div></div>
+<section class="stage" id="stage" aria-live="polite"><h2 class="st" id="st"></h2><p class="sx" id="sx"></p><p class="sf" id="sf"></p><p class="ss" id="ss"></p><button class="ring" id="ring" type="button" aria-label="عدّ الذكر الحالي"><span class="core"><b id="cn">0</b><small id="ct">اضغط</small></span></button><button class="again" id="again" type="button" hidden>ابدأ من جديد</button></section>
+<div class="zc"><button id="prev" type="button">→ السابق</button><button id="next" type="button">التالي ←</button></div>
+<div class="zt" id="tools"><button type="button" data-a="copy">نسخ الذكر</button><button type="button" data-a="speak">استماع</button><button type="button" data-a="share">مشاركة</button><button type="button" data-a="favorite">☆ حفظ بالمفضلة</button><button type="button" data-a="zen">تركيز هادئ</button><button type="button" data-a="font+">تكبير الخط</button><button type="button" data-a="font-">تصغير الخط</button><button type="button" data-a="reset">إعادة عدّ الذكر</button></div>
+<details class="zidx"><summary>فهرس أذكار المساء</summary><div class="zg" id="zg"></div></details>
+<details class="zfav-panel" id="favPanel"><summary>أذكاري المحفوظة <span id="favCount">0</span></summary><div class="zfav-list" id="favList"><span>لم تحفظ أذكارًا بعد.</span></div></details>
+<section class="znote"><b>ورد المساء</b><p>اقرأ الأذكار بتأنٍ، واتبع العدد الوارد لكل ذكر. يمكنك التنقل بينها من الفهرس، وسيُحفظ تقدمك على هذا الجهاز.</p></section>
+<p class="znote" style="text-align:center">يُحفظ تقدّمك ومفضّلاتك على هذا الجهاز تلقائيًا، ويمكنك متابعة الأذكار لاحقًا حتى دون اتصال بالإنترنت بعد فتح الصفحة وتخزينها.</p>
 </main>
-
 <footer>
   <div class="wrap">
     <div class="footer-inner">
@@ -205,308 +150,124 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d7
       <div><h4>تواصل</h4><p><a href="https://www.instagram.com/zad_oubaida/" target="_blank" rel="noopener noreferrer">إنستغرام</a></p></div>
     </div>
     <p class="privacy-link" style="margin:14px 0 0;text-align:center"><a href="./privacy.html">سياسة الخصوصية</a></p>
-    <div class="footer-bottom">© <span id="year">2026</span> زاد عبيدة — مشروع أسسه عبيدة. جميع الحقوق محفوظة</div>
+    <div class="footer-bottom">© <span id="year"></span> زاد عبيدة — مشروع أسسه عبيدة. جميع الحقوق محفوظة</div>
   </div>
 </footer>
-
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <button class="back-to-top" id="backToTop" type="button" aria-label="العودة إلى الأعلى">↑</button>
-
 <script src="./assets/data.js"></script>
 <script src="./assets/app.js"></script>
 <script>
-(function () {
-  'use strict';
-  var $ = function (id) { return document.getElementById(id); };
-  var store = {
-    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  };
-  function toast(msg) {
-    if (typeof window.showToast === 'function') { window.showToast(msg); return; }
-    var t = $('toast'); if (!t) return;
-    t.textContent = msg; t.classList.add('show');
-    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2200);
-  }
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text !== undefined) e.textContent = text;
-    return e;
-  }
-  function arNum(n) { try { return Number(n).toLocaleString('ar-EG', { useGrouping: false }); } catch (e) { return String(n); } }
-  function norm(s) {
-    return String(s || '')
-      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
-      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
-      .toLowerCase().replace(/\s+/g, ' ').trim();
-  }
-  $('year').textContent = new Date().getFullYear();
 
-  /* ---------------- الأذكار ----------------
-     تنبيه تحريري: لا تُعدّل متون الأذكار أو الآيات هنا دون مراجعة مصدرها المعتمد.
-     لا تُضاف أذكار جديدة إلا بعد التحقق من النص والتخريج من مصدر موثوق. */
-  var AZKAR = [
-    { id: 'e1', title: 'آية الكرسي', target: 1,
-      text: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
-      ref: 'البقرة 255 — من قالها حين يمسي أُجير من الجن حتى يصبح (الحاكم)' },
-    { id: 'e2', title: 'سورة الإخلاص', target: 3,
-      text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',
-      ref: 'ثلاث مرات — من قالها مع المعوذتين حين يمسي وحين يصبح كفته من كل شيء (أبو داود والترمذي)' },
-    { id: 'e3', title: 'سورة الفلق', target: 3,
-      text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',
-      ref: 'ثلاث مرات (أبو داود والترمذي)' },
-    { id: 'e4', title: 'سورة الناس', target: 3,
-      text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ',
-      ref: 'ثلاث مرات (أبو داود والترمذي)' },
-    { id: 'e5', title: 'آخر آيتين من البقرة', target: 1,
-      text: 'آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ',
-      ref: 'البقرة 285-286 — من قرأهما في ليلة كفتاه (البخاري ومسلم)' },
-    { id: 'e6', title: 'أمسينا وأمسى الملك لله', target: 1,
-      text: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ',
-      ref: 'صحيح مسلم' },
-    { id: 'e7', title: 'اللهم بك أمسينا', target: 1,
-      text: 'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ',
-      ref: 'سنن أبي داود والترمذي' },
-    { id: 'e8', title: 'سيد الاستغفار', target: 1,
-      text: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
-      ref: 'صحيح البخاري، حديث 6306 — من قالها موقناً بها حين يمسي فمات من ليلته دخل الجنة' },
-    { id: 'e9', title: 'أمسينا على فطرة الإسلام', target: 1,
-      text: 'أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ',
-      ref: 'رواه أحمد' },
-    { id: 'e10', title: 'اللهم عالم الغيب والشهادة', target: 1,
-      text: 'اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ',
-      ref: 'سنن أبي داود والترمذي' },
-    { id: 'e11', title: 'دعاء العافية', target: 3,
-      text: 'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ.\nاللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ',
-      ref: 'سنن أبي داود، حديث 5090 — ثلاث مرات' },
-    { id: 'e12', title: 'بسم الله الذي لا يضر مع اسمه شيء', target: 3,
-      text: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
-      ref: 'سنن أبي داود، حديث 5088 — من قالها ثلاثاً لم يضره شيء' },
-    { id: 'e13', title: 'الرضا بالله ربّاً', target: 3,
-      text: 'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا',
-      ref: 'سنن أبي داود، حديث 5072 — ثلاث مرات' },
-    { id: 'e14', title: 'دعاء العفو والعافية', target: 1,
-      text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي',
-      ref: 'سنن أبي داود وابن ماجه (حديث 3871)' },
-    { id: 'e15', title: 'يا حي يا قيوم', target: 1,
-      text: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ',
-      ref: 'رواه النسائي في السنن الكبرى والحاكم' },
-    { id: 'e16', title: 'الاستعاذة من الهم والحزن', target: 1,
-      text: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ',
-      ref: 'صحيح البخاري' },
-    { id: 'e17', title: 'أعوذ بكلمات الله التامات', target: 3,
-      text: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',
-      ref: 'صحيح مسلم — ثلاث مرات حين يمسي' },
-    { id: 'e18', title: 'التسبيح والتحميد', target: 100,
-      text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
-      ref: 'صحيح مسلم — مئة مرة حين يصبح وحين يمسي' },
-    { id: 'e19', title: 'كلمة التوحيد', target: 10,
-      text: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
-      ref: 'ثبت فضلها في الصحيحين، وورد قولها عشر مرات في أذكار الصباح والمساء' },
-    { id: 'e20', title: 'الصلاة على النبي ﷺ', target: 10,
-      text: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ',
-      ref: 'من صلّى عليّ صلاةً صلّى الله عليه بها عشراً (صحيح مسلم)' }
-  ];
-  AZKAR.forEach(function (z) { z.key = norm(z.title + ' ' + z.text + ' ' + z.ref); });
+document.getElementById('year').textContent=new Date().getFullYear();
+(function(){
+'use strict';
+  const AZKAR_EVENING = [
+      { id: 'e1', title: 'آية الكرسي', target: 1,
+        text: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
+        ref: 'البقرة 255 — من قالها حين يمسي أُجير من الجن حتى يصبح (الحاكم)' },
+      { id: 'e2', title: 'سورة الإخلاص', target: 3,
+        text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',
+        ref: 'ثلاث مرات — من قالها مع المعوذتين حين يمسي وحين يصبح كفته من كل شيء (أبو داود والترمذي)' },
+      { id: 'e3', title: 'سورة الفلق', target: 3,
+        text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',
+        ref: 'ثلاث مرات (أبو داود والترمذي)' },
+      { id: 'e4', title: 'سورة الناس', target: 3,
+        text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ',
+        ref: 'ثلاث مرات (أبو داود والترمذي)' },
+      { id: 'e5', title: 'آخر آيتين من البقرة', target: 1,
+        text: 'آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ',
+        ref: 'البقرة 285-286 — من قرأهما في ليلة كفتاه (البخاري ومسلم)' },
+      { id: 'e6', title: 'أمسينا وأمسى الملك لله', target: 1,
+        text: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ',
+        ref: 'صحيح مسلم' },
+      { id: 'e7', title: 'اللهم بك أمسينا', target: 1,
+        text: 'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ',
+        ref: 'سنن أبي داود والترمذي' },
+      { id: 'e8', title: 'سيد الاستغفار', target: 1,
+        text: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
+        ref: 'صحيح البخاري، حديث 6306 — من قالها موقناً بها حين يمسي فمات من ليلته دخل الجنة' },
+      { id: 'e9', title: 'أمسينا على فطرة الإسلام', target: 1,
+        text: 'أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ',
+        ref: 'رواه أحمد' },
+      { id: 'e10', title: 'اللهم عالم الغيب والشهادة', target: 1,
+        text: 'اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ',
+        ref: 'سنن أبي داود والترمذي' },
+      { id: 'e11', title: 'دعاء العافية', target: 3,
+        text: 'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ.\nاللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ',
+        ref: 'سنن أبي داود، حديث 5090 — ثلاث مرات' },
+      { id: 'e12', title: 'بسم الله الذي لا يضر مع اسمه شيء', target: 3,
+        text: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
+        ref: 'سنن أبي داود، حديث 5088 — من قالها ثلاثاً لم يضره شيء' },
+      { id: 'e13', title: 'الرضا بالله ربّاً', target: 3,
+        text: 'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا',
+        ref: 'سنن أبي داود، حديث 5072 — ثلاث مرات' },
+      { id: 'e14', title: 'دعاء العفو والعافية', target: 1,
+        text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي',
+        ref: 'سنن أبي داود وابن ماجه (حديث 3871)' },
+      { id: 'e15', title: 'يا حي يا قيوم', target: 1,
+        text: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ',
+        ref: 'رواه النسائي في السنن الكبرى والحاكم' },
+      { id: 'e16', title: 'الاستعاذة من الهم والحزن', target: 1,
+        text: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ',
+        ref: 'صحيح البخاري' },
+      { id: 'e17', title: 'أعوذ بكلمات الله التامات', target: 3,
+        text: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',
+        ref: 'صحيح مسلم — ثلاث مرات حين يمسي' },
+      { id: 'e18', title: 'التسبيح والتحميد', target: 100,
+        text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
+        ref: 'صحيح مسلم — مئة مرة حين يصبح وحين يمسي' },
+      { id: 'e19', title: 'كلمة التوحيد', target: 10,
+        text: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
+        ref: 'ثبت فضلها في الصحيحين، وورد قولها عشر مرات في أذكار الصباح والمساء' },
+      { id: 'e20', title: 'الصلاة على النبي ﷺ', target: 10,
+        text: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ',
+        ref: 'من صلّى عليّ صلاةً صلّى الله عليه بها عشراً (صحيح مسلم)' }
+    ];
 
-  /* ---------------- العدّادات: تُعاد تلقائياً كل يوم (يبدأ اليوم عند 3 فجراً) ---------------- */
-  var KEY = 'zad_azkar_evening_v3';
-  function dayStamp() {
-    var d = new Date(Date.now() - 3 * 3600 * 1000);
-    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
-  }
-  function loadCounts() {
-    try {
-      var o = JSON.parse(store.get(KEY) || 'null');
-      if (o && o.date === dayStamp() && o.counts) return o.counts;
-    } catch (e) {}
-    return {};
-  }
-  var counts = loadCounts();
-  function saveCounts() { store.set(KEY, JSON.stringify({ date: dayStamp(), counts: counts })); }
+var D=AZKAR_EVENING,N=D.length,$=function(id){return document.getElementById(id)};
+var DAY=(function(){var d=new Date(Date.now()-3*3600*1000);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+var KEY='zad_evening_counter_v1',HIST='zad_evening_hist_v1',FAV='zad_evening_favorites_v1';
+function read(k,f){try{var v=JSON.parse(localStorage.getItem(k));return v==null?f:v}catch(e){return f}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var S=read(KEY,null);if(!S||S.day!==DAY||typeof S.i!=='number'||!S.c||typeof S.c!=='object'){var legacy=read('zad_azkar_evening_v3',{}),migrated={};if(legacy&&legacy.date===DAY&&legacy.counts){D.forEach(function(z){var n=Number(legacy.counts[z.id])||0;if(n>0)migrated[z.id]=Math.min(z.target,n)});}S={day:DAY,i:0,c:migrated};}
+S.i=Math.max(0,Math.min(N,S.i));var H=read(HIST,{});if(!H||typeof H!=='object')H={};var F=read(FAV,[]);if(!Array.isArray(F))F=[];
+var zen=false,fontScale=Number(read('zad_evening_font_v1',1)),autoTimer=null,advancing=false;if(!(fontScale>=.85&&fontScale<=1.35))fontScale=1;
+function notify(msg){if(typeof window.showToast==='function'){window.showToast(msg);return}var t=$('toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}}
+function ok(z){return(Number(S.c[z.id])||0)>=z.target}function done(){return D.filter(ok).length}
+function remaining(){for(var i=0;i<N;i++)if(!ok(D[i]))return i;return-1}
+function save(){write(KEY,S);var n=done();if(n>0){H[DAY]={done:n,total:N,full:n===N};write(HIST,H)}}
+function week(){var el=$('weekDots');el.innerHTML='';var active=0,labels=['أح','إث','ثل','أر','خم','جم','سب'];for(var off=6;off>=0;off--){var d=new Date();d.setDate(d.getDate()-off);var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),e=H[k],yes=Boolean(e&&(e.full||e.done>=Math.ceil(N*.6)));if(yes)active++;var dot=document.createElement('span');dot.className='zweek-dot'+(yes?' done':'');dot.textContent=labels[d.getDay()];dot.title=k+(yes?' — إنجاز جيد':'');el.appendChild(dot)}$('streakBadge').textContent='مواظبة الأسبوع: '+active+'/7'}
+function favorite(z){return F.indexOf(z.id)>=0}
+function favorites(){ $('favCount').textContent=F.length;$('favList').innerHTML='';if(!F.length){var p=document.createElement('span');p.textContent='لم تحفظ أذكارًا بعد.';$('favList').appendChild(p);return}F.forEach(function(id){var i=D.findIndex(function(z){return z.id===id});if(i<0)return;var b=document.createElement('button');b.type='button';b.textContent=D[i].title;b.addEventListener('click',function(){go(i);$('favPanel').open=false});$('favList').appendChild(b)})}
+function stopTimer(){if(autoTimer){clearTimeout(autoTimer);autoTimer=null}advancing=false}
+function ring(v,anim){var r=$('ring');if(!anim)r.style.transition='none';r.style.setProperty('--p',String(Math.max(0,Math.min(100,v))));if(!anim){void r.offsetWidth;r.style.transition=''}}
+function go(i){stopTimer();S.i=Math.max(0,Math.min(N,Number(i)||0));save();draw()}
+function draw(){
+var fin=S.i>=N,z=D[Math.min(S.i,N-1)],c=fin?0:Math.min(z.target,Math.max(0,Number(S.c[z.id])||0)),n=done(),r=remaining();
+$('pt').textContent=fin?'أتممت أذكار المساء':'الذكر '+(S.i+1)+' من '+N;$('doneStats').textContent='مكتمل: '+n+' / '+N;$('pf').style.width=((n/N)*100).toFixed(1)+'%';$('jumpRemaining').hidden=fin||r<0||r===S.i;$('stage').classList.toggle('zen-mode',zen);
+if(fin){$('st').textContent='تقبّل الله منك';$('sx').textContent='أتممت أذكار المساء، تقبّل الله منك وجعل مساءك عامرًا بذكره.';$('sx').className='sx';$('sf').hidden=true;$('ss').hidden=true}
+else{$('st').textContent=z.title;$('sx').textContent=z.text;$('sx').className='sx'+(z.text.length>220?' l':'');$('sf').hidden=true;$('ss').hidden=false;$('ss').textContent='المصدر: '+z.ref;ring((c/z.target)*100,false);$('cn').textContent=String(c);$('ct').textContent=z.target>1?'من '+z.target:'اضغط للعدّ'}
+$('ring').hidden=fin;$('tools').hidden=fin;$('again').hidden=!fin;$('prev').disabled=S.i<=0;$('next').disabled=fin;
+var favBtn=$('tools').querySelector('[data-a="favorite"]');favBtn.textContent=favorite(z)?'★ أُضيف للمفضلة':'☆ حفظ بالمفضلة';favBtn.classList.toggle('active-tool',favorite(z));
+var bs=$('zg').querySelectorAll('button');for(var k=0;k<bs.length;k++)bs[k].className=(ok(D[k])?'ok ':'')+(k===S.i?'cur':'');week()
+}
+function step(){if(S.i>=N||advancing)return;var z=D[S.i],c=Math.min(z.target,Math.max(0,Number(S.c[z.id])||0));if(c>=z.target){go(S.i+1);return}c++;S.c[z.id]=c;save();if(navigator.vibrate){try{navigator.vibrate(c>=z.target?[15,35,15]:8)}catch(e){}}var r=$('ring');r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop');if(c>=z.target){advancing=true;$('doneStats').textContent='مكتمل: '+done()+' / '+N;$('pf').style.width=((done()/N)*100).toFixed(1)+'%';ring(100,true);$('cn').textContent=String(z.target);week();autoTimer=setTimeout(function(){advancing=false;go(S.i+1)},620)}else{ring((c/z.target)*100,true);$('cn').textContent=String(c)}}
+D.forEach(function(z,i){var b=document.createElement('button');b.type='button';b.textContent=String(i+1);b.setAttribute('aria-label',z.title);b.addEventListener('click',function(){go(i)});$('zg').appendChild(b)});
+$('ring').addEventListener('click',step);$('jumpRemaining').addEventListener('click',function(){var i=remaining();if(i>=0)go(i)});$('prev').addEventListener('click',function(){go(S.i-1)});$('next').addEventListener('click',function(){go(S.i+1)});$('again').addEventListener('click',function(){S={day:DAY,i:0,c:{}};save();go(0)});
+$('tools').addEventListener('click',async function(e){var b=e.target.closest('button[data-a]');if(!b||S.i>=N)return;var a=b.dataset.a,z=D[S.i];
+if(a==='favorite'){var ix=F.indexOf(z.id);if(ix>=0)F.splice(ix,1);else F.push(z.id);write(FAV,F);favorites();draw();notify(ix>=0?'أزيل من المفضلة':'حُفظ في أذكارك المفضلة')}
+else if(a==='zen'){zen=!zen;$('stage').classList.toggle('zen-mode',zen);b.classList.toggle('active-tool',zen);notify(zen?'وضع التركيز الهادئ مفعّل':'تم إظهار المصدر')}
+else if(a==='font+'||a==='font-'){fontScale=Math.max(.85,Math.min(1.35,Number((fontScale+(a==='font+'?.08:-.08)).toFixed(2))));$('main').style.setProperty('--font-scale',String(fontScale));write('zad_evening_font_v1',fontScale);notify('تم تحديث حجم الخط')}
+else if(a==='reset'){delete S.c[z.id];save();draw();notify('أُعيد عدّ الذكر الحالي')}
+else if(a==='copy'){var p=z.title+'\n\n'+z.text+'\n\nالمصدر: '+z.ref;try{if(typeof window.copyText==='function')await window.copyText(p);else if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(p);else throw Error();notify('تم نسخ الذكر ✓')}catch(err){notify('تعذّر النسخ في هذا المتصفح')}}
+else if(a==='speak'){if(typeof window.speak==='function')window.speak(z.text);else if('speechSynthesis'in window){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(z.text);u.lang='ar-SA';window.speechSynthesis.speak(u)}else notify('الاستماع غير مدعوم هنا')}
+else if(a==='share'){var p2=z.title+'\n'+z.text+'\nالمصدر: '+z.ref;if(typeof window.shareContent==='function')window.shareContent({title:z.title,text:p2,url:location.href.split('#')[0]});else if(navigator.share)navigator.share({title:z.title,text:p2,url:location.href.split('#')[0]}).catch(function(){});else{try{await navigator.clipboard.writeText(p2);notify('نُسخ الذكر لتتمكن من مشاركته')}catch(err){notify('المشاركة غير متاحة هنا')}}}
+});
 
-  /* ---------------- الواجهة ---------------- */
-  var list = $('azkarList');
-  var nodes = {};
-
-  function refreshItem(z) {
-    var n = nodes[z.id], c = counts[z.id] || 0, full = c >= z.target;
-    n.badge.textContent = arNum(c) + ' / ' + arNum(z.target);
-    n.badge.classList.toggle('full', full);
-    n.item.classList.toggle('done', full);
-    n.plus.disabled = full;
-    n.finish.hidden = z.target < 10 || full;
-  }
-  function refreshProgress() {
-    var done = AZKAR.filter(function (z) { return (counts[z.id] || 0) >= z.target; }).length;
-    var pct = Math.round(done / AZKAR.length * 100);
-    $('progressLabel').textContent = 'أتممتَ ' + arNum(done) + ' من ' + arNum(AZKAR.length);
-    $('progressPct').textContent = arNum(pct) + '٪';
-    $('progressFill').style.width = pct + '%';
-    $('progressBar').setAttribute('aria-valuenow', String(pct));
-    return done;
-  }
-  function plainText(z) {
-    return z.title + '\n\n' + z.text + '\n\n' + z.ref + '\n\n— أذكار المساء، زاد عبيدة\n' + location.origin + location.pathname + '#dhikr-' + z.id;
-  }
-  function copyText(str) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(str);
-    return new Promise(function (resolve, reject) {
-      var ta = document.createElement('textarea');
-      ta.value = str; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
-      ta.remove();
-    });
-  }
-  var speakingBtn = null;
-  function speak(text, btn) {
-    if (!('speechSynthesis' in window)) { toast('الاستماع غير مدعوم في هذا المتصفح'); return; }
-    var wasThis = speakingBtn === btn;
-    if (speechSynthesis.speaking || speechSynthesis.pending) {
-      speechSynthesis.cancel();
-      if (wasThis) { btn.textContent = '🔊 استماع'; speakingBtn = null; return; }
-    }
-    var u = new SpeechSynthesisUtterance(text.replace(/\n/g, ' '));
-    u.lang = 'ar-SA'; u.rate = 0.85;
-    var v = speechSynthesis.getVoices().filter(function (x) { return /^ar/i.test(x.lang); })[0];
-    if (v) u.voice = v;
-    u.onend = u.onerror = function () { btn.textContent = '🔊 استماع'; if (speakingBtn === btn) speakingBtn = null; };
-    btn.textContent = '⏹ إيقاف'; speakingBtn = btn;
-    speechSynthesis.speak(u);
-  }
-  function bump(z, by) {
-    var cur = counts[z.id] || 0;
-    if (cur >= z.target) return;
-    var next = Math.min(z.target, cur + by);
-    counts[z.id] = next; saveCounts();
-    if (navigator.vibrate) { try { navigator.vibrate(next >= z.target ? [30, 40, 30] : 12); } catch (e) {} }
-    refreshItem(z);
-    var done = refreshProgress();
-    if (next >= z.target) {
-      toast(done === AZKAR.length ? 'ما شاء الله، أتممتَ أذكار المساء 🌙 تقبّل الله منك' : 'اكتمل ✓');
-    }
-  }
-
-  AZKAR.forEach(function (z) {
-    var item = el('article', 'azkar-item'); item.id = 'dhikr-' + z.id;
-    item.appendChild(el('h3', '', z.title));
-    var text = el('div', 'azkar-text', z.text);
-    item.appendChild(text);
-    item.appendChild(el('div', 'azkar-ref', z.ref));
-
-    var actions = el('div', 'azkar-actions');
-    function btn(label, cls) { var b = el('button', 'action-btn' + (cls ? ' ' + cls : ''), label); b.type = 'button'; return b; }
-    var plus = btn('+ عدّ', 'count-main');
-    var badge = el('span', 'count-badge');
-    var finish = btn('✓ أتممتُه'); finish.hidden = true;
-    var reset = btn('إعادة');
-    var spacer = el('span', 'spacer');
-    var bCopy = btn('📋 نسخ'), bSpeak = btn('🔊 استماع'), bShare = btn('📤 مشاركة');
-    actions.append(plus, badge, finish, reset, spacer, bCopy, bSpeak, bShare);
-    item.appendChild(actions);
-    list.appendChild(item);
-    nodes[z.id] = { item: item, badge: badge, plus: plus, finish: finish };
-
-    plus.addEventListener('click', function () { bump(z, 1); });
-    finish.addEventListener('click', function () { bump(z, z.target); });
-    reset.addEventListener('click', function () { delete counts[z.id]; saveCounts(); refreshItem(z); refreshProgress(); });
-    bCopy.addEventListener('click', function () {
-      copyText(plainText(z)).then(function () { toast('تم النسخ ✓'); }, function () { toast('تعذّر النسخ'); });
-    });
-    bSpeak.addEventListener('click', function () { speak(z.text, bSpeak); });
-    bShare.addEventListener('click', function () {
-      var data = { title: z.title, text: z.title + '\n\n' + z.text, url: location.origin + location.pathname + '#dhikr-' + z.id };
-      if (navigator.share) navigator.share(data).catch(function () {});
-      else copyText(plainText(z)).then(function () { toast('تم نسخ الذكر والرابط ✓'); }, function () { toast('تعذّرت المشاركة'); });
-    });
-    refreshItem(z);
-  });
-  refreshProgress();
-
-  $('resetAll').addEventListener('click', function () {
-    if (!Object.keys(counts).length) { toast('لا توجد عدّادات لإعادتها'); return; }
-    if (!confirm('هل تريد إعادة جميع العدّادات إلى الصفر؟')) return;
-    counts = {}; saveCounts();
-    AZKAR.forEach(refreshItem); refreshProgress();
-    toast('أُعيدت العدّادات');
-  });
-
-  /* ---------------- حجم الخط ---------------- */
-  var size = parseFloat(store.get('zad_azkar_size')) || 1.3;
-  function applySize() {
-    size = Math.min(2.2, Math.max(1.0, size));
-    document.documentElement.style.setProperty('--azkar-size', size.toFixed(2) + 'rem');
-    store.set('zad_azkar_size', String(size));
-  }
-  applySize();
-  $('fontPlus').addEventListener('click', function () { size += 0.1; applySize(); });
-  $('fontMinus').addEventListener('click', function () { size -= 0.1; applySize(); });
-
-  /* ---------------- البحث (يتجاهل التشكيل والهمزات) ---------------- */
-  var search = $('azkarSearch'), timer;
-  function runSearch() {
-    var q = norm(search.value), shown = 0;
-    AZKAR.forEach(function (z) {
-      var ok = !q || z.key.indexOf(q) !== -1;
-      nodes[z.id].item.hidden = !ok;
-      if (ok) shown++;
-    });
-    var old = list.querySelector('.empty-state'); if (old) old.remove();
-    if (!shown) list.appendChild(el('div', 'empty-state', 'لا توجد نتائج مطابقة. جرّب كلمة أخرى.'));
-    $('resultCount').textContent = q ? 'النتائج: ' + arNum(shown) + ' من ' + arNum(AZKAR.length) : '';
-  }
-  search.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(runSearch, 150); });
-
-  /* ---------------- رابط مباشر لذكر معيّن ---------------- */
-  function goHash() {
-    var m = /^#(dhikr-e\d+)$/.exec(location.hash);
-    var target = m && document.getElementById(m[1]);
-    if (!target) return;
-    target.scrollIntoView({ block: 'center' });
-    target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
-  }
-  window.addEventListener('hashchange', goHash);
-  goHash();
-
-  /* ---------------- الوضع الليلي / القائمة / الأعلى ----------------
-     نستبدل الأزرار بنسخ نظيفة عند اكتمال التحميل لتفادي تكرار المستمعات
-     إن كان app.js يربطها أيضاً، وتُستخدم نفس مفاتيح الحفظ في بقية الصفحات. */
-  if (store.get('zad_theme') === 'dark') document.body.classList.add('dark');
-  function fresh(id) { var o = $(id); if (!o) return null; var c = o.cloneNode(true); o.replaceWith(c); return c; }
-  window.addEventListener('load', function () {
-    var theme = fresh('themeToggle'), meta = document.querySelector('meta[name="theme-color"]');
-    function paintTheme() {
-      var dark = document.body.classList.contains('dark');
-      theme.textContent = dark ? '☀️' : '🌙';
-      theme.setAttribute('aria-pressed', dark ? 'true' : 'false');
-      if (meta) meta.setAttribute('content', dark ? '#121212' : '#0d7a5f');
-    }
-    paintTheme();
-    theme.addEventListener('click', function () {
-      var dark = document.body.classList.toggle('dark');
-      store.set('zad_theme', dark ? 'dark' : 'light');
-      paintTheme();
-    });
-
-    var menu = fresh('mobileMenuBtn'), links = $('navLinks');
-    function closeMenu() { links.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = '☰'; }
-    menu.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = links.classList.toggle('open');
-      menu.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menu.textContent = open ? '✕' : '☰';
-    });
-    links.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
-    document.addEventListener('click', function (e) { if (!links.contains(e.target) && e.target !== menu) closeMenu(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
-
-    var top = fresh('backToTop');
-    top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    window.addEventListener('scroll', function () { top.classList.toggle('show', window.scrollY > 400); }, { passive: true });
-  });
+favorites();$('main').style.setProperty('--font-scale',String(fontScale));draw();
 })();
+
 </script>
 <script src="./assets/mobile-menu.js?v=20261201-2"></script>
 </body>

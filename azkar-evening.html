@@ -131,7 +131,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d7
 <h1>أذكار المساء</h1>
 <p>اجعل ختام يومك ذكرًا لله، واملأ مساءك طمأنينةً وذكرًا.</p>
 <div class="z-ayah">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ<small>سورة الرعد · الآية ٢٨</small></div>
-<nav class="ztabs" aria-label="أذكار المسلم"><a href="./azkar-morning.html">الصباح</a><a href="./azkar-evening.html">المساء</a><a href="./azkar-evening.html" class="on" aria-current="page">النوم</a></nav>
+<nav class="ztabs" aria-label="أذكار المسلم"><a href="./azkar-morning.html">الصباح</a><a href="./azkar-evening.html" class="on" aria-current="page">المساء</a><a href="./azkar-sleep.html">النوم</a></nav>
 </header>
 <div class="ztop-panel"><div class="zmeta-row"><b id="pt">الذكر 1 من 20</b><div class="zbadges"><span class="zbadge" id="doneStats">مكتمل: 0 / 20</span><span class="zbadge gold" id="streakBadge">مواظبة الأسبوع: 0/7</span></div></div><div class="zpb"><i id="pf"></i></div><div class="zsub-row"><div class="zweek-dots" id="weekDots" aria-label="سجل آخر سبع ليال"></div><button type="button" class="zjump-btn" id="jumpRemaining" hidden>أول ذكر متبقٍ ←</button></div></div>
 <section class="stage" id="stage" aria-live="polite"><h2 class="st" id="st"></h2><p class="sx" id="sx"></p><p class="sf" id="sf"></p><p class="ss" id="ss"></p><button class="ring" id="ring" type="button" aria-label="عدّ الذكر الحالي"><span class="core"><b id="cn">0</b><small id="ct">اضغط</small></span></button><button class="again" id="again" type="button" hidden>ابدأ من جديد</button></section>
@@ -230,7 +230,7 @@ var DAY=(function(){var d=new Date(Date.now()-3*3600*1000);return d.getFullYear(
 var KEY='zad_evening_counter_v1',HIST='zad_evening_hist_v1',FAV='zad_evening_favorites_v1';
 function read(k,f){try{var v=JSON.parse(localStorage.getItem(k));return v==null?f:v}catch(e){return f}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var S=read(KEY,null);if(!S||S.day!==DAY||typeof S.i!=='number'||!S.c||typeof S.c!=='object'){var legacy=read('zad_azkar_evening_v3',{}),migrated={};if(legacy&&legacy.date===DAY&&legacy.counts){D.forEach(function(z){var n=Number(legacy.counts[z.id])||0;if(n>0)migrated[z.id]=Math.min(z.target,n)});}S={day:DAY,i:0,c:migrated};}
+var S=read(KEY,null);if(!S||S.day!==DAY||typeof S.i!=='number'||!S.c||typeof S.c!=='object'){var legacy=read('zad_azkar_evening_v3',{}),migrated={};var ld=new Date(Date.now()-3*3600*1000),legacyDay=ld.getFullYear()+'-'+(ld.getMonth()+1)+'-'+ld.getDate();if(legacy&&legacy.date===legacyDay&&legacy.counts){D.forEach(function(z){var n=Number(legacy.counts[z.id])||0;if(n>0)migrated[z.id]=Math.min(z.target,n)});}S={day:DAY,i:0,c:migrated};}
 S.i=Math.max(0,Math.min(N,S.i));var H=read(HIST,{});if(!H||typeof H!=='object')H={};var F=read(FAV,[]);if(!Array.isArray(F))F=[];
 var zen=false,fontScale=Number(read('zad_evening_font_v1',1)),autoTimer=null,advancing=false;if(!(fontScale>=.85&&fontScale<=1.35))fontScale=1;
 function notify(msg){if(typeof window.showToast==='function'){window.showToast(msg);return}var t=$('toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}}

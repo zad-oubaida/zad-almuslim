@@ -241,6 +241,19 @@ body.zen .back{display:none}
 
 .toast{position:fixed;bottom:116px;left:50%;transform:translate(-50%,16px);background:var(--gold);color:#1a1405;padding:10px 22px;border-radius:99px;font:700 1rem Amiri,serif;opacity:0;pointer-events:none;transition:.3s;z-index:300;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* قائمة المشاركة — تستخدم ألوان الصفحة الحالية دون تغيير تصميمها */
+.share-menu{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:18px;background:#0009;backdrop-filter:blur(5px)}
+.share-menu.open{display:flex}
+.share-box{width:min(430px,100%);max-height:85vh;overflow:auto;background:var(--panel);color:var(--txt);border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);border-radius:18px;padding:18px;box-shadow:0 20px 60px #0008}
+.share-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.share-head h3{font:700 1.45rem Amiri,serif;color:var(--gold)}
+.share-close{width:34px;height:34px;border-radius:50%;background:var(--panel2);font-size:1.1rem}
+.share-desc{font-size:.82rem;color:var(--mut);margin-bottom:14px}
+.share-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.share-option{min-height:48px;padding:8px 5px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);font-size:.78rem;font-weight:700;transition:.2s}
+.share-option:hover{border-color:var(--gold);color:var(--gold)}
+.share-option:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:420px){.share-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ===== الهاتف ===== */
 @media(max-width:1180px){.app{grid-template-columns:230px minmax(0,1fr) 340px}.feat{grid-template-columns:1fr}}
@@ -424,6 +437,29 @@ body.zen .back{display:none}
     <audio id="qaAudio" preload="metadata" playsinline></audio>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="share-menu" id="shareMenu" aria-hidden="true">
+    <section class="share-box" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <div class="share-head"><h3 id="shareTitle">شارك التلاوة</h3><button class="share-close" id="shareClose" type="button" aria-label="إغلاق">✕</button></div>
+      <p class="share-desc">انشر رابط التلاوة أو شارك صفحة المكتبة مع من تحب.</p>
+      <div class="share-grid">
+        <button class="share-option" type="button" data-share-network="native">📲 التطبيقات المتاحة</button>
+        <button class="share-option" type="button" data-share-network="whatsapp">🟢 واتساب</button>
+        <button class="share-option" type="button" data-share-network="telegram">✈️ تيليغرام</button>
+        <button class="share-option" type="button" data-share-network="facebook">🔵 فيسبوك</button>
+        <button class="share-option" type="button" data-share-network="x">𝕏 منصة X</button>
+        <button class="share-option" type="button" data-share-network="threads">🧵 ثريدز</button>
+        <button class="share-option" type="button" data-share-network="reddit">👽 ريديت</button>
+        <button class="share-option" type="button" data-share-network="linkedin">💼 لينكدإن</button>
+        <button class="share-option" type="button" data-share-network="pinterest">📌 بنترست</button>
+        <button class="share-option" type="button" data-share-network="email">✉️ البريد الإلكتروني</button>
+        <button class="share-option" type="button" data-share-network="copy">🔗 نسخ الرابط</button>
+        <button class="share-option" type="button" data-share-network="instagram">📸 إنستغرام</button>
+        <button class="share-option" type="button" data-share-network="tiktok">🎵 تيك توك</button>
+        <button class="share-option" type="button" data-share-network="snapchat">👻 سناب شات</button>
+      </div>
+    </section>
+  </div>
 </div>
 
 <script>
@@ -1002,12 +1038,64 @@ body.zen .back{display:none}
     audio.playbackRate = sp; e.currentTarget.textContent = sp + 'x'; e.currentTarget.classList.toggle('on', sp !== 1); toast(`سرعة التلاوة: ${sp}x`);
   });
   $('qaDown').addEventListener('click', e => { if (!cur) { e.preventDefault(); toast('اختر سورة أولاً للتحميل'); } else toast('جارٍ تحميل الملف الصوتي...'); });
-  $('qaShare').addEventListener('click', async () => {
+  const shareMenu = $('shareMenu');
+  function shareDetails() {
     const title = $('qaNowTitle').textContent, sub = $('qaNowSub').textContent;
-    const text = cur ? `استمع إلى ${title} بصوت ${sub} عبر زاد عبيدة:\n${location.href}` : `المكتبة القرآنية — زاد عبيدة:\n${location.href}`;
-    if (navigator.share) { try { await navigator.share({ title: 'زاد عبيدة', text, url: location.href }); return; } catch (e) {} }
-    try { await navigator.clipboard.writeText(text); toast('تم نسخ رابط التلاوة للمشاركة'); } catch (e) {}
+    const url = location.href.split('#')[0];
+    const text = cur ? `استمع إلى ${title} بصوت ${sub} عبر زاد عبيدة` : 'المكتبة القرآنية — زاد عبيدة';
+    return { title: cur ? title + ' — زاد عبيدة' : 'المكتبة القرآنية — زاد عبيدة', text, url, full: text + ':\\n' + url };
+  }
+  function openShareMenu() { shareMenu.classList.add('open'); shareMenu.setAttribute('aria-hidden','false'); $('shareClose').focus(); }
+  function closeShareMenu() { shareMenu.classList.remove('open'); shareMenu.setAttribute('aria-hidden','true'); $('qaShare').focus(); }
+  async function copyShareText() {
+    const d = shareDetails();
+    try { await navigator.clipboard.writeText(d.full); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = d.full; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (x) { toast('تعذّر النسخ؛ انسخ الرابط من شريط العنوان'); ta.remove(); return; }
+      ta.remove();
+    }
+    toast('تم نسخ رابط المشاركة');
+  }
+  $('qaShare').addEventListener('click', openShareMenu);
+  $('shareClose').addEventListener('click', closeShareMenu);
+  shareMenu.addEventListener('click', e => { if (e.target === shareMenu) closeShareMenu(); });
+  shareMenu.querySelector('.share-grid').addEventListener('click', async e => {
+    const b = e.target.closest('[data-share-network]'); if (!b) return;
+    const d = shareDetails(), u = encodeURIComponent(d.url), t = encodeURIComponent(d.text);
+    const targets = {
+      whatsapp: `https://wa.me/?text=${encodeURIComponent(d.full)}`,
+      telegram: `https://t.me/share/url?url=${u}&text=${t}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+      x: `https://twitter.com/intent/tweet?text=${t}&url=${u}`,
+      threads: `https://www.threads.net/intent/post?text=${encodeURIComponent(d.full)}`,
+      reddit: `https://www.reddit.com/submit?url=${u}&title=${encodeURIComponent(d.title)}`,
+      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+      pinterest: `https://pinterest.com/pin/create/button/?url=${u}&description=${t}`,
+      email: `mailto:?subject=${encodeURIComponent(d.title)}&body=${encodeURIComponent(d.full)}`
+    };
+    const network = b.dataset.shareNetwork;
+    if (network === 'copy') { await copyShareText(); closeShareMenu(); return; }
+    if (network === 'native') {
+      if (navigator.share) {
+        try { await navigator.share({ title:d.title, text:d.text, url:d.url }); closeShareMenu(); }
+        catch (err) { if (err && err.name !== 'AbortError') toast('تعذّرت المشاركة من قائمة الجهاز'); }
+      } else toast('قائمة المشاركة الأصلية غير مدعومة في هذا المتصفح');
+      return;
+    }
+    if (network === 'instagram' || network === 'tiktok' || network === 'snapchat') {
+      await copyShareText();
+      toast('افتح التطبيق ثم الصق الرابط في منشورك أو رسالتك');
+      closeShareMenu(); return;
+    }
+    if (targets[network]) {
+      if (network === 'email') location.href = targets[network];
+      else window.open(targets[network], '_blank', 'noopener,noreferrer,width=680,height=620');
+      closeShareMenu();
+    }
   });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && shareMenu.classList.contains('open')) closeShareMenu(); });
   $('qaZen').addEventListener('click', e => {
     const on = document.body.classList.toggle('zen'); e.currentTarget.classList.toggle('on', on);
     toast(on ? 'تم تفعيل وضع الخشوع والتركيز' : 'تم الخروج من وضع التركيز');

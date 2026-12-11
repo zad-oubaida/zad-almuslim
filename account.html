@@ -1,132 +1,400 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d7a5f">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071410">
 <meta name="robots" content="noindex,nofollow">
-<title>حسابي | زاد عبيدة</title>
+<title>حسابي — زاد عبيدة</title>
+<link rel="icon" type="image/png" href="./logo-zad-almuslim.webp.png">
+<link rel="apple-touch-icon" href="./logo-zad-almuslim.webp.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('zad_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 <style>
-:root{color-scheme:light;--bg:#f4f8f5;--card:#fff;--ink:#18352c;--muted:#64766f;--green:#0d7a5f;--green2:#0b634d;--gold:#c69a45;--line:#dce8e1;--soft:#eaf4ee;--shadow:0 18px 55px rgba(13,75,55,.10)}
-[data-theme=dark]{color-scheme:dark;--bg:#101b17;--card:#192720;--ink:#edf7f0;--muted:#a9b9b0;--green:#42b58e;--green2:#2b9c78;--gold:#d7b36a;--line:#30463b;--soft:#21372d;--shadow:0 18px 55px rgba(0,0,0,.24)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Arial,sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}.top{height:76px;border-bottom:1px solid var(--line);background:var(--card)}.topin{max-width:1100px;height:100%;padding:0 20px;margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{font-family:Amiri,serif;font-size:27px;font-weight:700;color:var(--green)}.toplinks{display:flex;gap:18px;align-items:center}.toplinks a{font-weight:700}.toplinks a:hover{color:var(--green)}.theme{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:9px 12px;cursor:pointer}
-main{max-width:1050px;margin:44px auto;padding:0 18px 60px}.intro{text-align:center;margin-bottom:25px}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:.4px}.intro h1{font-family:Amiri,serif;font-size:42px;margin:8px 0;color:var(--green)}.intro p{color:var(--muted);margin:0;line-height:1.8}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}.panel h2{font-size:23px;margin:0 0 8px}.desc{color:var(--muted);line-height:1.8;margin:0 0 20px}.field{display:block;margin:14px 0 6px;font-weight:700}.input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;outline:none}.input:focus{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 15%,transparent)}.btn{border:0;border-radius:12px;padding:12px 18px;background:var(--green);color:white;font:700 16px Tajawal;cursor:pointer}.btn:hover{background:var(--green2)}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:var(--soft);color:var(--green);border:1px solid var(--line)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.status{min-height:28px;margin:16px 0 0;color:var(--muted);line-height:1.7}.status.error{color:#c34d42}.status.ok{color:var(--green)}.hidden{display:none!important}.note{margin-top:22px;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--muted);line-height:1.8}.profile{display:flex;align-items:center;gap:14px;padding:15px;background:var(--soft);border-radius:14px;margin:18px 0}.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:22px}.profile strong{display:block}.profile small{color:var(--muted);word-break:break-word}
-@media(max-width:760px){main{margin:28px auto}.layout{grid-template-columns:1fr}.intro h1{font-size:35px}.panel{padding:21px}.toplinks{gap:10px}.toplinks a{font-size:14px}}
+:root{
+  --bg:#071410;--card:#0d1f19;--card2:#132c24;--line:#1f3f33;--text:#eaf4f0;--muted:#9cb8ac;
+  --primary:#1f9174;--mint:#9be8c9;--gold:#e3ad3f;--gold2:#f6dc9b;--gold-soft:rgba(227,173,63,.14);
+  --ok:#34c785;--ok-soft:rgba(52,199,133,.12);--bad:#f0605d;--bad-soft:rgba(240,96,93,.12);
+  --shadow:0 14px 34px rgba(0,0,0,.4);--pat:.07;--r:18px;
+}
+[data-theme="light"]{
+  --bg:#f5f8f4;--card:#fff;--card2:#edf5ef;--line:#d8e5dc;--text:#14241d;--muted:#55695f;
+  --primary:#0d7a5f;--mint:#0b6952;--gold:#a97612;--gold2:#7a5410;--gold-soft:rgba(169,118,18,.1);
+  --ok:#138a55;--ok-soft:rgba(19,138,85,.09);--bad:#c93c3c;--bad-soft:rgba(201,60,60,.08);
+  --shadow:0 10px 26px rgba(13,60,45,.1);--pat:.12;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.9;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+button{border:0;cursor:pointer;background:none;color:inherit}
+.wrap{width:min(1080px,92%);margin-inline:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.hidden{display:none!important}
+
+/* الشريط العلوي */
+.navbar{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid color-mix(in srgb,var(--gold) 55%,var(--line))}
+.brand span{color:var(--mint);font-family:'Amiri',serif;font-size:1.38rem;font-weight:700}
+.nav-tools{display:flex;gap:8px;align-items:center}
+.nav-tools a{padding:6px 12px;border-radius:10px;font-size:.88rem;font-weight:600}
+.nav-tools a:hover{background:var(--card2);color:var(--mint)}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);font-size:1.1rem;transition:border-color .2s,background .2s}
+.icon-btn:hover{border-color:var(--gold);background:var(--card2)}
+
+/* الخلفية والزخرفة */
+.stage{position:relative;isolation:isolate;flex:1;padding:44px 0 56px;--mx:50%;--my:30%;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--primary) 20%,transparent),transparent 60%)}
+.pat,.pat-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke-width='1'%3E%3Cpath d='M45 5 55 25 75 15 65 35 85 45 65 55 75 75 55 65 45 85 35 65 15 75 25 55 5 45 25 35 15 15 35 25Z' stroke='%23e3ad3f'/%3E%3Ccircle cx='45' cy='45' r='7' stroke='%233fbf98'/%3E%3C/svg%3E");background-size:90px}
+.pat{opacity:var(--pat);-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 15%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 25%,#000 15%,transparent 70%)}
+.pat-glow{opacity:.85;filter:brightness(1.6);-webkit-mask-image:radial-gradient(circle 170px at var(--mx) var(--my),#000,transparent);mask-image:radial-gradient(circle 170px at var(--mx) var(--my),#000,transparent)}
+[data-theme="light"] .pat-glow{filter:none}
+
+.intro{text-align:center;margin-bottom:24px}
+.seal{width:64px;height:64px;margin:0 auto 6px;color:var(--gold)}
+.seal path,.seal circle{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2s .2s cubic-bezier(.5,0,.2,1) forwards}
+.seal .m{stroke:var(--mint);animation-delay:.8s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.eyebrow{color:var(--gold);font-weight:700;font-size:.9rem}
+.intro h1{font-family:'Amiri',serif;font-size:clamp(2.1rem,6vw,3rem);line-height:1.4;color:var(--mint)}
+.intro p{color:var(--muted);max-width:520px;margin:4px auto 0}
+
+/* البطاقة */
+.auth{width:min(460px,100%);margin:0 auto;background:var(--card);border:1px solid color-mix(in srgb,var(--gold) 28%,var(--line));border-radius:24px;box-shadow:var(--shadow);overflow:hidden;position:relative;animation:rise .5s cubic-bezier(.2,.7,.2,1)}
+.auth::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--primary),var(--gold),var(--primary))}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:20px 20px 0;padding:4px;background:var(--card2);border:1px solid var(--line);border-radius:14px}
+.tabs button{position:relative;z-index:1;min-height:42px;border-radius:10px;font-weight:700;font-size:.95rem;color:var(--muted);transition:color .25s}
+.tabs button[aria-selected="true"]{color:#1a1405}
+.tabs .pill{position:absolute;top:4px;bottom:4px;right:4px;width:calc(50% - 4px);border-radius:10px;background:linear-gradient(135deg,var(--gold2),var(--gold));transition:transform .3s cubic-bezier(.3,.7,.2,1)}
+.tabs[data-active="register"] .pill{transform:translateX(-100%)}
+.panel{padding:22px 24px 26px}
+.panel[hidden]{display:none}
+.panel h2{font-family:'Amiri',serif;font-size:1.55rem;color:var(--mint);line-height:1.5}
+.desc{color:var(--muted);font-size:.9rem;line-height:1.85;margin-bottom:6px}
+.field{display:block;margin:14px 0 6px;font-weight:700;font-size:.88rem}
+.input-wrap{position:relative}
+.input{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--card2);color:var(--text);font-size:1rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.input[type="email"]{direction:ltr;text-align:right}
+.input::placeholder{color:var(--muted);opacity:.7}
+.input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.input-wrap .input{padding-inline-end:52px}
+.eye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:10px;color:var(--muted);font-size:1.05rem}
+.eye:hover{color:var(--gold);background:var(--gold-soft)}
+.hint{font-size:.78rem;color:var(--muted);margin-top:6px;min-height:1.3em}
+.hint.warn{color:var(--gold)}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
+.meter i{height:5px;border-radius:9px;background:var(--line);transition:background .3s}
+.meter[data-s="1"] i:nth-child(-n+1){background:var(--bad)}
+.meter[data-s="2"] i:nth-child(-n+2){background:var(--gold)}
+.meter[data-s="3"] i:nth-child(-n+3){background:var(--primary)}
+.meter[data-s="4"] i{background:var(--ok)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:11px 20px;border-radius:13px;font-weight:800;font-size:1rem;background:var(--primary);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--primary) 30%,transparent);transition:transform .2s,filter .2s}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.block{width:100%;margin-top:20px}
+.btn.secondary{background:var(--card2);color:var(--gold);border:1px solid var(--gold);box-shadow:none}
+.btn .spin{width:18px;height:18px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.status{margin-top:14px;font-size:.9rem;line-height:1.8;border-radius:12px}
+.status:empty{display:none}
+.status.ok,.status.error{padding:10px 14px;border-inline-start:3px solid}
+.status.ok{color:var(--ok);background:var(--ok-soft);border-color:var(--ok)}
+.status.error{color:var(--bad);background:var(--bad-soft);border-color:var(--bad)}
+.switch{margin-top:16px;text-align:center;font-size:.88rem;color:var(--muted)}
+.switch button{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.verify{margin-top:16px;padding:16px;border-radius:14px;background:var(--gold-soft);border:1px dashed color-mix(in srgb,var(--gold) 50%,transparent);text-align:center}
+.verify .icon{font-size:2rem;line-height:1.2}
+.verify p{color:var(--text);font-size:.9rem}
+
+/* بعد تسجيل الدخول */
+.profile{display:flex;align-items:center;gap:14px;padding:16px;margin:16px 0;background:var(--card2);border:1px solid var(--line);border-radius:16px}
+.avatar{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;font:700 1.5rem Amiri,serif}
+.profile strong{display:block;color:var(--mint)}
+.profile small{color:var(--muted);word-break:break-all;direction:ltr;display:block;text-align:right}
+.perks{display:grid;gap:8px;margin:4px 0 6px}
+.perks li{list-style:none;display:flex;gap:10px;align-items:center;font-size:.9rem;color:var(--muted)}
+.perks li::before{content:"✓";color:var(--ok);font-weight:900}
+.account-actions .btn{flex:1 1 180px}
+
+.note{width:min(460px,100%);margin:18px auto 0;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-inline-start:3px solid var(--gold);color:var(--muted);font-size:.85rem;line-height:1.85}
+.note b{color:var(--gold)}
+footer{border-top:1px solid var(--line);background:var(--card);padding:18px 0 calc(18px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.85rem;text-align:center}
+footer a:hover{color:var(--mint)}
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,20px);background:var(--gold);color:#1a1405;padding:10px 20px;border-radius:12px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:400}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:560px){
+  .stage{padding:26px 0 40px}
+  .wrap{width:94%}
+  .nav-tools .home-link{display:none}
+  .seal{width:54px;height:54px}
+  .tabs{margin:16px 14px 0}
+  .panel{padding:18px 16px 22px}
+  .auth{border-radius:20px}
+  .input{font-size:16px} /* يمنع التكبير التلقائي في iOS */
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.seal path,.seal circle{stroke-dashoffset:0}.pat-glow{display:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="topin"><a class="brand" href="./index.html">زاد عبيدة</a><nav class="toplinks"><a href="./index.html">الرئيسية</a><a href="./wird.html">الورد اليومي</a><button class="theme" id="themeBtn" type="button" aria-label="تبديل الوضع">◐</button></nav></div></header>
-<main>
-<section class="intro"><div class="eyebrow">حسابك في زاد عبيدة</div><h1>مرحبًا بك</h1><p>أنشئ حسابًا اختياريًا لحفظ تقدم وردك ومزامنته بين أجهزتك.</p></section>
-<div class="layout">
-<section class="panel" id="registerPanel">
-<h2>إنشاء حساب جديد</h2><p class="desc">أدخل بريدك الإلكتروني وكلمة مرور. سنرسل إليك رابطًا لتأكيد البريد الإلكتروني؛ افتح الرابط للعودة إلى هذه الصفحة وتفعيل حسابك.</p>
-<form id="registerForm">
-<label class="field" for="regEmail">البريد الإلكتروني</label><input class="input" id="regEmail" type="email" autocomplete="email" maxlength="254" required>
-<label class="field" for="regPassword">كلمة المرور</label><input class="input" id="regPassword" type="password" autocomplete="new-password" minlength="8" required>
-<div class="actions"><button class="btn" id="registerBtn" type="submit">إنشاء الحساب وإرسال رابط التأكيد</button></div>
-</form>
-<div id="verifyBox" class="hidden">
-<p class="desc" style="margin:12px 0 0">تم إرسال رابط التحقق إلى بريدك الإلكتروني. افتح الرسالة واضغط على الرابط لتفعيل حسابك.</p>
-<div class="actions"><button class="btn secondary" id="resendBtn" type="button">إعادة إرسال رابط التحقق</button></div>
+<nav class="navbar" aria-label="التنقل">
+  <div class="wrap nav-inner">
+    <a href="./index.html" class="brand" aria-label="زاد عبيدة"><img src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة" width="40" height="40"><span>زاد عبيدة</span></a>
+    <div class="nav-tools">
+      <a class="home-link" href="./index.html">الرئيسية</a>
+      <a href="./wird.html">الورد اليومي</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">☀️</button>
+    </div>
+  </div>
+</nav>
+
+<div class="stage" id="stage">
+  <div class="pat" aria-hidden="true"></div><div class="pat-glow" aria-hidden="true"></div>
+  <main class="wrap">
+    <section class="intro">
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+        <path pathLength="1" d="M50 6 61 24 82 18 76 39 94 50 76 61 82 82 61 76 50 94 39 76 18 82 24 61 6 50 24 39 18 18 39 24Z"/>
+        <circle class="m" pathLength="1" cx="50" cy="42" r="10"/>
+        <path class="m" pathLength="1" d="M32 70c3-10 10-15 18-15s15 5 18 15"/>
+      </svg>
+      <div class="eyebrow">حسابك في زاد عبيدة</div>
+      <h1 id="introTitle">مرحبًا بك</h1>
+      <p id="introText">أنشئ حسابًا اختياريًا لحفظ تقدم وردك ومزامنته بين أجهزتك.</p>
+    </section>
+
+    <div class="auth" id="authCard">
+      <div class="tabs" role="tablist" id="tabs" data-active="login">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" role="tab" id="tabLogin" aria-controls="loginPanel" aria-selected="true">تسجيل الدخول</button>
+        <button type="button" role="tab" id="tabRegister" aria-controls="registerPanel" aria-selected="false" tabindex="-1">حساب جديد</button>
+      </div>
+
+      <section class="panel" id="loginPanel" role="tabpanel" aria-labelledby="tabLogin">
+        <h2>أهلًا بعودتك</h2>
+        <p class="desc">أدخل بياناتك لمتابعة وردك من حيث توقفت.</p>
+        <form id="loginForm" novalidate>
+          <label class="field" for="loginEmail">البريد الإلكتروني</label>
+          <input class="input" id="loginEmail" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required>
+          <label class="field" for="loginPassword">كلمة المرور</label>
+          <div class="input-wrap">
+            <input class="input pw" id="loginPassword" type="password" autocomplete="current-password" required>
+            <button class="eye" type="button" aria-label="إظهار كلمة المرور" data-for="loginPassword">👁</button>
+          </div>
+          <div class="hint" id="loginCaps"></div>
+          <button class="btn block" id="loginBtn" type="submit">تسجيل الدخول</button>
+        </form>
+        <p class="status" id="loginStatus" role="status" aria-live="polite"></p>
+        <p class="switch">ليس لديك حساب؟ <button type="button" data-go="register">أنشئ حسابًا</button></p>
+      </section>
+
+      <section class="panel" id="registerPanel" role="tabpanel" aria-labelledby="tabRegister" hidden>
+        <h2>إنشاء حساب جديد</h2>
+        <p class="desc">سنرسل إليك رابطًا لتأكيد البريد؛ افتحه لتفعيل حسابك والعودة إلى هنا.</p>
+        <form id="registerForm" novalidate>
+          <label class="field" for="regEmail">البريد الإلكتروني</label>
+          <input class="input" id="regEmail" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required>
+          <label class="field" for="regPassword">كلمة المرور</label>
+          <div class="input-wrap">
+            <input class="input pw" id="regPassword" type="password" autocomplete="new-password" minlength="8" required aria-describedby="pwHint">
+            <button class="eye" type="button" aria-label="إظهار كلمة المرور" data-for="regPassword">👁</button>
+          </div>
+          <div class="meter" id="pwMeter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="hint" id="pwHint">8 أحرف على الأقل، ويُفضَّل مزج أرقام وحروف ورموز.</div>
+          <button class="btn block" id="registerBtn" type="submit">إنشاء الحساب وإرسال رابط التأكيد</button>
+        </form>
+        <div id="verifyBox" class="verify hidden">
+          <div class="icon" aria-hidden="true">✉️</div>
+          <p>تم إرسال رابط التحقق إلى بريدك الإلكتروني. افتح الرسالة واضغط على الرابط لتفعيل حسابك.</p>
+          <div class="actions" style="justify-content:center"><button class="btn secondary" id="resendBtn" type="button">إعادة إرسال رابط التحقق</button></div>
+        </div>
+        <p class="status" id="registerStatus" role="status" aria-live="polite"></p>
+        <p class="switch">لديك حساب بالفعل؟ <button type="button" data-go="login">سجّل الدخول</button></p>
+      </section>
+    </div>
+
+    <section class="auth hidden" id="accountPanel">
+      <div class="panel">
+        <h2>حسابك</h2>
+        <div class="profile"><div class="avatar" id="avatar">✓</div><div><strong>تم تسجيل الدخول</strong><small id="profileEmail"></small></div></div>
+        <ul class="perks"><li>تقدّم وردك محفوظ في حسابك</li><li>مزامنة تلقائية بين أجهزتك</li></ul>
+        <div class="actions account-actions"><a class="btn" href="./wird.html">الانتقال إلى الورد اليومي ←</a><button class="btn secondary" id="logoutBtn" type="button">تسجيل الخروج</button></div>
+        <p class="status" id="accountStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <div class="note"><b>الحساب اختياري.</b> يمكنك استعمال الموقع والورد دون تسجيل، وسيبقى تقدمك المحلي على جهازك. لا تشارك كلمة مرورك أو رمز التحقق مع أي شخص.</div>
+  </main>
 </div>
-<p class="status" id="registerStatus" role="status" aria-live="polite"></p>
-</section>
-<section class="panel" id="loginPanel">
-<h2>تسجيل الدخول</h2><p class="desc">إذا كان لديك حساب بالفعل، أدخل بياناتك للمتابعة.</p>
-<form id="loginForm">
-<label class="field" for="loginEmail">البريد الإلكتروني</label><input class="input" id="loginEmail" type="email" autocomplete="email" maxlength="254" required>
-<label class="field" for="loginPassword">كلمة المرور</label><input class="input" id="loginPassword" type="password" autocomplete="current-password" required>
-<div class="actions"><button class="btn" id="loginBtn" type="submit">تسجيل الدخول</button></div>
-</form>
-<p class="status" id="loginStatus" role="status" aria-live="polite"></p>
-</section>
-</div>
-<section class="panel hidden" id="accountPanel" style="margin-top:20px">
-<h2>حسابك</h2><div class="profile"><div class="avatar">✓</div><div><strong>تم تسجيل الدخول</strong><small id="profileEmail"></small></div></div>
-<p class="desc">حسابك جاهز. يمكنك العودة إلى الورد اليومي لمزامنة تقدمك.</p><div class="actions"><a class="btn" href="./wird.html">الانتقال إلى الورد اليومي</a><button class="btn secondary" id="logoutBtn" type="button">تسجيل الخروج</button></div><p class="status" id="accountStatus" role="status" aria-live="polite"></p>
-</section>
-<div class="note">الحساب اختياري. يمكنك استعمال الموقع والورد دون تسجيل، وسيبقى تقدمك المحلي على جهازك. لا تشارك كلمة مرورك أو رمز التحقق مع أي شخص.</div>
-</main>
+
+<footer><div class="wrap">© <span id="year">2026</span> زاد عبيدة · <a href="./privacy.html">سياسة الخصوصية</a></div></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
+const root=document.documentElement;
+$('year').textContent=new Date().getFullYear();
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2300)}
+
+/* ترجمة رسائل الخطأ الشائعة */
+const AR={
+ 'Invalid login credentials':'البريد أو كلمة المرور غير صحيحة.',
+ 'Email not confirmed':'لم يتم تأكيد بريدك بعد. افتح رابط التحقق في رسالتك.',
+ 'User already registered':'هذا البريد مسجّل مسبقًا. جرّب تسجيل الدخول.',
+ 'Password should be at least':'كلمة المرور قصيرة جدًا.',
+ 'Unable to validate email address':'صيغة البريد الإلكتروني غير صحيحة.',
+ 'For security purposes':'لأسباب أمنية، انتظر قليلًا ثم حاول مجددًا.',
+ 'rate limit':'طلبات كثيرة في وقت قصير. انتظر دقيقة ثم حاول.',
+ 'Failed to fetch':'تعذّر الاتصال بالخادم. تحقق من الإنترنت.',
+ 'expired':'انتهت صلاحية الرابط. اطلب رابطًا جديدًا.'
+};
+const tr=(m,f)=>{m=m||'';for(const k in AR)if(m.toLowerCase().includes(k.toLowerCase()))return AR[k];return m||f};
 const status=(id,msg,type='')=>{$(id).textContent=msg;$(id).className='status '+type};
+const setBusy=(id,busy,label)=>{const el=$(id);el.disabled=busy;if(busy){el.dataset.label=label||el.textContent;el.innerHTML='<span class="spin" aria-hidden="true"></span> جارٍ التنفيذ…'}else el.textContent=label||el.dataset.label||el.textContent};
+
+/* الوضع الليلي */
+const meta=document.querySelector('meta[name="theme-color"]');
+function paint(){const light=root.getAttribute('data-theme')==='light';$('themeBtn').textContent=light?'🌙':'☀️';if(meta)meta.content=light?'#f5f8f4':'#071410'}
+paint();
+$('themeBtn').addEventListener('click',()=>{const n=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',n);try{localStorage.setItem('zad_theme',n)}catch(e){}paint()});
+
+/* التبويبات */
+function go(tab,focus){
+ const reg=tab==='register';
+ $('tabs').dataset.active=tab;
+ $('tabLogin').setAttribute('aria-selected',!reg);$('tabRegister').setAttribute('aria-selected',reg);
+ $('tabLogin').tabIndex=reg?-1:0;$('tabRegister').tabIndex=reg?0:-1;
+ $('loginPanel').hidden=reg;$('registerPanel').hidden=!reg;
+ if(focus!==false)setTimeout(()=>(reg?$('regEmail'):$('loginEmail')).focus({preventScroll:true}),50);
+ try{history.replaceState(null,'',reg?'#register':location.pathname+location.search)}catch(e){}
+}
+$('tabLogin').addEventListener('click',()=>go('login'));
+$('tabRegister').addEventListener('click',()=>go('register'));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+$('tabs').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const reg=$('tabs').dataset.active!=='register';go(reg?'register':'login');(reg?$('tabRegister'):$('tabLogin')).focus()}});
+if(location.hash==='#register')go('register',false);
+
+/* إظهار كلمة المرور + تنبيه Caps Lock + قوة كلمة المرور */
+document.querySelectorAll('.eye').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.for),show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'🙈':'👁';b.setAttribute('aria-label',show?'إخفاء كلمة المرور':'إظهار كلمة المرور')}));
+$('loginPassword').addEventListener('keyup',e=>{const on=e.getModifierState&&e.getModifierState('CapsLock');$('loginCaps').textContent=on?'⚠ مفتاح الأحرف الكبيرة (Caps Lock) مفعّل':'';$('loginCaps').className='hint'+(on?' warn':'')});
+$('regPassword').addEventListener('input',e=>{
+ const v=e.target.value;let s=0;
+ if(v.length>=8)s++;if(v.length>=12)s++;if(/[0-9]/.test(v)&&/[^\W\d_]/u.test(v))s++;if(/[^\w\s]/.test(v))s++;
+ if(v&&v.length<8)s=1;
+ $('pwMeter').dataset.s=v?Math.max(1,s):0;
+ $('pwHint').textContent=!v?'8 أحرف على الأقل، ويُفضَّل مزج أرقام وحروف ورموز.':['','ضعيفة — أضف أحرفًا أكثر','مقبولة','جيدة','قوية جدًا ✓'][Math.max(1,s)];
+});
+
+/* ---- منطق الحساب (Supabase) ---- */
 const client=window.supabase&&window.supabase.createClient('https://yhxreubqxnvqppmqhozf.supabase.co','sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let pendingEmail='';
-try{pendingEmail=sessionStorage.getItem('zad_pending_signup_email')||'';if(pendingEmail)$('regEmail').value=pendingEmail}catch(e){}
+try{pendingEmail=sessionStorage.getItem('zad_pending_signup_email')||'';if(pendingEmail){$('regEmail').value=pendingEmail;go('register',false)}}catch(e){}
 function rememberPendingEmail(email){pendingEmail=email;try{sessionStorage.setItem('zad_pending_signup_email',email)}catch(e){}}
 function clearPendingEmail(){pendingEmail='';try{sessionStorage.removeItem('zad_pending_signup_email')}catch(e){}}
-const setBusy=(id,busy,label)=>{const el=$(id);el.disabled=busy;if(label)el.textContent=busy?'جارٍ التنفيذ...':label};
 const confirmationUrl=()=>new URL('./account.html',window.location.href).href;
+const validEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+
+function showAccount(user){
+ $('authCard').classList.add('hidden');$('accountPanel').classList.remove('hidden');
+ const email=user.email||'';$('profileEmail').textContent=email||'حسابك';
+ $('avatar').textContent=email?email[0].toUpperCase():'✓';
+ $('introTitle').textContent='أهلًا بك';$('introText').textContent='حسابك جاهز، وتقدّم وردك يُزامَن بين أجهزتك.';
+}
+function showAuth(){
+ $('accountPanel').classList.add('hidden');$('authCard').classList.remove('hidden');
+ $('introTitle').textContent='مرحبًا بك';$('introText').textContent='أنشئ حسابًا اختياريًا لحفظ تقدم وردك ومزامنته بين أجهزتك.';
+}
+
 async function handleEmailCallback(){
  const params=new URLSearchParams(window.location.search);
  const hashParams=new URLSearchParams(window.location.hash.replace(/^#/,''));
  const errorText=params.get('error_description')||params.get('error')||hashParams.get('error_description')||hashParams.get('error');
- if(errorText){status('registerStatus','تعذر تأكيد البريد: '+errorText,'error');return}
+ if(errorText){go('register',false);status('registerStatus','تعذر تأكيد البريد: '+tr(errorText,errorText),'error');return}
  const tokenHash=params.get('token_hash');
  const type=params.get('type')||hashParams.get('type');
  if(tokenHash&&type==='signup'){
-  status('registerStatus','جارٍ تأكيد بريدك الإلكتروني...');
+  go('register',false);status('registerStatus','جارٍ تأكيد بريدك الإلكتروني…');
   try{
    const {data,error}=await client.auth.verifyOtp({token_hash:tokenHash,type:'signup'});
    if(error)throw error;
-   if(data.user){clearPendingEmail();showAccount(data.user);status('accountStatus','تم التحقق من حسابك بنجاح! يمكنك الآن تسجيل الدخول والانتقال إلى الورد اليومي.','ok');window.history.replaceState({},document.title,window.location.pathname)}
-  }catch(err){status('registerStatus',err.message||'تعذر تأكيد الرابط. قد يكون منتهي الصلاحية أو مستخدمًا من قبل.','error')}
+   if(data.user){clearPendingEmail();showAccount(data.user);status('accountStatus','تم التحقق من حسابك بنجاح! يمكنك الآن الانتقال إلى الورد اليومي.','ok');window.history.replaceState({},document.title,window.location.pathname)}
+  }catch(err){status('registerStatus',tr(err.message,'تعذر تأكيد الرابط. قد يكون منتهي الصلاحية أو مستخدمًا من قبل.'),'error')}
  }
 }
-$('themeBtn').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('zad_theme',dark?'dark':'light')}catch(e){}});
-try{if(localStorage.getItem('zad_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
+
 if(!client){status('registerStatus','تعذر تحميل خدمة الحسابات. تحقق من اتصال الإنترنت.','error');status('loginStatus','خدمة الحسابات غير متاحة الآن.','error');return}
-function showAccount(user){$('registerPanel').classList.add('hidden');$('loginPanel').classList.add('hidden');$('accountPanel').classList.remove('hidden');$('profileEmail').textContent=user.email||'حسابك'}
+
 $('registerForm').addEventListener('submit',async e=>{
  e.preventDefault();const email=$('regEmail').value.trim().toLowerCase(),password=$('regPassword').value;
- if(password.length<8){status('registerStatus','كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.','error');return}
+ if(!validEmail(email)){status('registerStatus','أدخل بريدًا إلكترونيًا صحيحًا.','error');$('regEmail').focus();return}
+ if(password.length<8){status('registerStatus','كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.','error');$('regPassword').focus();return}
  rememberPendingEmail(email);setBusy('registerBtn',true);
  try{
   const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:confirmationUrl()}});
   if(error)throw error;
   if(data.session&&data.user){clearPendingEmail();showAccount(data.user);status('accountStatus','تم إنشاء الحساب وتسجيل الدخول.','ok');return}
-  $('verifyBox').classList.remove('hidden');
-  status('registerStatus','تم إرسال رابط التحقق إلى بريدك الإلكتروني. افتح الرسالة واضغط على الرابط لتأكيد حسابك. إذا لم تجده، افحص مجلد الرسائل غير المرغوب فيها.','ok');
- }catch(err){status('registerStatus',err.message||'تعذر إنشاء الحساب. حاول مجددًا.','error')}
+  $('registerForm').classList.add('hidden');$('verifyBox').classList.remove('hidden');
+  status('registerStatus','إن لم تجد الرسالة، افحص مجلد الرسائل غير المرغوب فيها.','ok');
+ }catch(err){status('registerStatus',tr(err.message,'تعذر إنشاء الحساب. حاول مجددًا.'),'error')}
  finally{setBusy('registerBtn',false,'إنشاء الحساب وإرسال رابط التأكيد')}
 });
+
+let cooldown=0;
 $('resendBtn').addEventListener('click',async()=>{
  if(!pendingEmail){status('registerStatus','أدخل بريدك وأنشئ الحساب أولًا.','error');return}
+ if(cooldown>0)return;
  setBusy('resendBtn',true);
- try{const {error}=await client.auth.resend({type:'signup',email:pendingEmail,options:{emailRedirectTo:confirmationUrl()}});if(error)throw error;status('registerStatus','تم طلب إعادة إرسال رابط التأكيد. افحص بريدك ومجلد الرسائل غير المرغوب فيها.','ok')}
- catch(err){status('registerStatus',err.message||'تعذرت إعادة الإرسال.','error')}
- finally{setBusy('resendBtn',false,'إعادة إرسال رابط التأكيد')}
+ try{
+  const {error}=await client.auth.resend({type:'signup',email:pendingEmail,options:{emailRedirectTo:confirmationUrl()}});
+  if(error)throw error;
+  status('registerStatus','تم طلب إعادة إرسال رابط التأكيد. افحص بريدك ومجلد الرسائل غير المرغوب فيها.','ok');
+  cooldown=60;const b=$('resendBtn');b.disabled=true;
+  const t=setInterval(()=>{cooldown--;b.textContent='إعادة الإرسال بعد '+cooldown+' ث';if(cooldown<=0){clearInterval(t);b.disabled=false;b.textContent='إعادة إرسال رابط التحقق'}},1000);
+  return;
+ }catch(err){status('registerStatus',tr(err.message,'تعذرت إعادة الإرسال.'),'error')}
+ setBusy('resendBtn',false,'إعادة إرسال رابط التحقق');
 });
+
 $('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();setBusy('loginBtn',true);
- try{const {data,error}=await client.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;showAccount(data.user);status('accountStatus','تم تسجيل الدخول بنجاح.','ok')}
- catch(err){status('loginStatus',err.message||'تعذر تسجيل الدخول. تحقق من البيانات.','error')}
+ e.preventDefault();
+ const email=$('loginEmail').value.trim();
+ if(!validEmail(email)){status('loginStatus','أدخل بريدًا إلكترونيًا صحيحًا.','error');$('loginEmail').focus();return}
+ if(!$('loginPassword').value){status('loginStatus','أدخل كلمة المرور.','error');$('loginPassword').focus();return}
+ setBusy('loginBtn',true);
+ try{const {data,error}=await client.auth.signInWithPassword({email,password:$('loginPassword').value});if(error)throw error;showAccount(data.user);status('accountStatus','تم تسجيل الدخول بنجاح.','ok');toast('أهلًا بعودتك 🌿')}
+ catch(err){status('loginStatus',tr(err.message,'تعذر تسجيل الدخول. تحقق من البيانات.'),'error')}
  finally{setBusy('loginBtn',false,'تسجيل الدخول')}
 });
+
 $('logoutBtn').addEventListener('click',async()=>{
  setBusy('logoutBtn',true);
- try{const {error}=await client.auth.signOut();if(error)throw error;$('accountPanel').classList.add('hidden');$('registerPanel').classList.remove('hidden');$('loginPanel').classList.remove('hidden');status('loginStatus','تم تسجيل الخروج.','ok')}
- catch(err){status('accountStatus',err.message||'تعذر تسجيل الخروج.','error')}
+ try{const {error}=await client.auth.signOut();if(error)throw error;showAuth();go('login',false);$('loginPassword').value='';status('loginStatus','تم تسجيل الخروج.','ok')}
+ catch(err){status('accountStatus',tr(err.message,'تعذر تسجيل الخروج.'),'error')}
  finally{setBusy('logoutBtn',false,'تسجيل الخروج')}
 });
+
 handleEmailCallback().finally(()=>client.auth.getSession().then(({data,error})=>{
  if(error){status('loginStatus','تعذر التحقق من جلسة الحساب.','error');return}
  if(data.session&&data.session.user){
   showAccount(data.session.user);
-  const callbackParams=new URLSearchParams(window.location.search);
-  const callbackHash=new URLSearchParams(window.location.hash.replace(/^#/,''));
-  const verified=callbackParams.get('type')==='signup'||callbackHash.get('type')==='signup'||callbackParams.has('token_hash');
-  status('accountStatus',verified?'تم التحقق من حسابك بنجاح! يمكنك الآن تسجيل الدخول والانتقال إلى الورد اليومي.':'تم تسجيل الدخول بنجاح.','ok');
+  const cp=new URLSearchParams(window.location.search),ch=new URLSearchParams(window.location.hash.replace(/^#/,''));
+  const verified=cp.get('type')==='signup'||ch.get('type')==='signup'||cp.has('token_hash');
+  status('accountStatus',verified?'تم التحقق من حسابك بنجاح! يمكنك الآن الانتقال إلى الورد اليومي.':'تم تسجيل الدخول بنجاح.','ok');
   if(verified)window.history.replaceState({},document.title,window.location.pathname);
  }
 }).catch(()=>status('loginStatus','تعذر الاتصال بخدمة الحسابات.','error')));
+
+/* توهج الزخرفة يتبع المؤشر */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const s=$('stage');s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')});
+}
 })();
 </script>
 </body>

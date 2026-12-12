@@ -730,22 +730,45 @@ $('#citySearchBtn').onclick=searchCity;$('#citySearch').addEventListener('keydow
  var worldResults=[];
  function normPlace(v){return String(v||'').toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ـ]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
  function localDateString(zone){var a=new Intl.DateTimeFormat('en-GB',{timeZone:zone,day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date()),v={};a.forEach(function(x){if(x.type==='day'||x.type==='month'||x.type==='year')v[x.type]=x.value});return v.day+'-'+v.month+'-'+v.year}
+ function getWorldPrayerMethod(place){
+  var cc=String(place.country_code||'').toUpperCase();
+  /* طرق حساب مناسبة بحسب الجهة/المنطقة، مع إبقاء الجزائر على نظامها المحلي المنفصل. */
+  var methods={
+   /* أمريكا الشمالية */
+   US:2,CA:2,
+   /* الخليج */
+   SA:4,QA:10,KW:9,AE:8,BH:8,OM:8,YE:8,
+   /* أوروبا */
+   FR:12,TR:13,GB:3,IE:3,DE:3,NL:3,BE:3,LU:3,CH:3,AT:3,
+   ES:3,PT:22,IT:3,GR:3,SE:3,NO:3,DK:3,FI:3,IS:3,
+   PL:3,CZ:3,SK:3,HU:3,RO:3,BG:3,HR:3,SI:3,RS:3,
+   BA:3,AL:3,MK:3,ME:3,UA:3,MD:3,EE:3,LV:3,LT:3,CY:3,
+   /* دول أخرى ذات طريقة معروفة */
+   EG:5,JO:23,MA:3,TN:18,ID:20,MY:17,SG:11,PK:1,IN:1,BD:1
+  };
+  return Object.prototype.hasOwnProperty.call(methods,cc)?methods[cc]:3;
+ }
+ function worldMethodLabel(method){
+  var labels={1:'جامعة العلوم الإسلامية بكراتشي',2:'الجمعية الإسلامية لأمريكا الشمالية (ISNA)',3:'رابطة العالم الإسلامي (MWL)',4:'أم القرى – مكة',5:'الهيئة المصرية العامة للمساحة',8:'طريقة إقليم الخليج',9:'الكويت',10:'قطر',11:'سنغافورة',12:'اتحاد المنظمات الإسلامية بفرنسا',13:'ديانت – تركيا',17:'ماليزيا (JAKIM)',18:'تونس',20:'إندونيسيا',22:'الجماعة الإسلامية في لشبونة',23:'وزارة الأوقاف الأردنية'};
+  return labels[method]||'رابطة العالم الإسلامي (MWL)';
+ }
  function loadWorldPlace(place){
   if(!place||!isFinite(Number(place.latitude))||!isFinite(Number(place.longitude)))return toast('بيانات المدينة غير صالحة');
   $('#citySearchBtn').disabled=true;$('#prayerSearchHint').textContent='جارٍ حساب مواقيت الصلاة حسب إحداثيات المدينة…';
   var zone=place.timezone;
   if(!zone){$('#citySearchBtn').disabled=false;return toast('لم تتوفر المنطقة الزمنية لهذه المدينة.')}
-  var date=localDateString(zone),url='https://api.aladhan.com/v1/timings/'+date+'?latitude='+encodeURIComponent(place.latitude)+'&longitude='+encodeURIComponent(place.longitude)+'&method=3';
+  var method=getWorldPrayerMethod(place);
+  var date=localDateString(zone),url='https://api.aladhan.com/v1/timings/'+date+'?latitude='+encodeURIComponent(place.latitude)+'&longitude='+encodeURIComponent(place.longitude)+'&method='+method;
   gj(url,15000).then(function(j){
    if(!j||j.code!==200||!j.data||!j.data.timings)throw new Error('no-data');
    var t=j.data.timings,apiZone=j.data.meta&&j.data.meta.timezone||zone;
    var d={t:{Fajr:t.Fajr,Sunrise:t.Sunrise,Dhuhr:t.Dhuhr,Asr:t.Asr,Maghrib:t.Maghrib,Isha:t.Isha},tz:apiZone,date:ds(apiZone)};
    var city=place.name||place.city||'',country=place.country||'';
    use(d,[city,country].filter(Boolean).join('، ')+' · '+apiZone);
-   var saved={name:city,country:country,latitude:place.latitude,longitude:place.longitude,timezone:apiZone};
+   var saved={name:city,country:country,country_code:place.country_code||'',latitude:place.latitude,longitude:place.longitude,timezone:apiZone};
    ls.set('zad_world_location',JSON.stringify(saved));
    reload=function(){loadWorldPlace(saved)};
-   $('#prayerSearchHint').textContent='طريقة الحساب: رابطة العالم الإسلامي. قد تختلف المواقيت قليلًا عن تقويم المسجد أو الجهة المحلية.';
+   $('#prayerSearchHint').textContent='طريقة الحساب: '+worldMethodLabel(method)+'. قد تختلف المواقيت قليلًا عن تقويم المسجد أو الجهة المحلية؛ اتبع تقويم الجهة الإسلامية المحلية عند توفره.';
    toast('تم تحديث مواقيت '+city);
   }).catch(function(){$('#prayerSearchHint').textContent='تعذّر جلب المواقيت لهذه المدينة. تحقق من اتصال الإنترنت ثم أعد المحاولة.';toast('تعذّر جلب مواقيت الصلاة')}).then(function(){$('#citySearchBtn').disabled=false});
  }

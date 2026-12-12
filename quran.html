@@ -1688,7 +1688,7 @@
 
   function startTarteel(startS, startN) {
     if (!SpeechRec) {
-      toast('متصفحك لا يدعم التعرّف الصوتي. استعمل Google Chrome.');
+      toast('متصفحك لا يدعم التعرّف الصوتي. استعمل متصفحًا يدعم Web Speech API مثل Chrome.');
       return;
     }
     stopKaraoke();
@@ -1705,6 +1705,7 @@
     $('tarteelBtn').classList.add('rec-on');
     $('tarteelPanel').hidden = false;
     $('tpAlertText').textContent = '';
+    $('tpHeardText').textContent = 'في انتظار التلاوة...';
     $('tpStatusText').textContent = 'جاري الاستماع: سورة ' + surahName(tState.s) + ' · آية ' + tState.n;
     highlightNextTarget();
 
@@ -1712,45 +1713,147 @@
     rec.lang = 'ar-SA';
     rec.continuous = true;
     rec.interimResults = true;
+    rec.maxAlternatives = 3;
 
-    var processedCount = 0;
+    // يحتفظ بتقدم كل مقطع صوتي؛ يمنع إعادة احتساب الكلمات عند تحديث النتائج المؤقتة.
+    var resultProgress = Object.create(null);
+    var recognitionStarting = false;
+    var lastErrorKey = '';
+
+    function targetWordMatches(spoken, expected) {
+      return !!spoken && !!expected && spoken === expected;
+    }
+
+    function showTarteelError(targetEl, spoken) {
+      if (!targetEl) return;
+      var key = tState.s + ':' + tState.n + ':' + tState.wIdx + ':' + spoken;
+      targetEl.classList.add('w-err');
+      $('tpAlertText').textContent = '⚠️ لم تتطابق الكلمة مع المتوقع: «' + targetEl.textContent.trim() + '»';
+      if (lastErrorKey !== key) {
+        playErrorBeep();
+        recordMistake(tState.s, tState.n, targetEl.textContent.trim());
+        lastErrorKey = key;
+      }
+    }
+
+    function processTarteelToken(spoken, isFinal) {
+      if (!spoken || !tarteelActive) return true;
+      var targetEl = getTargetWordObj();
+      if (!targetEl) return false;
+      var expected = targetEl.dataset.norm || norm(targetEl.textContent);
+
+      if (targetWordMatches(spoken, expected)) {
+        $('tpAlertText').textContent = '';
+        lastErrorKey = '';
+        advanceTarteelWord();
+        return true;
+      }
+
+      // إذا طابق المنطوق الكلمة التالية، نسجل الحالية كسقط ثم نتابع المحاذاة.
+      var ayahEl = $('a' + tState.s + '-' + tState.n);
+      var words = ayahEl ? ayahEl.querySelectorAll('.q-word') : [];
+      var nextEl = words[tState.wIdx + 1] || null;
+      if (nextEl && targetWordMatches(spoken, nextEl.dataset.norm || norm(nextEl.textContent))) {
+        var missedText = targetEl.textContent.trim();
+        var missedS = tState.s, missedN = tState.n;
+        advanceTarteelWord();
+        targetEl.classList.remove('w-next', 'w-ok');
+        targetEl.classList.add('w-err');
+        recordMistake(missedS, missedN, missedText);
+        $('tpAlertText').textContent = '⚠️ يبدو أنك تجاوزت كلمة: «' + missedText + '»';
+        return processTarteelToken(spoken, isFinal);
+      }
+
+      if (isFinal) showTarteelError(targetEl, spoken);
+      return false;
+    }
+
+    rec.onstart = function () {
+      recognitionStarting = false;
+      if (tarteelActive) $('tpStatusText').textContent = 'أستمع إليك الآن... تابع التلاوة';
+    };
+
     rec.onresult = function (event) {
-      var res = event.results[event.results.length - 1];
-      var transcript = norm(res[0].transcript);
-      $('tpHeardText').textContent = '« ' + res[0].transcript.trim() + ' »';
-      var spokenWords = transcript.split(' ').filter(Boolean);
+      if (!tarteelActive) return;
+      var firstChanged = typeof event.resultIndex === 'number' ? event.resultIndex : 0;
 
-      if (res.isFinal) processedCount = 0;
-      while (processedCount < spokenWords.length && tarteelActive) {
-        var spoken = spokenWords[processedCount];
-        processedCount++;
-        var targetEl = getTargetWordObj();
-        if (!targetEl) break;
-        var expected = targetEl.dataset.norm;
+      for (var ri = firstChanged; ri < event.results.length; ri++) {
+        if (!tarteelActive) break;
+        var result = event.results[ri];
+        if (!result || !result[0]) continue;
 
-        if (spoken === expected || (expected.length > 3 && (spoken.indexOf(expected) !== -1 || expected.indexOf(spoken) !== -1))) {
-          $('tpAlertText').textContent = '';
-          advanceTarteelWord();
-        } else if (res.isFinal) {
-          targetEl.classList.add('w-err');
-          $('tpAlertText').textContent = '⚠️ الكلمة الصحيحة: «' + targetEl.textContent.trim() + '»';
-          playErrorBeep();
-          recordMistake(tState.s, tState.n, targetEl.textContent.trim());
-          break;
+        var rawTranscript = String(result[0].transcript || '').trim();
+        if (rawTranscript) $('tpHeardText').textContent = '« ' + rawTranscript + ' »';
+
+        var state = resultProgress[ri] || (resultProgress[ri] = { tokens: [], committed: 0, finalDone: false });
+        if (result.isFinal && state.finalDone) continue;
+
+        var transcript = norm(rawTranscript);
+        var tokens = transcript.split(' ').filter(Boolean);
+
+        if (!result.isFinal) {
+          // نعتمد فقط الجزء الذي استقر بين تحديثين متتاليين، أو نتيجة عالية الثقة.
+          var common = 0;
+          while (common < state.tokens.length && common < tokens.length && state.tokens[common] === tokens[common]) common++;
+          var stableCount = common;
+          var confidence = Number(result[0].confidence || 0);
+          if (confidence >= 0.78) stableCount = tokens.length;
+          state.tokens = tokens.slice();
+
+          while (state.committed < stableCount && tarteelActive) {
+            var interimWord = tokens[state.committed];
+            if (!processTarteelToken(interimWord, false)) break;
+            state.committed++;
+          }
+        } else {
+          // النتيجة النهائية تكمل ما لم يُعالج من المقطع المؤقت دون تكرار.
+          while (state.committed < tokens.length && tarteelActive) {
+            var finalWord = tokens[state.committed];
+            if (!processTarteelToken(finalWord, true)) break;
+            state.committed++;
+          }
+          state.finalDone = true;
         }
       }
     };
 
+    rec.onerror = function (event) {
+      recognitionStarting = false;
+      if (!tarteelActive) return;
+      var message = event && event.error === 'not-allowed'
+        ? 'يرجى السماح باستخدام الميكروفون من إعدادات المتصفح.'
+        : event && event.error === 'no-speech'
+          ? 'لم ألتقط صوتًا واضحًا؛ اقترب من الميكروفون وتابع.'
+          : 'حدث انقطاع في التعرف الصوتي؛ أحاول استئنافه...';
+      $('tpStatusText').textContent = message;
+    };
+
     rec.onend = function () {
-      if (tarteelActive && ayahAudio.paused) {
-        try { rec.start(); } catch (e) {}
+      recognitionStarting = false;
+      if (!tarteelActive || (talqeenMode && !ayahAudio.paused)) return;
+      try {
+        recognitionStarting = true;
+        rec.start();
+      } catch (e) {
+        recognitionStarting = false;
+        $('tpStatusText').textContent = 'توقف الميكروفون مؤقتًا. اضغط «سمّع» لإعادة المحاولة.';
       }
     };
 
     if (talqeenMode) triggerTalqeenAyah(tState.s, tState.n);
-    else { try { rec.start(); } catch (e) {} }
+    else {
+      try {
+        recognitionStarting = true;
+        rec.start();
+      } catch (e) {
+        recognitionStarting = false;
+        tarteelActive = false;
+        $('tarteelBtn').classList.remove('rec-on');
+        $('tpStatusText').textContent = 'تعذر تشغيل الميكروفون. تحقق من الإذن ثم حاول مجددًا.';
+        toast('تعذر تشغيل الميكروفون. تحقق من إذن المتصفح.');
+      }
+    }
   }
-
   function stopTarteel() {
     tarteelActive = false;
     if (rec) try { rec.stop(); } catch (e) {}

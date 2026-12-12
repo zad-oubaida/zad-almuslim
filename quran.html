@@ -622,8 +622,34 @@
       border: none !important;
       box-shadow: none !important;
     }
+    /* تلوين كلمات الاستماع بالتتابع: السابقة بيضاء والحالية خضراء */
     .ayah-text.karaoke-now .q-word {
+      color: var(--q-text) !important;
+      text-shadow: none !important;
+    }
+    .ayah-text.karaoke-now .q-word.karaoke-word-done {
+      color: #ffffff !important;
+      opacity: 1 !important;
+      text-shadow: none !important;
+      background: transparent !important;
+    }
+    .ayah-text.karaoke-now .q-word.karaoke-word-now {
       color: var(--q-read-green) !important;
+      opacity: 1 !important;
+      text-shadow: none !important;
+      background: var(--q-read-bg) !important;
+    }
+    .surah-block.hifz .ayah-text.karaoke-now .q-word.karaoke-word-done {
+      color: #ffffff !important;
+      opacity: 1 !important;
+      text-shadow: none !important;
+      background: transparent !important;
+    }
+    .surah-block.hifz .ayah-text.karaoke-now .q-word.karaoke-word-now {
+      color: #35e68a !important;
+      opacity: 1 !important;
+      text-shadow: 0 0 9px rgba(53, 230, 138, 0.28) !important;
+      background: rgba(53, 230, 138, 0.08) !important;
     }
 
     .ayah-text.bm {
@@ -1982,6 +2008,50 @@
     });
   }
 
+  /* مزامنة بصرية كلمة بكلمة اعتمادًا على مدة ملف الآية وأوزان الكلمات */
+  function clearKaraokeWordState() {
+    document.querySelectorAll('.q-word.karaoke-word-done, .q-word.karaoke-word-now').forEach(function (word) {
+      word.classList.remove('karaoke-word-done', 'karaoke-word-now');
+    });
+  }
+
+  function updateKaraokeWordHighlight() {
+    if (!kState.active || !ayahAudio || !isFinite(ayahAudio.duration) || ayahAudio.duration <= 0) return;
+    var ayahEl = $('a' + kState.s + '-' + kState.n);
+    if (!ayahEl) return;
+    var words = Array.prototype.slice.call(ayahEl.querySelectorAll('.q-word'));
+    if (!words.length) return;
+
+    var weights = words.map(function (word) {
+      var clean = word.textContent.replace(/[\\u064B-\\u065F\\u0670\\u0640]/g, '');
+      var letters = (clean.match(/[\\u0621-\\u064A]/g) || []).length;
+      var pause = /[۝۞،؛:.!?؟]$/.test(word.textContent.trim()) ? 0.65 : 0;
+      return Math.max(1, letters) + pause;
+    });
+    var total = weights.reduce(function (sum, weight) { return sum + weight; }, 0);
+    var progress = Math.max(0, Math.min(1, ayahAudio.currentTime / ayahAudio.duration)) * total;
+    var cumulative = 0;
+    var activeIndex = words.length - 1;
+    for (var i = 0; i < weights.length; i++) {
+      cumulative += weights[i];
+      if (progress < cumulative) { activeIndex = i; break; }
+    }
+
+    words.forEach(function (word, index) {
+      word.classList.remove('karaoke-word-done', 'karaoke-word-now');
+      if (ayahAudio.currentTime >= ayahAudio.duration - 0.08) {
+        word.classList.add('karaoke-word-done');
+      } else if (index < activeIndex) {
+        word.classList.add('karaoke-word-done');
+      } else if (index === activeIndex) {
+        word.classList.add('karaoke-word-now');
+      }
+    });
+  }
+
+  ayahAudio.addEventListener('timeupdate', updateKaraokeWordHighlight);
+  ayahAudio.addEventListener('loadedmetadata', updateKaraokeWordHighlight);
+
   function playAyahKaraoke(s, n) {
     if (tarteelActive) stopTarteel();
     kState.active = true;
@@ -1993,6 +2063,7 @@
     $('kbStatus').textContent = '🎧 ' + reciterLabel + ' · سورة ' + surahName(s) + ' (' + n + ')';
     $('kbPauseBtn').textContent = '⏸ إيقاف';
 
+    clearKaraokeWordState();
     document.querySelectorAll('.ayah-text.karaoke-now').forEach(function (x) { x.classList.remove('karaoke-now'); });
     var elAyah = $('a' + s + '-' + n);
     if (elAyah) {
@@ -2030,6 +2101,7 @@
     $('karaokeBar').hidden = true;
     $('listenSurahBtn').classList.remove('on');
     document.querySelectorAll('.ayah-text.karaoke-now').forEach(function (x) { x.classList.remove('karaoke-now'); });
+    clearKaraokeWordState();
   }
 
   $('listenSurahBtn').addEventListener('click', function () {

@@ -663,6 +663,21 @@
       background: transparent;
     }
 
+    /* ألوان التسميع في وضع إخفاء الكلمات:
+       المقروء أبيض وواضح، والكلمة الحالية خضراء، وما لم يُقرأ يبقى مخفيًا. */
+    .surah-block.hifz .q-word.w-ok:not(.w-err) {
+      color: #ffffff !important;
+      opacity: 1 !important;
+      text-shadow: none !important;
+      background: transparent !important;
+    }
+    .surah-block.hifz .q-word.w-next:not(.w-ok):not(.w-err) {
+      color: #35e68a !important;
+      opacity: 1 !important;
+      text-shadow: 0 0 9px rgba(53, 230, 138, 0.28) !important;
+      background: rgba(53, 230, 138, 0.08) !important;
+    }
+
     .ayah-text .ayah-number {
       display: inline-flex;
       align-items: center;

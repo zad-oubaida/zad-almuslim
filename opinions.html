@@ -1,109 +1,272 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d7a5f">
-  <meta name="description" content="آراء واقتراحات الزوار — زاد عبيدة">
-  <title>آراء واقتراحات — زاد عبيدة</title>
-  <link rel="icon" type="image/png" href="./logo-zad-almuslim.webp.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/style.css?v=20261128-2">
-  <style id="opinions-page-design">
-    main.opinions-main{padding:54px 0 76px!important;position:relative}
-    .opinions-container{width:min(880px,100%);margin:0 auto}
-    .opinions-hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:42px 24px 38px;margin-bottom:30px;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));border-radius:28px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--primary) 17%,transparent),transparent 72%),var(--card);box-shadow:var(--shadow)}
-    .opinions-hero:before{content:"✦";position:absolute;z-index:-1;inset-inline-start:22px;top:-28px;font:8rem/1 'Amiri',serif;color:color-mix(in srgb,var(--accent) 12%,transparent)}
-    .opinions-mark{display:inline-flex;align-items:center;gap:8px;padding:5px 16px;margin-bottom:12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:99px;background:var(--accent-light);color:var(--accent-ink);font-size:.82rem;font-weight:700}
-    .opinions-hero h1{font:700 clamp(2rem,5vw,2.8rem)/1.4 'Amiri',serif;color:var(--ink);margin:0 0 8px}
-    .opinions-hero p{max-width:590px;margin:0 auto;color:var(--text-muted);font-size:1rem;line-height:1.9}
-    .opinion-card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,32px);box-shadow:var(--shadow);margin:0 0 24px}
-    #feedbackForm{border-top:3px solid var(--primary)}
-    #feedbackForm h3{font:700 1.45rem/1.5 'Amiri',serif;color:var(--ink);margin:0 0 5px}
-    .opinion-author{font-size:.88rem;color:var(--text-muted);line-height:1.8}
-    #feedbackForm label{display:block;margin:17px 0 6px;color:var(--text);font-size:.92rem;font-weight:700}
-    #feedbackForm input,#feedbackForm textarea{display:block;width:100%;min-height:48px;padding:12px 15px;margin:0!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--bg)!important;color:var(--text)!important;font:inherit!important;transition:border-color .2s,box-shadow .2s}
-    #feedbackForm textarea{min-height:150px;resize:vertical;line-height:1.9}
-    #feedbackForm input:focus,#feedbackForm textarea:focus{outline:0;border-color:var(--primary)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 16%,transparent)}
-    #feedbackForm input::placeholder,#feedbackForm textarea::placeholder{color:var(--text-muted);opacity:.8}
-    .submit-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:13px 20px;background:linear-gradient(120deg,var(--primary),var(--primary-dark));color:#fff;border:0;border-radius:13px;font:700 1rem 'Cairo',sans-serif;cursor:pointer;box-shadow:0 8px 20px color-mix(in srgb,var(--primary) 22%,transparent);transition:transform .2s,filter .2s}
-    .submit-btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
-    .submit-btn:disabled{opacity:.65;cursor:wait;transform:none}
-    #feedbackStatus{margin-top:12px;min-height:1.5em;font-weight:700}
-    #opinionsList{display:grid;grid-template-columns:1fr;gap:16px;margin-top:30px}
-    #opinionsList .opinion-card{margin:0;padding:24px 26px;border-inline-start:4px solid var(--accent)}
-    #opinionsList .opinion-card h3{font:700 1.2rem 'Amiri',serif;color:var(--ink);margin:0 0 10px}
-    .opinion-text{font:1.08rem/2 'Amiri',serif;color:var(--text);margin:0 0 10px}
-    #opinionsList .opinion-author{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
-    @media(min-width:760px){#opinionsList{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:600px){main.opinions-main{padding:28px 0 48px!important}.opinions-hero{padding:30px 16px 26px;border-radius:20px;margin-bottom:20px}.opinion-card{border-radius:17px;padding:19px!important}#opinionsList{margin-top:22px}}
-    @media(prefers-reduced-motion:reduce){.submit-btn{transition:none}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071410">
+<meta name="description" content="أرسل رأيك أو اقتراحك أو بلّغ عن خطأ في محتوى زاد عبيدة — نقرأ كل رسالة بعناية.">
+<title>آراء واقتراحات — زاد عبيدة</title>
+<link rel="icon" type="image/png" href="./logo-zad-almuslim.webp.png">
+<link rel="apple-touch-icon" href="./logo-zad-almuslim.webp.png">
+<link rel="canonical" href="https://zad-oubaida.github.io/zad-almuslim/opinions.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="زاد عبيدة">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="آراء واقتراحات الزوار — زاد عبيدة">
+<meta property="og:description" content="أرسل رأيك أو اقتراحك أو بلّغ عن خطأ في محتوى زاد عبيدة.">
+<meta property="og:url" content="https://zad-oubaida.github.io/zad-almuslim/opinions.html">
+<meta property="og:image" content="https://zad-oubaida.github.io/zad-almuslim/logo-zad-almuslim.webp.png">
+<meta property="og:image:alt" content="شعار زاد عبيدة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="آراء واقتراحات — زاد عبيدة">
+<meta name="twitter:description" content="آراء واقتراحات الزوار — زاد عبيدة">
+<meta name="twitter:image" content="https://zad-oubaida.github.io/zad-almuslim/logo-zad-almuslim.webp.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"آراء واقتراحات — زاد عبيدة","description":"آراء واقتراحات الزوار — زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/opinions.html","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://zad-oubaida.github.io/zad-almuslim/#website","name":"زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('zad_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<style>
+:root{--bg:#071410;--card:#0d1f19;--card2:#132c24;--line:#1f3f33;--text:#eaf4f0;--muted:#9cb8ac;--primary:#1f9174;--mint:#9be8c9;--gold:#e3ad3f;--gold2:#f6dc9b;--gold-soft:rgba(227,173,63,.14);--ok:#34c785;--ok-soft:rgba(52,199,133,.14);--bad:#f0605d;--bad-soft:rgba(240,96,93,.12);--shadow:0 14px 34px rgba(0,0,0,.4);--pat:.07;--r:20px}
+[data-theme="light"]{--bg:#f5f8f4;--card:#fff;--card2:#edf5ef;--line:#d8e5dc;--text:#14241d;--muted:#55695f;--primary:#0d7a5f;--mint:#0b6952;--gold:#a97612;--gold2:#7a5410;--gold-soft:rgba(169,118,18,.1);--ok:#138a55;--ok-soft:rgba(19,138,85,.1);--bad:#c93c3c;--bad-soft:rgba(201,60,60,.08);--shadow:0 10px 26px rgba(13,60,45,.1);--pat:.12}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.9;overflow-x:hidden;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font-family:inherit;color:inherit}
+button{border:0;cursor:pointer;background:none}
+.wrap{width:min(1080px,92%);margin-inline:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.skip-link{position:absolute;top:-60px;inset-inline-start:12px;z-index:1000;background:var(--primary);color:#fff;padding:10px 16px;border-radius:8px}
+.skip-link:focus{top:12px}
 
-  
-  <link rel="canonical" href="https://zad-oubaida.github.io/zad-almuslim/opinions.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="زاد عبيدة">
-  <meta property="og:locale" content="ar_AR">
-  <meta property="og:title" content="آراء واقتراحات الزوار — زاد عبيدة">
-  <meta property="og:description" content="أرسل رأيك أو اقتراحك أو بلّغ عن خطأ في محتوى زاد عبيدة.">
-  <meta property="og:url" content="https://zad-oubaida.github.io/zad-almuslim/opinions.html">
-  <meta property="og:image" content="https://zad-oubaida.github.io/zad-almuslim/logo-zad-almuslim.webp.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:image:alt" content="شعار زاد عبيدة">
-  <meta name="twitter:title" content="آراء واقتراحات — زاد عبيدة">
-  <meta name="twitter:description" content="آراء واقتراحات الزوار — زاد عبيدة">
-  <meta name="twitter:image" content="https://zad-oubaida.github.io/zad-almuslim/logo-zad-almuslim.webp.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"آراء واقتراحات — زاد عبيدة","description":"آراء واقتراحات الزوار — زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/opinions.html","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://zad-oubaida.github.io/zad-almuslim/#website","name":"زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/"}}</script>
+/* الشريط العلوي */
+.navbar{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid color-mix(in srgb,var(--gold) 55%,var(--line))}
+.brand span{color:var(--mint);font-family:'Amiri',serif;font-size:1.38rem;font-weight:700}
+.nav-links{display:flex;align-items:center;white-space:nowrap;gap:2px}
+.nav-links>a,.dropdown-trigger{padding:6px 8px;border-radius:10px;font-size:.83rem;font-weight:600;transition:background .2s,color .2s}
+.nav-links>a:hover,.dropdown-trigger:hover{background:var(--card2);color:var(--mint)}
+.dropdown-trigger.active{background:var(--gold-soft);color:var(--gold)}
+.dropdown{position:relative}
+.dropdown-content{display:none;position:absolute;top:100%;right:0;z-index:20;min-width:190px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.dropdown-content a{display:block;padding:9px 14px;border-radius:9px;font-size:.88rem;font-weight:600}
+.dropdown-content a:hover,.dropdown-content a[aria-current]{background:var(--card2);color:var(--mint)}
+.dropdown:focus-within .dropdown-content,.dropdown.open .dropdown-content{display:block}
+@media(hover:hover){.dropdown:hover .dropdown-content{display:block}}
+.nav-tools{display:flex;gap:8px}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);font-size:1.1rem}
+.icon-btn:hover{border-color:var(--gold);background:var(--card2)}
+.mobile-menu-btn{display:none}
+
+/* الهيرو */
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:44px 0 80px;border-bottom:1px solid var(--line);--mx:50%;--my:40%;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--primary) 22%,transparent),transparent 65%)}
+.pat,.pat-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke-width='1'%3E%3Cpath d='M45 5 55 25 75 15 65 35 85 45 65 55 75 75 55 65 45 85 35 65 15 75 25 55 5 45 25 35 15 15 35 25Z' stroke='%23e3ad3f'/%3E%3Ccircle cx='45' cy='45' r='7' stroke='%233fbf98'/%3E%3C/svg%3E");background-size:90px}
+.pat{opacity:var(--pat);-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 78%)}
+.pat-glow{opacity:.85;filter:brightness(1.6);-webkit-mask-image:radial-gradient(circle 170px at var(--mx) var(--my),#000,transparent);mask-image:radial-gradient(circle 170px at var(--mx) var(--my),#000,transparent)}
+[data-theme="light"] .pat-glow{filter:none}
+.emblem{width:88px;height:88px;margin:0 auto 2px;color:var(--gold)}
+.emblem path,.emblem circle{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s .2s cubic-bezier(.5,0,.2,1) forwards}
+.emblem .m{stroke:var(--mint);animation-delay:.8s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bismillah{font-family:'Amiri',serif;color:var(--gold);font-size:1.15rem}
+.hero h1{font-family:'Amiri',serif;font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.45;color:var(--mint)}
+.hero h1 .w{display:inline-block;opacity:0;filter:blur(9px);transform:translateY(16px);animation:wIn .9s calc(var(--i)*.15s + .3s) cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 .g{color:var(--gold)}
+@keyframes wIn{to{opacity:1;filter:none;transform:none}}
+.lead{max-width:600px;margin:0 auto;color:var(--muted)}
+.chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chips span{background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 38%,transparent);padding:2px 14px;border-radius:99px;font-size:.8rem;font-weight:700}
+.chips span::before{content:"✓";margin-inline-end:6px}
+
+/* المحتوى */
+main{position:relative;z-index:2;margin-top:-44px;padding-bottom:70px}
+.narrow{width:min(840px,100%);margin-inline:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.form-card{padding:clamp(20px,4vw,34px);border-color:color-mix(in srgb,var(--gold) 30%,var(--line))}
+.form-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--primary),var(--gold),var(--primary))}
+.form-card h2{font:700 1.7rem/1.5 Amiri,serif;color:var(--mint)}
+.sub{color:var(--muted);font-size:.9rem;margin-bottom:6px}
+.field{display:block;margin:16px 0 6px;font-weight:700;font-size:.9rem}
+.field small{color:var(--muted);font-weight:500}
+.input{display:block;width:100%;min-height:50px;padding:12px 15px;border:1px solid var(--line);border-radius:13px;background:var(--card2);color:var(--text);font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.input[type=email]{direction:ltr;text-align:right}
+.input::placeholder{color:var(--muted);opacity:.75}
+.input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+textarea.input{min-height:160px;resize:vertical;line-height:1.95}
+.input.err{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad-soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.type{display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);font-weight:700;font-size:.86rem;line-height:1.5;transition:.2s;text-align:center}
+.type span{font-size:1.4rem}
+.type:hover{border-color:var(--gold)}
+.type[aria-checked="true"]{border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
+.msg-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;font-size:.78rem;color:var(--muted)}
+.count{font-variant-numeric:tabular-nums}
+.count.warn{color:var(--gold)}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}
+.submit{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:20px;border-radius:14px;font-weight:800;font-size:1.02rem;color:#1a1405;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .2s,filter .2s}
+[data-theme="light"] .submit{color:#fff}
+.submit:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.05)}
+.submit:disabled{opacity:.7;cursor:wait}
+.spin{width:18px;height:18px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{margin-top:12px;font-size:.9rem;font-weight:700}
+.status:empty{display:none}
+.status.error{padding:10px 14px;border-radius:12px;color:var(--bad);background:var(--bad-soft);border-inline-start:3px solid var(--bad)}
+.privacy{margin-top:12px;font-size:.78rem;color:var(--muted);text-align:center}
+.privacy a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+
+/* نجاح الإرسال */
+.done{text-align:center;padding:clamp(28px,6vw,48px) 20px}
+.check{width:92px;height:92px;margin:0 auto 10px;color:var(--ok)}
+.check circle,.check path{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s .1s ease forwards}
+.check path{animation-delay:.6s}
+.done h2{font:700 1.9rem Amiri,serif;color:var(--mint)}
+.done p{color:var(--muted);max-width:420px;margin:6px auto 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 22px;border-radius:13px;font-weight:800;font-size:.92rem;background:var(--card2);color:var(--gold);border:1px solid var(--gold);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+
+/* آراء الزوار */
+.sec{margin:34px 0 6px;font:700 1.6rem/1.5 Amiri,serif;color:var(--mint);display:flex;align-items:center;gap:8px}
+.sec-sub{color:var(--muted);font-size:.86rem;margin-bottom:14px}
+#opinionsList{display:grid;grid-template-columns:1fr;gap:14px}
+.opinion-card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;border-inline-start:4px solid var(--gold);box-shadow:var(--shadow);transition:transform .25s,border-color .25s;content-visibility:auto;contain-intrinsic-size:auto 170px}
+.opinion-card::after{content:"❝";position:absolute;inset-inline-end:14px;top:-6px;font:5rem/1 Amiri,serif;color:var(--gold);opacity:.1;pointer-events:none}
+.opinion-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
+.opinion-card h3{font:700 1.2rem Amiri,serif;color:var(--mint);margin-bottom:6px}
+.opinion-text{font:1.1rem/2 Amiri,serif;color:var(--text);margin-bottom:8px}
+.opinion-author{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:.85rem;color:var(--muted)}
+
+/* الإشعار والتذييل */
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,20px);max-width:90vw;text-align:center;background:var(--gold);color:#1a1405;padding:10px 20px;border-radius:14px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:400}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.back-to-top{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline-start:18px;width:44px;height:44px;border-radius:12px;background:var(--primary);color:#fff;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s;z-index:150}
+.back-to-top.show{opacity:1;pointer-events:auto}
+footer{border-top:1px solid var(--line);background:var(--card);padding:36px 0 calc(20px + env(safe-area-inset-bottom,0px));color:var(--muted)}
+.footer-inner{display:grid;gap:24px;grid-template-columns:1.3fr 1fr 1fr}
+footer h4{color:var(--gold);font-family:'Amiri',serif;font-size:1.25rem}
+footer p{font-size:.92rem}
+footer a:hover{color:var(--mint)}
+.footer-bottom{text-align:center;margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.js .rv.in{opacity:1;transform:none}
+
+/* موافقة ملفات الارتباط */
+#zad-cookie-consent{position:fixed;inset-inline-end:20px;bottom:20px;z-index:1000;width:min(390px,calc(100vw - 32px));padding:18px;background:var(--card);color:var(--text);border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));border-radius:20px;box-shadow:var(--shadow);animation:up .5s .6s both}
+#zad-cookie-consent h2{font:700 1.3rem Amiri,serif;color:var(--mint);margin-bottom:2px}
+#zad-cookie-consent p{font-size:.9rem;line-height:1.8;color:var(--muted);margin-bottom:12px}
+.zad-cookie-actions{display:flex;gap:9px;flex-wrap:wrap}
+.zad-cookie-actions button{flex:1;min-height:44px;padding:8px 18px;border-radius:12px;font-weight:800;font-size:.92rem}
+#zad-cookie-accept{background:var(--primary);color:#fff}
+#zad-cookie-reject{background:var(--card2);border:1px solid var(--line)}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+
+@media(max-width:860px){
+  .mobile-menu-btn{display:grid}
+  .nav-links{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;align-items:stretch;white-space:normal;gap:4px;padding:14px 4%;background:var(--bg);border-bottom:1px solid var(--line);max-height:calc(100vh - 80px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links>a,.dropdown-trigger{padding:12px 16px;font-size:.95rem;width:100%;text-align:right}
+  .dropdown-content{position:static;box-shadow:none;border:0;background:var(--card2)}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(min-width:760px){#opinionsList{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){
+  .wrap{width:94%}
+  .hero{padding:30px 0 74px}
+  .two{grid-template-columns:1fr}
+  .types{grid-template-columns:1fr 1fr}
+  .footer-inner{grid-template-columns:1fr}
+  #zad-cookie-consent{inset-inline:12px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero h1 .w{opacity:1;filter:none;transform:none}.js .rv{opacity:1;transform:none}.pat-glow{display:none}.check circle,.check path,.emblem path,.emblem circle{stroke-dashoffset:0}}
+</style>
 </head>
 <body>
+<a href="#main" class="skip-link">تخطَّ إلى المحتوى</a>
 
-<nav class="navbar">
+<nav class="navbar" aria-label="التنقل الرئيسي">
   <div class="wrap nav-inner">
-    <a href="./index.html" class="brand" aria-label="زاد عبيدة">
-      <img src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة">
-      <span>زاد عبيدة</span>
-    </a>
-    <div class="nav-links standard-nav" id="navLinks"><a href="./index.html">الرئيسية</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><a href="./sahihayn.html">الصحيحان</a><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">أذكار المسلم <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html">أذكار الصباح</a><a href="./azkar-evening.html">أذكار المساء</a><a href="./azkar-sleep.html">أذكار النوم</a><a href="./index.html#mine">أذكاري</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">زاد عبيدة <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger active" aria-haspopup="true" aria-expanded="false">مزيد <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html" aria-current="true">آراؤكم</a></div></div></div>
-<div class="nav-tools">
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="الوضع الليلي">🌙</button>
+    <a href="./index.html" class="brand" aria-label="زاد عبيدة"><img src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة" width="40" height="40"><span>زاد عبيدة</span></a>
+    <div class="nav-links standard-nav" id="navLinks"><a href="./index.html">الرئيسية</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><a href="./sahihayn.html">الصحيحان</a><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">أذكار المسلم <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html">أذكار الصباح</a><a href="./azkar-evening.html">أذكار المساء</a><a href="./azkar-sleep.html">أذكار النوم</a><a href="./index.html#mine">أذكاري</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">زاد عبيدة <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger active" aria-haspopup="true" aria-expanded="false">مزيد <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html" aria-current="page">آراؤكم</a></div></div></div>
+    <div class="nav-tools">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي">☀️</button>
       <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
     </div>
   </div>
 </nav>
 
-<main class="wrap opinions-main">
-  <div class="opinions-container">
-    <header class="opinions-hero">
-      <span class="opinions-mark">✦ مساحة التواصل والمشاركة</span>
-      <h1>آراؤكم ومقترحاتكم</h1>
-      <p>رأيكم يساهم في تطوير زاد عبيدة. شاركونا اقتراحاتكم أو أبلغونا عن أي ملاحظة، وسنراجع رسائلكم بعناية.</p>
-    </header>
+<header class="hero" id="hero">
+  <div class="pat" aria-hidden="true"></div><div class="pat-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true">
+      <path pathLength="1" d="M50 6 61 24 82 18 76 39 94 50 76 61 82 82 61 76 50 94 39 76 18 82 24 61 6 50 24 39 18 18 39 24Z"/>
+      <path class="m" pathLength="1" d="M34 40h32a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H48l-10 8v-8h-4a6 6 0 0 1-6-6V46a6 6 0 0 1 6-6z"/>
+      <circle class="m" pathLength="1" cx="42" cy="52" r="1.5"/><circle class="m" pathLength="1" cx="50" cy="52" r="1.5"/><circle class="m" pathLength="1" cx="58" cy="52" r="1.5"/>
+    </svg>
+    <div class="bismillah">بسم الله الرحمن الرحيم</div>
+    <h1><span class="w" style="--i:0">آراؤكم</span> <span class="w g" style="--i:1">ومقترحاتكم</span></h1>
+    <p class="lead">رأيكم يساهم في تطوير زاد عبيدة. شاركونا اقتراحاتكم أو أبلغونا عن أي ملاحظة، وسنراجع رسائلكم بعناية.</p>
+    <div class="chips"><span>نقرأ كل رسالة</span><span>البريد اختياري</span><span>دقيقة واحدة فقط</span></div>
+  </div>
+</header>
 
-    <form id="feedbackForm" class="opinion-card" novalidate>
-      <h3>أرسل رأيك أو اقتراحك</h3>
-      <p class="opinion-author" style="margin-bottom:16px">البريد الإلكتروني اختياري، ويمكننا استخدامه للرد عليك.</p>
-      <label for="visitorName">الاسم (اختياري)</label>
-      <input id="visitorName" name="name" maxlength="100" autocomplete="name" placeholder="اسمك" style="display:block;width:100%;padding:12px;margin:7px 0 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--text);font:inherit">
-      <label for="visitorEmail">البريد الإلكتروني (اختياري)</label>
-      <input id="visitorEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com" style="display:block;width:100%;padding:12px;margin:7px 0 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--text);font:inherit">
-      <label for="visitorMessage">رسالتك <span aria-hidden="true">*</span></label>
-      <textarea id="visitorMessage" name="message" required maxlength="3000" rows="6" placeholder="اكتب رأيك أو اقتراحك هنا..." style="display:block;width:100%;padding:12px;margin:7px 0 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--text);font:inherit;resize:vertical"></textarea>
-      <button class="submit-btn" id="feedbackSubmit" type="submit" style="margin-bottom:10px">إرسال الرسالة</button>
-      <p id="feedbackStatus" role="status" aria-live="polite" class="opinion-author"></p>
-    </form>
+<main class="wrap" id="main">
+  <div class="narrow">
+    <!-- النموذج -->
+    <section class="card form-card" id="formCard">
+      <form id="feedbackForm" novalidate>
+        <h2>أرسل رأيك أو اقتراحك</h2>
+        <p class="sub">البريد الإلكتروني اختياري، ويمكننا استخدامه للرد عليك.</p>
 
-    <!-- قسم عرض الاقتراحات (ستضيفها يدوياً هنا) -->
+        <span class="field" id="typeLbl">ما نوع رسالتك؟</span>
+        <div class="types" id="types" role="radiogroup" aria-labelledby="typeLbl">
+          <button type="button" class="type" role="radio" aria-checked="true" data-t="اقتراح"><span>💡</span>اقتراح</button>
+          <button type="button" class="type" role="radio" aria-checked="false" data-t="ملاحظة أو خطأ"><span>🐞</span>ملاحظة أو خطأ</button>
+          <button type="button" class="type" role="radio" aria-checked="false" data-t="ملاحظة على محتوى"><span>📖</span>ملاحظة على محتوى</button>
+          <button type="button" class="type" role="radio" aria-checked="false" data-t="شكر"><span>🤍</span>شكر ودعاء</button>
+        </div>
+
+        <div class="two">
+          <div><label class="field" for="visitorName">الاسم <small>(اختياري)</small></label>
+            <input class="input" id="visitorName" name="name" maxlength="100" autocomplete="name" placeholder="اسمك"></div>
+          <div><label class="field" for="visitorEmail">البريد الإلكتروني <small>(اختياري)</small></label>
+            <input class="input" id="visitorEmail" name="email" type="email" inputmode="email" maxlength="254" autocomplete="email" placeholder="name@example.com"></div>
+        </div>
+
+        <label class="field" for="visitorMessage">رسالتك <span aria-hidden="true" style="color:var(--gold)">*</span></label>
+        <textarea class="input" id="visitorMessage" name="message" required maxlength="3000" rows="6" placeholder="اكتب رأيك أو اقتراحك هنا..."></textarea>
+        <div class="msg-foot"><span>يُحفظ ما تكتبه تلقائيًا على جهازك حتى تُرسله · <kbd style="font-family:inherit">Ctrl</kbd>+<kbd style="font-family:inherit">Enter</kbd> للإرسال</span><span class="count" id="count">0 / 3000</span></div>
+
+        <input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button class="submit" id="feedbackSubmit" type="submit">إرسال الرسالة</button>
+        <p id="feedbackStatus" role="status" aria-live="polite" class="status"></p>
+        <p class="privacy">باستخدامك النموذج فأنت توافق على <a href="./privacy.html">سياسة الخصوصية</a>.</p>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <svg class="check" viewBox="0 0 80 80" aria-hidden="true"><circle pathLength="1" cx="40" cy="40" r="34"/><path pathLength="1" d="M26 41l10 10 19-21"/></svg>
+        <h2>وصلتنا رسالتك</h2>
+        <p>شكرًا لمساهمتك، جزاك الله خيرًا. نقرأ كل رسالة بعناية ونعمل على الاستفادة منها.</p>
+        <button class="btn" id="again" type="button">✍️ أرسل رسالة أخرى</button>
+      </div>
+    </section>
+
+    <!-- قسم عرض الاقتراحات (ستضيفها يدويًا هنا) -->
+    <h2 class="sec">💬 من آراء الزوار</h2>
+    <p class="sec-sub">نقتطف هنا بعض ما وصلنا، شكرًا لكل من ساهم.</p>
     <div id="opinionsList">
       <!-- مثال: يمكنك إضافة الاقتراحات هنا بهذا الشكل -->
-      <div class="opinion-card">
+      <div class="opinion-card rv">
         <h3>اقتراح بخصوص الأذكار</h3>
         <p class="opinion-text">أقترح إضافة أذكار الصباح والمساء بشكل مفصل أكثر، وبارك الله فيكم.</p>
         <p class="opinion-author">— زائر من الجزائر</p>
       </div>
-      
+
       <!-- انسخ الكود أعلاه وألصقه لكل اقتراح جديد توافق عليه -->
     </div>
   </div>
@@ -114,62 +277,15 @@
     <div class="footer-inner">
       <div><h4>زاد عبيدة</h4><p>محتوى إسلامي نافع مع توضيح المصادر.</p></div>
       <div><h4>روابط</h4><p><a href="./index.html">الرئيسية</a><br><a href="./adhkar.html">الأذكار</a><br><a href="./quran.html">القرآن</a></p></div>
-      <div><h4>تواصل</h4><p><a href="https://www.instagram.com/zad_oubaida/" target="_blank" rel="noopener noreferrer">إنستغرام</a></p></div>
+      <div><h4>تواصل</h4><p><a href="https://www.instagram.com/zad_oubaida/" target="_blank" rel="noopener noreferrer">إنستغرام</a><br><a href="./privacy.html">سياسة الخصوصية</a></p></div>
     </div>
-    <p class="privacy-link" style="margin:14px 0 0;text-align:center"><a href="./privacy.html">سياسة الخصوصية</a></p>
-    <div class="footer-bottom">© <span id="year"></span> زاد عبيدة — مشروع أسسه عبيدة. جميع الحقوق محفوظة</div>
+    <div class="footer-bottom">© <span id="year">2026</span> زاد عبيدة — مشروع أسسه عبيدة. جميع الحقوق محفوظة</div>
   </div>
 </footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <button class="back-to-top" id="backToTop" type="button" aria-label="العودة إلى الأعلى">↑</button>
 
-<script src="./assets/data.js"></script>
-<script src="./assets/app.js"></script>
-<script>
-document.getElementById('year').textContent = new Date().getFullYear();
-</script>
-<script src="./assets/mobile-menu.js?v=20261201-2"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script id="zad-feedback-submit">
-(function(){
-  const form=document.getElementById('feedbackForm');
-  if(!form || !window.supabase)return;
-  const client=window.supabase.createClient(
-    'https://yhxreubqxnvqppmqhozf.supabase.co',
-    'sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X'
-  );
-  const status=document.getElementById('feedbackStatus');
-  const submit=document.getElementById('feedbackSubmit');
-  form.addEventListener('submit',async function(event){
-    event.preventDefault();
-    const name=document.getElementById('visitorName').value.trim();
-    const email=document.getElementById('visitorEmail').value.trim();
-    const message=document.getElementById('visitorMessage').value.trim();
-    if(!message){status.textContent='يرجى كتابة رسالتك أولاً.';return;}
-    if(email && !document.getElementById('visitorEmail').checkValidity()){status.textContent='يرجى التأكد من صحة البريد الإلكتروني.';return;}
-    submit.disabled=true;submit.textContent='جارٍ الإرسال...';status.textContent='';
-    const {error}=await client.from('feedback').insert({name:name||null,email:email||null,message});
-    if(error){status.textContent='تعذر إرسال الرسالة الآن. حاول مرة أخرى لاحقًا.';console.error('Feedback submission failed:',error);}
-    else{form.reset();status.textContent='وصلتنا رسالتك بنجاح، شكرًا لمساهمتك!';}
-    submit.disabled=false;submit.textContent='إرسال الرسالة';
-  });
-})();
-</script>
-
-
-<style id="zad-cookie-consent-style">
-#zad-cookie-consent{position:fixed;right:22px;bottom:22px;z-index:1000;width:min(390px,calc(100vw - 32px));padding:20px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);direction:rtl;text-align:right}
-#zad-cookie-consent[hidden]{display:none}
-#zad-cookie-consent h2{font:700 1.35rem 'Cairo',sans-serif;color:var(--primary);margin:0 0 7px}
-#zad-cookie-consent p{font-size:.96rem;line-height:1.85;color:var(--text-muted);margin:0 0 14px}
-#zad-cookie-consent .zad-cookie-actions{display:flex;gap:9px;flex-wrap:wrap}
-#zad-cookie-consent button{min-height:42px;padding:8px 18px;border-radius:var(--radius-sm);font:700 .96rem 'Cairo',sans-serif;cursor:pointer}
-#zad-cookie-accept{background:var(--primary);border:1px solid var(--primary);color:#fff}
-#zad-cookie-reject{background:var(--card);border:1px solid var(--line);color:var(--text)}
-@media(max-width:520px){#zad-cookie-consent{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100vw - 24px);padding:16px}}
-</style>
 <section id="zad-cookie-consent" role="dialog" aria-modal="false" aria-labelledby="zad-cookie-title" aria-describedby="zad-cookie-description" hidden>
   <h2 id="zad-cookie-title">خصوصيتك تهمّنا</h2>
   <p id="zad-cookie-description">قد يستخدم الموقع ملفات تعريف الارتباط وتقنيات التخزين المحلي لحفظ تفضيلاتك وتشغيل بعض الخدمات. اختر ما يناسبك؛ وسيُحفظ اختيارك على هذا الجهاز.</p>
@@ -178,18 +294,123 @@ document.getElementById('year').textContent = new Date().getFullYear();
     <button id="zad-cookie-reject" type="button">لا أوافق</button>
   </div>
 </section>
-<script id="zad-cookie-consent-script">
-(function(){
-  var key='zad_cookie_choice_v1',panel=document.getElementById('zad-cookie-consent');
-  if(!panel)return;
-  var choice=null;
-  try{choice=localStorage.getItem(key)}catch(e){}
-  if(choice!=='accepted'&&choice!=='rejected')panel.hidden=false;
-  function save(value){try{localStorage.setItem(key,value)}catch(e){}panel.hidden=true}
-  document.getElementById('zad-cookie-accept').addEventListener('click',function(){save('accepted')});
-  document.getElementById('zad-cookie-reject').addEventListener('click',function(){save('rejected')});
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('js');
+  $('year').textContent = new Date().getFullYear();
+  function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2600); }
+  var ls = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  /* الوضع الليلي */
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function paint() { var l = root.getAttribute('data-theme') === 'light'; $('themeToggle').textContent = l ? '🌙' : '☀️'; if (meta) meta.content = l ? '#f5f8f4' : '#071410'; }
+  window.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('#themeToggle')) return;
+    e.stopPropagation(); e.preventDefault();
+    var n = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', n); ls.set('zad_theme', n); paint();
+  }, true);
+  paint();
+
+  /* ===== النموذج ===== */
+  var form = $('feedbackForm'), msg = $('visitorMessage'), nameEl = $('visitorName'), mail = $('visitorEmail');
+  var status = $('feedbackStatus'), submit = $('feedbackSubmit'), type = 'اقتراح';
+  var DRAFT = 'zad_feedback_draft', LAST = 'zad_feedback_last';
+
+  /* النوع */
+  $('types').addEventListener('click', function (e) {
+    var b = e.target.closest('.type'); if (!b) return;
+    type = b.dataset.t;
+    $('types').querySelectorAll('.type').forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+    var ph = { 'اقتراح': 'اكتب اقتراحك هنا...', 'ملاحظة أو خطأ': 'صِف المشكلة والصفحة التي ظهرت فيها...', 'ملاحظة على محتوى': 'اذكر الصفحة أو النص الذي تقصده...', 'شكر': 'شاركنا كلمة طيبة أو دعاءً...' };
+    msg.placeholder = ph[type] || ''; saveDraft();
+  });
+
+  /* العدّاد والمسودة */
+  function upd() { var n = msg.value.length, c = $('count'); c.textContent = n + ' / 3000'; c.classList.toggle('warn', n > 2700); }
+  function saveDraft() { ls.set(DRAFT, JSON.stringify({ n: nameEl.value, e: mail.value, m: msg.value, t: type })); }
+  try {
+    var d = JSON.parse(ls.get(DRAFT) || 'null');
+    if (d) { nameEl.value = d.n || ''; mail.value = d.e || ''; msg.value = d.m || ''; if (d.t) { var tb = $('types').querySelector('[data-t="' + d.t + '"]'); if (tb) tb.click(); } }
+  } catch (e) {}
+  upd();
+  var dt; [nameEl, mail, msg].forEach(function (el) { el.addEventListener('input', function () { el.classList.remove('err'); upd(); clearTimeout(dt); dt = setTimeout(saveDraft, 400); }); });
+  msg.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : submit.click(); } });
+
+  /* تحميل Supabase عند الحاجة فقط (أخف وأسرع) */
+  var clientP = null;
+  function getClient() {
+    if (clientP) return clientP;
+    clientP = new Promise(function (res, rej) {
+      function make() { try { res(window.supabase.createClient('https://yhxreubqxnvqppmqhozf.supabase.co', 'sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X')); } catch (e) { rej(e); } }
+      if (window.supabase) return make();
+      var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'; s.async = true;
+      s.onload = make; s.onerror = function () { clientP = null; rej(new Error('load')); };
+      document.head.appendChild(s);
+    });
+    return clientP;
+  }
+  form.addEventListener('focusin', function once() { form.removeEventListener('focusin', once); getClient().catch(function () {}); });
+
+  function setErr(t) { status.className = 'status error'; status.textContent = t; }
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    status.className = 'status'; status.textContent = '';
+    var message = msg.value.trim(), email = mail.value.trim(), name = nameEl.value.trim();
+    if ($('website').value) return;                                            // فخ الروبوتات
+    if (!message) { msg.classList.add('err'); msg.focus(); setErr('يرجى كتابة رسالتك أولاً.'); return; }
+    if (message.length < 5) { msg.classList.add('err'); setErr('رسالتك قصيرة جدًا، أضف بعض التفاصيل من فضلك.'); return; }
+    if (email && !mail.checkValidity()) { mail.classList.add('err'); mail.focus(); setErr('يرجى التأكد من صحة البريد الإلكتروني.'); return; }
+    var last = Number(ls.get(LAST) || 0), wait = 30000 - (Date.now() - last);
+    if (wait > 0) { setErr('انتظر ' + Math.ceil(wait / 1000) + ' ثانية قبل إرسال رسالة أخرى.'); return; }
+    if (!navigator.onLine) { setErr('لا يوجد اتصال بالإنترنت. ما كتبته محفوظ على جهازك، أعد المحاولة عند عودة الاتصال.'); return; }
+
+    submit.disabled = true; submit.innerHTML = '<span class="spin" aria-hidden="true"></span> جارٍ الإرسال...';
+    try {
+      var client = await getClient();
+      var full = '[' + type + ']\n' + message;
+      var r = await client.from('feedback').insert({ name: name || null, email: email || null, message: full });
+      if (r.error) throw r.error;
+      ls.set(LAST, String(Date.now())); ls.del(DRAFT);
+      form.hidden = true; $('done').hidden = false; $('formCard').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      if (navigator.vibrate) try { navigator.vibrate([20, 40, 20]); } catch (e) {}
+    } catch (err) {
+      console.error('Feedback submission failed:', err);
+      setErr('تعذر إرسال الرسالة الآن. ما كتبته محفوظ على جهازك، حاول مرة أخرى لاحقًا.');
+    }
+    submit.disabled = false; submit.textContent = 'إرسال الرسالة';
+  });
+  $('again').addEventListener('click', function () { form.reset(); upd(); msg.placeholder = 'اكتب اقتراحك هنا...'; type = 'اقتراح'; $('types').querySelectorAll('.type').forEach(function (x, i) { x.setAttribute('aria-checked', i === 0 ? 'true' : 'false'); }); $('done').hidden = true; form.hidden = false; msg.focus(); });
+
+  /* ظهور البطاقات + شريط أعلى */
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .08 }); rv.forEach(function (el) { io.observe(el); }); }
+  else rv.forEach(function (el) { el.classList.add('in'); });
+  var top = $('backToTop'), tick = false;
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { top.classList.toggle('show', scrollY > 500); tick = false; }); } }, { passive: true });
+  top.addEventListener('click', function () { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
+    var hero = $('hero'); hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  }
+
+  /* موافقة ملفات الارتباط (نفس المفتاح السابق) */
+  var key = 'zad_cookie_choice_v1', panel = $('zad-cookie-consent'), choice = ls.get(key);
+  if (choice !== 'accepted' && choice !== 'rejected') panel.hidden = false;
+  function saveC(v) { ls.set(key, v); panel.hidden = true; }
+  $('zad-cookie-accept').addEventListener('click', function () { saveC('accepted'); });
+  $('zad-cookie-reject').addEventListener('click', function () { saveC('rejected'); });
 })();
 </script>
-
+<script src="./assets/mobile-menu.js?v=20261201-2"></script>
 </body>
 </html>

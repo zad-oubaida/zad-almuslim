@@ -1942,25 +1942,43 @@
 
   function playAyahAudioFile(s, n, onDoneCallback) {
     var reciter = $('kbReciter').value;
+    var reciterLabel = $('kbReciter').options[$('kbReciter').selectedIndex].text;
     var code = String(s).padStart(3, '0') + String(n).padStart(3, '0');
     var primaryUrl = 'https://everyayah.com/data/' + reciter + '/' + code + '.mp3';
     var fallbackUrl = 'https://everyayah.com/data/Husary_128kbps/' + code + '.mp3';
+    var fallbackTried = false;
+    var completed = false;
 
     ayahAudio.onerror = function () {
-      if (ayahAudio.src !== fallbackUrl) {
+      if (completed) return;
+      if (!fallbackTried && primaryUrl !== fallbackUrl) {
+        fallbackTried = true;
+        $('kbStatus').textContent = 'تعذر تشغيل تسجيل ' + reciterLabel + '؛ جارٍ تجربة التسجيل البديل للحصري...';
         ayahAudio.src = fallbackUrl;
-        ayahAudio.play().catch(function () {});
+        ayahAudio.play().catch(function (err) {
+          if (err && err.name === 'NotAllowedError') {
+            $('kbStatus').textContent = 'يرجى الضغط على تشغيل للسماح بالصوت.';
+          }
+        });
+        return;
       }
+      completed = true;
+      ayahAudio.pause();
+      $('kbStatus').textContent = 'تعذر تحميل هذه الآية حاليًا. جرّب قارئًا آخر أو أعد المحاولة لاحقًا.';
     };
+
     ayahAudio.onended = function () {
+      if (completed) return;
+      completed = true;
       if (typeof onDoneCallback === 'function') onDoneCallback();
     };
+
     ayahAudio.src = primaryUrl;
     ayahAudio.play().catch(function (err) {
-      if (err && err.name !== 'AbortError' && ayahAudio.src !== fallbackUrl) {
-        ayahAudio.src = fallbackUrl;
-        ayahAudio.play().catch(function () {});
+      if (err && err.name === 'NotAllowedError') {
+        $('kbStatus').textContent = 'يرجى السماح بتشغيل الصوت من المتصفح ثم أعد المحاولة.';
       }
+      // أخطاء الشبكة والملف يتعامل معها onerror مع محاولة بديلة واحدة فقط.
     });
   }
 

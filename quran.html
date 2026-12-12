@@ -639,13 +639,14 @@
       text-shadow: none !important;
       background: var(--q-read-bg) !important;
     }
-    .surah-block.hifz .ayah-text.karaoke-now .q-word.karaoke-word-done {
+    /* الكلمات التي اكتمل الاستماع إليها تبقى مكشوفة حتى بعد الانتقال لآية أخرى */
+    .surah-block.hifz .q-word.karaoke-word-done {
       color: #ffffff !important;
       opacity: 1 !important;
       text-shadow: none !important;
       background: transparent !important;
     }
-    .surah-block.hifz .ayah-text.karaoke-now .q-word.karaoke-word-now {
+    .surah-block.hifz .q-word.karaoke-word-now {
       color: #35e68a !important;
       opacity: 1 !important;
       text-shadow: 0 0 9px rgba(53, 230, 138, 0.28) !important;
@@ -2009,10 +2010,17 @@
   }
 
   /* مزامنة بصرية كلمة بكلمة اعتمادًا على مدة ملف الآية وأوزان الكلمات */
-  function clearKaraokeWordState() {
-    document.querySelectorAll('.q-word.karaoke-word-done, .q-word.karaoke-word-now').forEach(function (word) {
-      word.classList.remove('karaoke-word-done', 'karaoke-word-now');
+  function clearKaraokeWordState(ayahEl) {
+    /* عند بدء آية جديدة نعيد ضبط كلمات هذه الآية فقط؛ الكلمات المكتملة في الآيات السابقة تبقى مكشوفة. */
+    var scope = ayahEl || document;
+    scope.querySelectorAll('.q-word.karaoke-word-now').forEach(function (word) {
+      word.classList.remove('karaoke-word-now');
     });
+    if (ayahEl) {
+      ayahEl.querySelectorAll('.q-word.karaoke-word-done').forEach(function (word) {
+        word.classList.remove('karaoke-word-done');
+      });
+    }
   }
 
   function updateKaraokeWordHighlight() {
@@ -2063,9 +2071,9 @@
     $('kbStatus').textContent = '🎧 ' + reciterLabel + ' · سورة ' + surahName(s) + ' (' + n + ')';
     $('kbPauseBtn').textContent = '⏸ إيقاف';
 
-    clearKaraokeWordState();
     document.querySelectorAll('.ayah-text.karaoke-now').forEach(function (x) { x.classList.remove('karaoke-now'); });
     var elAyah = $('a' + s + '-' + n);
+    if (elAyah) clearKaraokeWordState(elAyah);
     if (elAyah) {
       elAyah.classList.add('karaoke-now');
       gentleEnsureVisible(elAyah);

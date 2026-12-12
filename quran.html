@@ -1978,20 +1978,9 @@
 
     ayahAudio.onerror = function () {
       if (completed) return;
-      if (!fallbackTried && primaryUrl !== fallbackUrl) {
-        fallbackTried = true;
-        $('kbStatus').textContent = 'تعذر تشغيل تسجيل ' + reciterLabel + '؛ جارٍ تجربة التسجيل البديل للحصري...';
-        ayahAudio.src = fallbackUrl;
-        ayahAudio.play().catch(function (err) {
-          if (err && err.name === 'NotAllowedError') {
-            $('kbStatus').textContent = 'يرجى الضغط على تشغيل للسماح بالصوت.';
-          }
-        });
-        return;
-      }
       completed = true;
       ayahAudio.pause();
-      $('kbStatus').textContent = 'تعذر تحميل هذه الآية حاليًا. جرّب قارئًا آخر أو أعد المحاولة لاحقًا.';
+      $('kbStatus').textContent = 'تعذر تحميل تسجيل ' + reciterLabel + ' لهذه الآية. لم نشغّل قارئًا بديلًا حتى لا تسمع صوت قارئ مختلف عن اختيارك. جرّب قارئًا آخر أو أعد المحاولة لاحقًا.';
     };
 
     ayahAudio.onended = function () {

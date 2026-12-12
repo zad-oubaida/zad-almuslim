@@ -2023,8 +2023,8 @@
     if (!words.length) return;
 
     var weights = words.map(function (word) {
-      var clean = word.textContent.replace(/[\u064B-\\u065F\\u0670\\u0640]/g, '');
-      var letters = (clean.match(/[\u0621-\\u064A]/g) || []).length;
+      var clean = word.textContent.replace(/[\u064B-\u065F\u0670\u0640]/g, '');
+      var letters = (clean.match(/[\u0621-\u064A]/g) || []).length;
       var pause = /[۝۞،؛:.!?؟]$/.test(word.textContent.trim()) ? 0.65 : 0;
       return Math.max(1, letters) + pause;
     });

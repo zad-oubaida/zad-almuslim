@@ -376,9 +376,20 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex: 1 1 220px;
+      min-width: 0;
+      min-height: 24px;
       font-weight: 700;
       color: #ffe39c;
       font-size: 0.95rem;
+      overflow: hidden;
+    }
+    #tpStatusText {
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
     .mic-dot {
       width: 11px;
@@ -413,17 +424,40 @@
       border: 1px dashed rgba(230, 194, 116, 0.35);
       border-radius: 12px;
       padding: 9px 14px;
+      box-sizing: border-box;
       font-size: 0.92rem;
       color: #d6e4ea;
-      min-height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      height: 66px;
+      min-height: 66px;
+      max-height: 66px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) 1.25em;
+      align-content: start;
+      gap: 4px;
+      overflow: hidden;
+    }
+    #tpHeardText {
+      display: -webkit-box;
+      min-width: 0;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow-wrap: anywhere;
+      line-height: 1.45;
     }
     .tp-err-alert {
+      display: block;
+      min-width: 0;
+      min-height: 1.25em;
+      max-height: 1.25em;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
       color: #ff8a80;
       font-weight: 700;
+      line-height: 1.25em;
     }
 
     /* 🎧 شريط الاستماع المتزامن من مكتبة قراء زاد عبيدة */

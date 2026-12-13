@@ -50,6 +50,7 @@ const CORE_ASSETS = [
   './articles.html',
   './about.html',
   './opinions.html',
+  './fatwa.html',
   './quran-audio.html',
   './sahihayn.html',
   './privacy.html',

@@ -142,10 +142,7 @@ hanbali:{name:'المذهب الحنبلي',intro:'ينسب إلى الإمام 
 
 function filter(){var q=search.value.trim().toLowerCase(),t=topic.value,shown=0;cards.forEach(function(c){var ok=(!t||c.dataset.topic===t)&&(!q||(c.dataset.search+' '+c.textContent).toLowerCase().includes(q));c.hidden=!ok;if(ok)shown++});$('noResults').hidden=shown>0}
 search.addEventListener('input',filter);topic.addEventListener('change',filter);
-var clientP=null;
-function getClient(){if(clientP)return clientP;clientP=new Promise(function(resolve,reject){function make(){try{resolve(window.supabase.createClient('https://yhxreubqxnvqppmqhozf.supabase.co','sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X'))}catch(e){reject(e)}}if(window.supabase)return make();var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.async=true;s.onload=make;s.onerror=function(){clientP=null;reject(new Error('load'))};document.head.appendChild(s)});return clientP}
 var form=$('questionForm'),status=$('qStatus'),submit=$('qSubmit');
-form.addEventListener('focusin',function once(){form.removeEventListener('focusin',once);getClient().catch(function(){})});
 form.addEventListener('submit',async function(e){e.preventDefault();status.className='status';status.textContent='';
 var message=$('qMessage').value.trim(),email=$('qEmail').value.trim(),name=$('qName').value.trim();
 if($('qWebsite').value)return;
@@ -155,8 +152,9 @@ var last=0;try{last=Number(localStorage.getItem('zad_fatwa_last')||0)}catch(e){}
 if(Date.now()-last<60000){status.className='status error';status.textContent='انتظر قليلًا قبل إرسال سؤال آخر.';return}
 if(!navigator.onLine){status.className='status error';status.textContent='لا يوجد اتصال بالإنترنت. حاول مجددًا عند عودته.';return}
 submit.disabled=true;submit.textContent='جارٍ إرسال السؤال...';
-try{var client=await getClient();var full='[سؤال فتوى - قيد المراجعة]\nالموضوع: '+$('qTopic').value+'\nالمذهب المطلوب: '+$('qSchool').value+'\nالسؤال: '+message;
-var r=await client.from('feedback').insert({name:name||null,email:email||null,message:full});if(r.error)throw r.error;
+try{var full='[سؤال فتوى - قيد المراجعة]\nالموضوع: '+$('qTopic').value+'\nالمذهب المطلوب: '+$('qSchool').value+'\nالسؤال: '+message;
+var r=await fetch('https://yhxreubqxnvqppmqhozf.supabase.co/functions/v1/submit-fatwa-question',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X'},body:JSON.stringify({name:name,email:email,message:full})});
+var result=await r.json().catch(function(){return {}});if(!r.ok||!result.ok){if(r.status===429)throw new Error('rate_limited');throw new Error(result.error||'submit_failed')}
 try{localStorage.setItem('zad_fatwa_last',String(Date.now()))}catch(e){}
 form.reset();status.className='status ok';status.textContent='وصل سؤالك بنجاح إلى صندوق المراجعة. لم تصدر فتوى بعد، وسيُنظر فيه عند توفر مراجعة علمية مؤهلة.';
 }catch(err){console.error('Fatwa question submission failed:',err);status.className='status error';status.textContent='تعذر إرسال السؤال الآن. حاول مرة أخرى لاحقًا.'}

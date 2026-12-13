@@ -607,6 +607,7 @@ footer a:hover{color:var(--mint)}
   function filtered() {
     var q = norm($('search').value), words = q ? q.split(' ') : [];
     return D.filter(function (d) {
+      if (PAGE_CATEGORY && d.c !== PAGE_CATEGORY) return false;
       if (fCat === 'fav') { if (favs.indexOf(d.id) < 0) return false; } else if (fCat !== 'all' && d.c !== fCat) return false;
       if (fType === 'i' || fType === 'x') { if (d.k !== fType) return false; } else if (fType === 'n' && !d.n) return false;
       return words.every(function (w) { return d.key.indexOf(w) >= 0; });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#071410">
-<meta name="description" content="مكتبة أحكام شرعية موثقة: الطهارة والصلاة والسنن والزكاة والصيام والحج والمعاملات والأسرة، مع أدلتها وأقوال المذاهب الأربعة — زاد عبيدة.">
+<meta name="description" content="مكتبة الفتاوى والأحكام الشرعية في زاد عبيدة، مرتبة حسب أبواب الفقه مع عرض الأقوال بحسب المذاهب الأربعة وأدلتها.">
 <meta name="robots" content="index,follow">
 <title>الفتاوى والأحكام الشرعية — زاد عبيدة</title>
 <link rel="canonical" href="https://zad-oubaida.github.io/zad-almuslim/fatwa.html">
@@ -221,9 +221,29 @@ footer a:hover{color:var(--mint)}
   .footer-inner{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero h1 .w{opacity:1;filter:none;transform:none}.pat-glow{display:none}.emblem path,.emblem circle,.emblem line,.check circle,.check path{stroke-dashoffset:0}}
+
+.school-choice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.school-choice button{min-height:46px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:800;font-size:.86rem;transition:.2s}
+.school-choice button:hover,.school-choice button[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
+.school-result{padding:14px 16px;margin:10px 0;border:1px solid var(--gold);border-radius:14px;background:var(--gold-soft)}
+.school-result h4{font:700 1.2rem Amiri,serif;color:var(--mint);margin-bottom:5px}
+.school-result p{font-size:.92rem}
+.school-result .school-caveat{margin-top:8px;color:var(--muted);font-size:.84rem}
+.category-directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 30px}
+.category-tile{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:.2s}
+.category-tile:hover{border-color:var(--gold);transform:translateY(-2px);background:var(--card2)}
+.category-tile .ci{font-size:1.6rem}
+.category-tile b{display:block;color:var(--mint)}
+.category-tile small{color:var(--muted)}
+.fatwa-home .tools,.fatwa-home .chips,.fatwa-home .res,.fatwa-home .list,.fatwa-home .empty,.fatwa-home .schools,.fatwa-home .mz-pick{display:none!important}
+.fatwa-section .mz-pick,.fatwa-section #cats,.fatwa-section #types,.fatwa-section .category-directory{display:none!important}
+.fatwa-section .library-back{display:inline-flex;margin:0 0 18px;padding:8px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);color:var(--gold);font-weight:800}
+@media(max-width:700px){.category-directory{grid-template-columns:repeat(2,minmax(0,1fr))}.school-choice{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.category-directory{grid-template-columns:1fr}}
+
 </style>
 </head>
-<body>
+<body class="fatwa-home">
 <a href="#main" class="skip-link">تخطَّ إلى المحتوى</a>
 <div id="bar" aria-hidden="true"></div>
 
@@ -248,14 +268,26 @@ footer a:hover{color:var(--mint)}
       <circle class="m" pathLength="1" cx="50" cy="28" r="2.5"/>
     </svg>
     <div class="bismillah">﴿ فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ ﴾</div>
-    <h1><span class="w" style="--i:0">الفتاوى</span> <span class="w g" style="--i:1">والأحكام الشرعية</span></h1>
-    <p class="lead">أحكام موثّقة بأدلتها من القرآن والسنة الصحيحة، مع أقوال المذاهب الأربعة بأمانة، وترجيحات الشيخ ابن عثيمين رحمه الله حيث تثبت.</p>
+    <h1><span class="w" style="--i:0">مكتبة</span> <span class="w g" style="--i:1">الفتاوى والأحكام</span></h1>
+    <p class="lead">اختر بابًا فقهيًا للوصول إلى المسائل، ثم اختر المذهب الذي تريد معرفة الحكم وفقه. تُعرض الأقوال المنقولة والأدلة المتاحة مع بيان مواضع عدم اكتمال التوثيق.</p>
     <div class="hstats"><div><b id="hsN">0</b><span>مسألة موثقة</span></div><div><b id="hsC">0</b><span>أبواب</span></div><div><b id="hsE">0</b><span>دليلًا</span></div><div><b>4</b><span>مذاهب</span></div></div>
   </div>
 </header>
 
 <main class="wrap" id="main">
   <div class="card notice"><strong>تنبيه مهم:</strong> هذه الصفحة مادة تعليمية تجمع الأدلة وأقوال أهل العلم، وليست فتوى في واقعتك الخاصة. أقوال المذاهب منقولة <b>باختصار وبالمعنى</b> من كتب المذاهب المعتمدة، وقد تتغير الفتوى بتغيّر الحال والمقصد؛ فارجع لعالم مؤهل في مسألتك، وللتثبت من الأحاديث راجع <a href="https://dorar.net" target="_blank" rel="noopener noreferrer">الدرر السنية</a>، ولفتاوى الشيخ ابن عثيمين <a href="https://binothaimeen.net" target="_blank" rel="noopener noreferrer">موقع مؤسسته الرسمي</a>. والأسئلة المرسلة تبقى قيد المراجعة ولا تُعد جوابًا معتمدًا.</div>
+
+  <section class="category-directory" aria-label="أبواب الفتاوى">
+    <a class="category-tile" href="./fatwa-tahara.html"><span class="ci" aria-hidden="true">🚿</span><span><b>الطهارة</b><small>8 مسائل</small></span></a>
+    <a class="category-tile" href="./fatwa-salah.html"><span class="ci" aria-hidden="true">🕌</span><span><b>الصلاة</b><small>10 مسائل</small></span></a>
+    <a class="category-tile" href="./fatwa-sunan.html"><span class="ci" aria-hidden="true">🌙</span><span><b>السنن والنوافل</b><small>11 مسائل</small></span></a>
+    <a class="category-tile" href="./fatwa-zakah.html"><span class="ci" aria-hidden="true">💰</span><span><b>الزكاة</b><small>5 مسائل</small></span></a>
+    <a class="category-tile" href="./fatwa-siyam.html"><span class="ci" aria-hidden="true">🌓</span><span><b>الصيام</b><small>5 مسائل</small></span></a>
+    <a class="category-tile" href="./fatwa-hajj.html"><span class="ci" aria-hidden="true">🕋</span><span><b>الحج والعمرة</b><small>4 مسائل</small></span></a>
+    <a class="category-tile" href="./fatwa-muamalat.html"><span class="ci" aria-hidden="true">🤝</span><span><b>المعاملات</b><small>15 مسائل</small></span></a>
+    <a class="category-tile" href="./fatwa-usra.html"><span class="ci" aria-hidden="true">🏠</span><span><b>الأسرة</b><small>6 مسائل</small></span></a>
+    <a class="category-tile" href="./fatwa-adab.html"><span class="ci" aria-hidden="true">🤍</span><span><b>الآداب والأخلاق</b><small>6 مسائل</small></span></a>
+  </section>
 
   <section class="card mz-pick" aria-labelledby="mzT">
     <h2 id="mzT">🧭 اختر مذهبك الفقهي</h2>
@@ -573,12 +605,11 @@ footer a:hover{color:var(--mint)}
 
   /* ================== العرض ================== */
   function card(d) {
-    var c = CN[d.c], f = favs.indexOf(d.id) >= 0, mi = SK.indexOf(mine);
+    var c = CN[d.c], f = favs.indexOf(d.id) >= 0;
     var tags = '<span class="tag">' + c[2] + ' ' + c[1] + '</span><span class="tag ' + (d.k === 'i' ? 'i' : 'x') + '">' + (d.k === 'i' ? 'لا خلاف مذكور في البطاقة' : '⚖️ فيها خلاف') + '</span>' + (d.n ? '<span class="tag u">ترجيح ابن عثيمين</span>' : '');
-    var h = '<article class="card fc" id="f-' + d.id + '" data-id="' + d.id + '"><div class="meta">' + tags + '</div><h3>' + esc(d.q) + '</h3><p class="ans">' + esc(d.a) + '</p>';
-    if (d.z && mi >= 0) h += '<div class="mine"><b>قول المذهب ' + SN[mi] + ':</b> ' + esc(d.z[mi]) + '</div>';
+    var choices = SK.map(function(k,i){ return '<button type="button" data-school-choice="'+k+'" aria-pressed="false">المذهب '+SN[i]+'</button>'; }).join('');
+    var h = '<article class="card fc" id="f-' + d.id + '" data-id="' + d.id + '"><div class="meta">' + tags + '</div><h3>' + esc(d.q) + '</h3><p class="sec-sub">اختر المذهب لعرض الحكم المنقول عنه في هذه المسألة.</p><div class="school-choice" role="group" aria-label="اختر المذهب الفقهي">' + choices + '</div><div class="school-result" hidden aria-live="polite"></div>';
     if (d.e && d.e.length) h += '<details class="evd"><summary>📚 الأدلة (' + ar(d.e.length) + ')</summary><div class="dbody">' + d.e.map(function (x) { return '<div class="ev"><q>' + esc(x[0]) + '</q><small>' + (x[2] ? '<a href="' + esc(x[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[1]) + '</a>' : esc(x[1])) + '</small></div>'; }).join('') + '</div></details>';
-    if (d.z) h += '<details class="mzd"' + (mi < 0 ? '' : '') + '><summary>⚖️ أقوال المذاهب الأربعة</summary><div class="dbody"><div class="mzg">' + d.z.map(function (t, i) { return '<div class="mzc' + (i === mi ? ' me' : '') + '"><b>' + SN[i] + '</b>' + esc(t) + '</div>'; }).join('') + '</div></div></details>';
     if (d.n) h += '<div class="ibn"><b>من ترجيحات الشيخ ابن عثيمين رحمه الله (بالمعنى):</b> ' + esc(d.n) + '</div>';
     h += '<div class="acts"><button type="button" data-a="fav" class="' + (f ? 'on' : '') + '">' + (f ? '♥ في المفضلة' : '♡ المفضلة') + '</button><button type="button" data-a="copy">📋 نسخ</button><button type="button" data-a="share">🔗 مشاركة</button><button type="button" data-a="ask">✍️ اسأل عن حالتك</button></div></article>';
     return h;
@@ -600,11 +631,23 @@ footer a:hover{color:var(--mint)}
   }
   var st; $('search').addEventListener('input', function () { clearTimeout(st); st = setTimeout(render, 140); });
   $('randomBtn').addEventListener('click', function () {
-    fCat = 'all'; fType = 'all'; $('search').value = ''; renderChips(); render();
-    var d = D[Math.floor(Math.random() * D.length)], el = document.getElementById('f-' + d.id);
+    fCat = PAGE_CATEGORY || 'all'; fType = 'all'; $('search').value = ''; renderChips(); render();
+    var pool = PAGE_CATEGORY ? D.filter(function(x){return x.c === PAGE_CATEGORY;}) : D;
+    var d = pool[Math.floor(Math.random() * pool.length)], el = document.getElementById('f-' + d.id);
     if (el) { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); el.classList.add('hit'); history.replaceState(null, '', '#f-' + d.id); }
   });
   $('list').addEventListener('click', function (e) {
+    var schoolBtn = e.target.closest('[data-school-choice]');
+    if (schoolBtn) {
+      var schoolCard = schoolBtn.closest('[data-id]'), schoolFatwa = byId[schoolCard.dataset.id];
+      var schoolKey = schoolBtn.dataset.schoolChoice, schoolIndex = SK.indexOf(schoolKey), schoolName = SN[schoolIndex];
+      schoolCard.querySelectorAll('[data-school-choice]').forEach(function(btn){btn.setAttribute('aria-pressed',String(btn===schoolBtn));});
+      var specific = schoolFatwa.z && schoolFatwa.z[schoolIndex];
+      var panel = schoolCard.querySelector('.school-result');
+      panel.innerHTML = '<h4>حكم المسألة وفق المذهب ' + schoolName + '</h4><p>' + esc(specific || schoolFatwa.a) + '</p>' + (specific ? '<p class="school-caveat">هذا نقل مختصر بالمعنى، وتفاصيل المسألة وأدلتها في قسم الأدلة أدناه.</p>' : '<p class="school-caveat">لم تتوفر في هذه البطاقة نسبة تفصيلية موثقة لهذا المذهب؛ لذلك نعرض خلاصة المسألة دون نسبتها إليه. لا يُعد ذلك بيانًا مستقلًا لمذهب ' + schoolName + '.</p>');
+      panel.hidden = false;
+      return;
+    }
     var b = e.target.closest('[data-a]'); if (!b) return;
     var el = b.closest('[data-id]'), d = byId[el.dataset.id], a = b.dataset.a;
     if (a === 'fav') { var i = favs.indexOf(d.id); if (i >= 0) favs.splice(i, 1); else favs.push(d.id); ls.s('zad_fatwa_fav', JSON.stringify(favs)); renderChips(); render(); }
@@ -637,7 +680,8 @@ footer a:hover{color:var(--mint)}
     if (q.length < 8) { box.hidden = true; return; }
     var words = q.split(' ').filter(function (w) { return w.length > 2; });
     if (!words.length) { box.hidden = true; return; }
-    var sc = D.map(function (d) { var n = 0; words.forEach(function (w) { if (d.key.indexOf(w) >= 0) n++; }); return [n, d]; }).filter(function (x) { return x[0] >= Math.max(2, Math.ceil(words.length / 2)); }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 3);
+    var candidates = PAGE_CATEGORY ? D.filter(function(d){return d.c === PAGE_CATEGORY;}) : D;
+    var sc = candidates.map(function (d) { var n = 0; words.forEach(function (w) { if (d.key.indexOf(w) >= 0) n++; }); return [n, d]; }).filter(function (x) { return x[0] >= Math.max(2, Math.ceil(words.length / 2)); }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 3);
     if (!sc.length) { box.hidden = true; return; }
     box.hidden = false; box.innerHTML = '<b>قد تجد جوابك في هذه المسائل:</b>' + sc.map(function (x) { return '<a href="#f-' + x[1].id + '" data-jump="' + x[1].id + '">← ' + esc(x[1].q) + '</a>'; }).join('');
   }

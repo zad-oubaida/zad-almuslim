@@ -25,7 +25,17 @@ a{color:inherit}button,input{font:inherit;color:inherit}.wrap{width:min(1100px,9
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid color-mix(in srgb,var(--gold) 55%,var(--line))}
 .brand b{color:var(--mint);font:700 1.38rem Amiri,serif}
-.tools{display:flex;gap:8px;align-items:center}
+.tools{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
+.site-links{display:flex;align-items:center;justify-content:center;gap:3px;flex:1;min-width:0;flex-wrap:wrap}
+.site-links>a,.site-group>summary{display:inline-flex;align-items:center;gap:4px;padding:5px 7px;border:1px solid transparent;border-radius:9px;text-decoration:none;white-space:nowrap;color:var(--muted);font-size:.82rem;font-weight:700;line-height:1.5;cursor:pointer;list-style:none;transition:.2s}
+.site-group>summary::-webkit-details-marker{display:none}
+.site-links>a:hover,.site-group>summary:hover,.site-group[open]>summary{color:var(--gold);border-color:var(--line);background:var(--card2)}
+.site-links>a[aria-current=page]{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,var(--line));background:var(--gs)}
+.site-group{display:inline-flex;align-items:center;flex:0 0 auto}
+.site-group-list{display:none;align-items:center;gap:3px;flex-wrap:wrap}
+.site-group[open] .site-group-list{display:flex}
+.site-group-list a{display:inline-flex;align-items:center;padding:5px 7px;border:1px solid var(--line);border-radius:8px;text-decoration:none;white-space:nowrap;color:var(--muted);font-size:.8rem;font-weight:600;transition:.2s}
+.site-group-list a:hover{color:var(--gold);background:var(--card2);border-color:var(--gold)}
 .ibtn{min-width:40px;height:40px;padding:0 12px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:1rem;text-decoration:none;transition:.2s}
 .ibtn:hover{border-color:var(--gold);background:var(--card2)}
 /* الواجهة */
@@ -93,6 +103,7 @@ dialog[open]{animation:dl .3s ease}@keyframes dl{from{opacity:0;transform:transl
 .df{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:14px 22px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--card)}
 .df .g{display:flex;gap:8px}.sm{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:600;transition:.2s}.sm:hover{border-color:var(--gold);color:var(--gold)}.sm.on{border-color:var(--gold);color:var(--gold);background:var(--gs)}
 #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);background:var(--primary);color:#fff;padding:9px 22px;border-radius:12px;opacity:0;transition:.3s;z-index:9999;pointer-events:none;font-weight:600}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.nav-in{padding:8px 0 0}.site-links{order:3;flex:0 0 100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.site-links::-webkit-scrollbar{display:none}.site-group{flex:0 0 auto}.site-group-list{flex-wrap:nowrap}.site-links>a,.site-group>summary{flex:0 0 auto}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.grid{grid-template-columns:1fr}.bar2{grid-template-columns:1fr}.steps{grid-template-columns:repeat(5,minmax(70px,1fr));overflow-x:auto;padding-bottom:4px}.stp small{display:none}.tile{min-height:0}.seal{width:90px;height:90px}.db{padding:8px 18px 18px}.q{font-size:1.2rem;padding:14px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.seal .ln{stroke-dashoffset:0}.seal image{opacity:1}.pat-glow{display:none}}
@@ -100,7 +111,16 @@ dialog[open]{animation:dl .3s ease}@keyframes dl{from{opacity:0;transform:transl
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
-<nav class="nav"><div class="wrap nav-in"><a class="brand" href="./index.html"><img src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة" width="40" height="40"><b>زاد عبيدة</b></a><div class="tools"><a class="ibtn" href="./index.html">الرئيسية</a><button class="ibtn" id="theme" type="button" aria-label="تبديل المظهر">◐</button></div></div></nav>
+<nav class="nav" aria-label="التنقل الرئيسي"><div class="wrap nav-in">
+<a class="brand" href="./index.html"><img src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة" width="40" height="40"><b>زاد عبيدة</b></a>
+<div class="site-links" id="siteLinks" aria-label="صفحات الموقع">
+<a href="./index.html">الرئيسية</a><a href="./account.html">حسابي</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><a href="./fatwa.html">الفتاوى</a><a href="./sahihayn.html">الصحيحان</a><a href="./wamda.html" aria-current="page">ومضة</a>
+<details class="site-group"><summary>أذكار المسلم <span aria-hidden="true">⌄</span></summary><div class="site-group-list"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html">أذكار الصباح</a><a href="./azkar-evening.html">أذكار المساء</a><a href="./azkar-sleep.html">أذكار النوم</a><a href="./index.html#mine">أذكاري</a></div></details>
+<details class="site-group"><summary>زاد عبيدة <span aria-hidden="true">⌄</span></summary><div class="site-group-list"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></details>
+<details class="site-group"><summary>مزيد <span aria-hidden="true">⌄</span></summary><div class="site-group-list"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a></div></details>
+</div>
+<div class="tools"><button class="ibtn" id="theme" type="button" aria-label="تبديل المظهر">◐</button></div>
+</div></nav>
 
 <header class="hero" id="hero"><div class="pat" aria-hidden="true"></div><div class="pat-glow" aria-hidden="true"></div>
 <div class="wrap">

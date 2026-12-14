@@ -20,22 +20,24 @@ body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--tex
 a{color:inherit}button,input{font:inherit;color:inherit}.wrap{width:min(1100px,92%);margin-inline:auto}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
 #bar{position:fixed;top:0;inset-inline:0;height:3px;z-index:200;background:linear-gradient(90deg,var(--primary),var(--gold));transform-origin:right;transform:scaleX(0)}
-.nav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.hd{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:initial;gap:12px;min-height:66px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
 .brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid color-mix(in srgb,var(--gold) 55%,var(--line))}
-.brand b{color:var(--mint);font:700 1.38rem Amiri,serif}
-.tools{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
-.site-links{display:flex;align-items:center;justify-content:center;gap:3px;flex:1;min-width:0;flex-wrap:wrap}
-.site-links>a,.site-group>summary{display:inline-flex;align-items:center;gap:4px;padding:5px 7px;border:1px solid transparent;border-radius:9px;text-decoration:none;white-space:nowrap;color:var(--muted);font-size:.82rem;font-weight:700;line-height:1.5;cursor:pointer;list-style:none;transition:.2s}
-.site-group>summary::-webkit-details-marker{display:none}
-.site-links>a:hover,.site-group>summary:hover,.site-group[open]>summary{color:var(--gold);border-color:var(--line);background:var(--card2)}
-.site-links>a[aria-current=page]{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,var(--line));background:var(--gs)}
-.site-group{display:inline-flex;align-items:center;flex:0 0 auto}
-.site-group-list{display:none;align-items:center;gap:3px;flex-wrap:wrap}
-.site-group[open] .site-group-list{display:flex}
-.site-group-list a{display:inline-flex;align-items:center;padding:5px 7px;border:1px solid var(--line);border-radius:8px;text-decoration:none;white-space:nowrap;color:var(--muted);font-size:.8rem;font-weight:600;transition:.2s}
-.site-group-list a:hover{color:var(--gold);background:var(--card2);border-color:var(--gold)}
+.brand b{color:var(--mint);font:700 1.38rem Amiri,serif;white-space:nowrap}
+.nav{position:static;display:flex;align-items:center;justify-content:center;gap:2px;margin-inline:auto;min-width:0;flex-wrap:nowrap;white-space:nowrap;background:transparent;border:0;backdrop-filter:none}
+.nav>a{display:block;padding:7px 8px;border:1px solid transparent;border-radius:9px;text-decoration:none;white-space:nowrap;color:var(--muted);font-size:.88rem;font-weight:700;transition:.2s}
+.nav>a:hover,.nav>a.on{color:var(--gold);background:var(--gs);border-color:color-mix(in srgb,var(--gold) 35%,var(--line))}
+.nav .dropdown{position:relative;flex:0 0 auto}
+.nav .dropdown-trigger{display:block;padding:7px 8px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font:700 .88rem Cairo,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:.2s}
+.nav .dropdown-trigger:hover,.nav .dropdown.open .dropdown-trigger{color:var(--gold);background:var(--gs);border-color:var(--line)}
+.nav .dropdown-content{display:none;position:absolute;top:100%;right:0;z-index:130;min-width:180px;padding:8px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.nav .dropdown-content a{display:block;padding:9px 14px;text-decoration:none;color:var(--text);white-space:nowrap;font-size:.88rem}
+.nav .dropdown-content a:hover{background:var(--card2);color:var(--gold)}
+.nav .dropdown.open .dropdown-content{display:block}
+@media(hover:hover){.nav .dropdown:hover .dropdown-content{display:block}}
+.tools{display:flex;gap:8px;align-items:center;flex:0 0 auto;margin-inline-start:0}
+#mn{display:none}
 .ibtn{min-width:40px;height:40px;padding:0 12px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:1rem;text-decoration:none;transition:.2s}
 .ibtn:hover{border-color:var(--gold);background:var(--card2)}
 /* الواجهة */
@@ -104,6 +106,18 @@ dialog[open]{animation:dl .3s ease}@keyframes dl{from{opacity:0;transform:transl
 .df .g{display:flex;gap:8px}.sm{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:600;transition:.2s}.sm:hover{border-color:var(--gold);color:var(--gold)}.sm.on{border-color:var(--gold);color:var(--gold);background:var(--gs)}
 #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);background:var(--primary);color:#fff;padding:9px 22px;border-radius:12px;opacity:0;transition:.3s;z-index:9999;pointer-events:none;font-weight:600}#toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:850px){.nav-in{padding:8px 0 0}.site-links{order:3;flex:0 0 100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.site-links::-webkit-scrollbar{display:none}.site-group{flex:0 0 auto}.site-group-list{flex-wrap:nowrap}.site-links>a,.site-group>summary{flex:0 0 auto}}
+@media(max-width:1100px) and (min-width:901px){.nav-in{gap:8px;padding-inline:10px}.nav>a,.nav .dropdown-trigger{padding:6px 5px;font-size:.78rem}.brand b{font-size:1.22rem}}
+@media(max-width:900px){
+.nav-in{justify-content:space-between;gap:10px;min-height:66px}
+.nav{display:none;position:absolute;top:100%;inset-inline:0;align-items:stretch;flex-direction:column;gap:3px;margin:0;padding:10px 14px 14px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;box-shadow:0 14px 30px rgba(0,0,0,.25);max-height:75vh;overflow-y:auto;white-space:normal}
+.nav.open{display:flex}
+.nav>a,.nav .dropdown-trigger{width:100%;text-align:right;padding:10px 12px;font-size:.95rem}
+.nav .dropdown{width:100%}
+.nav .dropdown-content{position:static;min-width:0;width:100%;margin-top:3px;padding:4px 8px;background:var(--card2);border:0;border-radius:10px;box-shadow:none}
+.nav .dropdown-content a{padding:8px 12px;white-space:normal}
+#mn{display:grid}
+.tools{margin-inline-start:auto}
+}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.grid{grid-template-columns:1fr}.bar2{grid-template-columns:1fr}.steps{grid-template-columns:repeat(5,minmax(70px,1fr));overflow-x:auto;padding-bottom:4px}.stp small{display:none}.tile{min-height:0}.seal{width:90px;height:90px}.db{padding:8px 18px 18px}.q{font-size:1.2rem;padding:14px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.seal .ln{stroke-dashoffset:0}.seal image{opacity:1}.pat-glow{display:none}}
@@ -111,16 +125,16 @@ dialog[open]{animation:dl .3s ease}@keyframes dl{from{opacity:0;transform:transl
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
-<nav class="nav" aria-label="التنقل الرئيسي"><div class="wrap nav-in">
+<header class="hd"><div class="wrap nav-in">
 <a class="brand" href="./index.html"><img src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة" width="40" height="40"><b>زاد عبيدة</b></a>
-<div class="site-links" id="siteLinks" aria-label="صفحات الموقع">
-<a href="./index.html">الرئيسية</a><a href="./account.html">حسابي</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><a href="./fatwa.html">الفتاوى</a><a href="./sahihayn.html">الصحيحان</a><a href="./wamda.html" aria-current="page">ومضة</a>
-<details class="site-group"><summary>أذكار المسلم <span aria-hidden="true">⌄</span></summary><div class="site-group-list"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html">أذكار الصباح</a><a href="./azkar-evening.html">أذكار المساء</a><a href="./azkar-sleep.html">أذكار النوم</a><a href="./index.html#mine">أذكاري</a></div></details>
-<details class="site-group"><summary>زاد عبيدة <span aria-hidden="true">⌄</span></summary><div class="site-group-list"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></details>
-<details class="site-group"><summary>مزيد <span aria-hidden="true">⌄</span></summary><div class="site-group-list"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a></div></details>
-</div>
-<div class="tools"><button class="ibtn" id="theme" type="button" aria-label="تبديل المظهر">◐</button></div>
-</div></nav>
+<nav class="nav" id="nv" aria-label="التنقل الرئيسي">
+<a href="./index.html">الرئيسية</a><a href="./account.html">حسابي</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><a href="./fatwa.html">الفتاوى</a><a href="./wamda.html" class="on" aria-current="page">ومضة</a><a href="./sahihayn.html">الصحيحان</a>
+<div class="dropdown"><button class="dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false">أذكار المسلم <span class="caret" aria-hidden="true">⌄</span></button><div class="dropdown-content"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html">أذكار الصباح</a><a href="./azkar-evening.html">أذكار المساء</a><a href="./azkar-sleep.html">أذكار النوم</a><a href="./index.html#mine">أذكاري</a></div></div>
+<div class="dropdown"><button class="dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false">زاد عبيدة <span class="caret" aria-hidden="true">⌄</span></button><div class="dropdown-content"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></div>
+<div class="dropdown"><button class="dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false">مزيد <span class="caret" aria-hidden="true">⌄</span></button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a></div></div>
+</nav>
+<div class="tools"><button class="ibtn" id="theme" type="button" aria-label="تبديل المظهر">◐</button><button class="ibtn" id="mn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nv">☰</button></div>
+</div></header>
 
 <header class="hero" id="hero"><div class="pat" aria-hidden="true"></div><div class="pat-glow" aria-hidden="true"></div>
 <div class="wrap">
@@ -256,6 +270,15 @@ $('dT').textContent=it.h;$('dP').textContent=it.l;$('dB').onclick=function(){ope
 $('yr').textContent=new Date().getFullYear();
 function meta(){var m=document.querySelector('meta[name=theme-color]');m.content=document.documentElement.getAttribute('data-theme')==='light'?'#f5f8f4':'#081410'}meta();
 $('theme').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);meta();try{localStorage.setItem('zad_theme',n)}catch(e){}};
+var nav=$('nv'),menu=$('mn');
+menu.onclick=function(){var opened=nav.classList.toggle('open');this.setAttribute('aria-expanded',opened?'true':'false');this.textContent=opened?'✕':'☰'};
+nav.addEventListener('click',function(e){
+ var trigger=e.target.closest('.dropdown-trigger');
+ if(trigger){e.preventDefault();var box=trigger.closest('.dropdown'),opened=box.classList.toggle('open');trigger.setAttribute('aria-expanded',opened?'true':'false');Array.prototype.forEach.call(nav.querySelectorAll('.dropdown'),function(other){if(other!==box){other.classList.remove('open');var b=other.querySelector('.dropdown-trigger');if(b)b.setAttribute('aria-expanded','false')}});return}
+ if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';Array.prototype.forEach.call(nav.querySelectorAll('.dropdown'),function(box){box.classList.remove('open');var b=box.querySelector('.dropdown-trigger');if(b)b.setAttribute('aria-expanded','false')})}
+});
+document.addEventListener('click',function(e){if(!e.target.closest('.hd')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';Array.prototype.forEach.call(nav.querySelectorAll('.dropdown'),function(box){box.classList.remove('open');var b=box.querySelector('.dropdown-trigger');if(b)b.setAttribute('aria-expanded','false')})}});
+
 var bar=$('bar'),tk=false;addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';tk=false})},{passive:true});
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){var hr=$('hero');hr.addEventListener('pointermove',function(e){var r=hr.getBoundingClientRect();hr.style.setProperty('--mx',(e.clientX-r.left)+'px');hr.style.setProperty('--my',(e.clientY-r.top)+'px')})}
 mkSteps();draw();

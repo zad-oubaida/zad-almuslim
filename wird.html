@@ -436,6 +436,14 @@ footer a:hover{color:var(--mint)}
     <div id="wirdTasksList"></div>
   </section>
 
+  <!-- متابعة الصلوات -->
+  <section class="card rv" id="prayerTracker" aria-labelledby="prayerTrackerTitle">
+    <h3 id="prayerTrackerTitle">🕌 متابعة الصلوات الخمس</h3>
+    <p class="sub">سجّل حالة كل صلاة، ثم اختر إن أُدّيت جماعة أو منفردًا. يمكنك تعديل التسجيل في أي وقت.</p>
+    <div id="prayerRows"></div>
+    <div class="prayer-summary" id="prayerSummary" aria-live="polite"></div>
+  </section>
+
   <!-- أعمال إضافية -->
   <section class="card rv">
     <h3>✨ أعمال إضافية مضاعفة النقاط</h3>
@@ -800,6 +808,62 @@ footer a:hover{color:var(--mint)}
     buzz(12); commit();
   });
 
+  /* ================== متابعة الصلوات ================== */
+  const PRAYERS = [
+    { id: 'fajr', name: 'الفجر', icon: '🌅' },
+    { id: 'dhuhr', name: 'الظهر', icon: '☀️' },
+    { id: 'asr', name: 'العصر', icon: '🌤️' },
+    { id: 'maghrib', name: 'المغرب', icon: '🌇' },
+    { id: 'isha', name: 'العشاء', icon: '🌙' }
+  ];
+  const prayerRows = $('prayerRows');
+  function renderPrayers() {
+    if (!state.prayers || typeof state.prayers !== 'object') state.prayers = {};
+    let completed = 0, onTime = 0, qada = 0, congregation = 0, alone = 0;
+    prayerRows.innerHTML = PRAYERS.map(p => {
+      const item = state.prayers[p.id] || {};
+      const status = ['onTime', 'qada', 'pending'].includes(item.status) ? item.status : 'pending';
+      const done = status === 'onTime' || status === 'qada';
+      if (done) completed++;
+      if (status === 'onTime') onTime++;
+      if (status === 'qada') qada++;
+      if (done && item.method === 'jamaah') congregation++;
+      if (done && item.method === 'alone') alone++;
+      return '<div class="task prayer-row" data-prayer="' + p.id + '">' +
+        '<div class="ico" aria-hidden="true">' + p.icon + '</div>' +
+        '<div class="info"><div class="t">صلاة ' + p.name + '</div>' +
+        '<div class="s">حالة الصلاة</div></div>' +
+        '<div class="actions"><select class="prayer-select" data-prayer-status aria-label="حالة صلاة ' + p.name + '">' +
+        '<option value="pending"' + (status === 'pending' ? ' selected' : '') + '>لم أصلِّ بعد</option>' +
+        '<option value="onTime"' + (status === 'onTime' ? ' selected' : '') + '>صليتها في وقتها</option>' +
+        '<option value="qada"' + (status === 'qada' ? ' selected' : '') + '>صليتها قضاءً</option></select>' +
+        (done ? '<select class="prayer-select" data-prayer-method aria-label="طريقة أداء صلاة ' + p.name + '">' +
+        '<option value="">اختر الطريقة</option>' +
+        '<option value="jamaah"' + (item.method === 'jamaah' ? ' selected' : '') + '>جماعة</option>' +
+        '<option value="alone"' + (item.method === 'alone' ? ' selected' : '') + '>منفردًا</option></select>' : '') +
+        '</div></div>';
+    }).join('');
+    $('prayerSummary').innerHTML = '<strong>ملخص اليوم:</strong> ' + completed + ' من 5 صلوات مسجّلة' +
+      ' <span>• في وقتها: ' + onTime + '</span><span>• قضاءً: ' + qada +
+      '</span><span>• جماعة: ' + congregation + '</span><span>• منفردًا: ' + alone + '</span>';
+  }
+  prayerRows.addEventListener('change', e => {
+    const row = e.target.closest('[data-prayer]');
+    if (!row) return;
+    const id = row.dataset.prayer;
+    if (!state.prayers || typeof state.prayers !== 'object') state.prayers = {};
+    const item = { ...(state.prayers[id] || {}) };
+    if (e.target.matches('[data-prayer-status]')) {
+      item.status = e.target.value;
+      if (item.status === 'pending') delete item.method;
+      else if (!['jamaah', 'alone'].includes(item.method)) item.method = '';
+    } else if (e.target.matches('[data-prayer-method]')) {
+      item.method = e.target.value;
+    } else return;
+    state.prayers[id] = item;
+    commit();
+  });
+
   /* الأعمال الإضافية */
   const wd = now.getDay();
   const todaysExtras = EXTRAS.filter(x => !x.days || x.days.includes(wd));
@@ -970,7 +1034,7 @@ footer a:hover{color:var(--mint)}
 
   function renderAll() {
     const t = totals();
-    renderTasks(); renderProgress(); renderNext();
+    renderTasks(); renderPrayers(); renderProgress(); renderNext();
     const s = renderStreak();
     const li = renderLevel(t);
     renderGift(); renderChallenge(); renderCalendar(); renderBadges(t, s);
@@ -1087,7 +1151,16 @@ footer a:hover{color:var(--mint)}
     const mergedDays = { ...(incoming.days || {}) };
     Object.keys(local.days).forEach(date => {
       const a = mergedDays[date] || { state: {}, counts: {} }, b = local.days[date] || { state: {}, counts: {} };
-      const ms = { ...(a.state || {}) }; Object.keys(b.state || {}).forEach(id => { ms[id] = !!(ms[id] || b.state[id]); });
+      const ms = { ...(a.state || {}) }; Object.keys(b.state || {}).forEach(id => {
+        if (id === 'prayers') {
+          const mergedPrayers = { ...(ms.prayers || {}) };
+          Object.keys(b.state.prayers || {}).forEach(pid => {
+            const remotePrayer = mergedPrayers[pid] || {}, localPrayer = b.state.prayers[pid] || {};
+            mergedPrayers[pid] = { ...remotePrayer, ...localPrayer };
+          });
+          ms.prayers = mergedPrayers;
+        } else ms[id] = !!(ms[id] || b.state[id]);
+      });
       const mc = { ...(a.counts || {}) }; Object.keys(b.counts || {}).forEach(id => { mc[id] = Math.max(Number(mc[id]) || 0, Number(b.counts[id]) || 0); });
       mergedDays[date] = { state: ms, counts: mc };
     });

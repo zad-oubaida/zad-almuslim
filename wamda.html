@@ -30,6 +30,9 @@ a{color:inherit}button,input{font:inherit;color:inherit}.wrap{width:min(1100px,9
 .nav>a:hover,.nav>a.on{color:var(--gold);background:var(--gs);border-color:color-mix(in srgb,var(--gold) 35%,var(--line))}
 .nav .dropdown{position:relative;flex:0 0 auto}
 .nav .dropdown-trigger{display:block;padding:7px 8px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font:700 .88rem Cairo,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:.2s}
+.nav .featured-dropdown>.dropdown-trigger{position:relative;padding-top:13px}
+.nav .new-badge{position:absolute;top:-8px;right:50%;transform:translateX(50%);z-index:2;display:inline-block;padding:1px 9px;border-radius:999px;background:#d92332;color:#fff;font:800 .62rem/1.65 Cairo,system-ui,sans-serif;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.2);pointer-events:none}
+
 .nav .dropdown-trigger:hover,.nav .dropdown.open .dropdown-trigger{color:var(--gold);background:var(--gs);border-color:var(--line)}
 .nav .dropdown-content{display:none;position:absolute;top:100%;right:0;z-index:130;min-width:180px;padding:8px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
 .nav .dropdown-content a{display:block;padding:9px 14px;text-decoration:none;color:var(--text);white-space:nowrap;font-size:.88rem}
@@ -128,7 +131,7 @@ dialog[open]{animation:dl .3s ease}@keyframes dl{from{opacity:0;transform:transl
 <header class="hd"><div class="wrap nav-in">
 <a class="brand" href="./index.html"><img src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة" width="40" height="40"><b>زاد عبيدة</b></a>
 <nav class="nav" id="nv" aria-label="التنقل الرئيسي">
-<a href="./index.html">الرئيسية</a><a href="./account.html">حسابي</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><a href="./fatwa.html">الفتاوى</a><a href="./wamda.html" class="on" aria-current="page">ومضة</a><a href="./sahihayn.html">الصحيحان</a>
+<a href="./index.html">الرئيسية</a><a href="./account.html">حسابي</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><div class="dropdown featured-dropdown"><button class="dropdown-trigger has-new" type="button" aria-haspopup="true" aria-expanded="false"><span class="new-badge">جديد</span>منارات شرعية <span class="caret" aria-hidden="true">⌄</span></button><div class="dropdown-content"><a href="./fatwa.html">الفتاوى</a><a href="./wamda.html" aria-current="page">ومضة</a><a href="./sahihayn.html">الصحيحان</a></div></div>
 <div class="dropdown"><button class="dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false">أذكار المسلم <span class="caret" aria-hidden="true">⌄</span></button><div class="dropdown-content"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html">أذكار الصباح</a><a href="./azkar-evening.html">أذكار المساء</a><a href="./azkar-sleep.html">أذكار النوم</a><a href="./index.html#mine">أذكاري</a></div></div>
 <div class="dropdown"><button class="dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false">زاد عبيدة <span class="caret" aria-hidden="true">⌄</span></button><div class="dropdown-content"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></div>
 <div class="dropdown"><button class="dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false">مزيد <span class="caret" aria-hidden="true">⌄</span></button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a></div></div>

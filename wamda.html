@@ -1,119 +1,246 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b6b50">
-<meta name="description" content="ومضة من زاد عبيدة: فوائد إيمانية ومعلومات موثقة من القرآن والسنة، مع المصادر ودرجات الأحاديث.">
-<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#081410">
+<meta name="description" content="ومضة من زاد عبيدة: أحاديث صحيحة في الصلاة ووقتها وكيفيتها وما يقال فيها، مع الراوي والمصدر ورقم الحديث.">
 <link rel="canonical" href="https://zad-oubaida.github.io/zad-almuslim/wamda.html">
 <link rel="icon" type="image/png" href="./logo-zad-almuslim.webp.png">
-<title>ومضة | معلومة تنير يومك — زاد عبيدة</title>
+<title>ومضة | أحاديث صحيحة في الصلاة — زاد عبيدة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<script>(function(){try{var t=localStorage.getItem('zad_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){}})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('zad_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 <style>
-:root{color-scheme:light;--bg:#fafaf7;--sf:#ffffff;--sf2:#e8f4f0;--ink:#1a1a1a;--mut:#5f6670;--line:#e8e6dd;--pri:#0d7a5f;--hd:#095a45;--gold:#f0b429;--soft:#fef3d7;--shadow:0 8px 26px rgba(13,122,95,.09)}
-[data-theme=dark]{color-scheme:dark;--bg:#121212;--sf:#1e1e1e;--sf2:#1a3d33;--ink:#e8e8e8;--mut:#a9b0b6;--line:#2f2f2f;--pri:#4fd1ab;--hd:#8be0c3;--gold:#f0b429;--soft:#3d2e10;--shadow:0 8px 26px rgba(0,0,0,.35)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.9 Cairo,Tahoma,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1080px,92%);margin:auto}
-header{position:sticky;top:0;z-index:5;background:var(--sf);border-bottom:1px solid var(--line)}.bar{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;color:var(--pri);font:700 1.55rem Amiri,serif}.brand img{width:40px;height:40px;object-fit:contain;border-radius:50%}.actions{display:flex;gap:8px}.ib{border:1px solid var(--line);background:var(--sf);color:var(--ink);border-radius:12px;padding:8px 13px;cursor:pointer}
-.hero{position:relative;overflow:hidden;text-align:center;padding:58px 0 44px;background:radial-gradient(ellipse at 50% 0%,rgba(240,180,41,.18),transparent 58%),linear-gradient(140deg,var(--sf2),var(--bg));border-bottom:1px solid var(--line)}.hero:after{content:"۞";position:absolute;left:4%;top:-70px;font:300 230px Amiri,serif;color:rgba(13,122,95,.055);pointer-events:none}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:.04em}.hero h1{font:700 clamp(2.7rem,7vw,4.8rem)/1.2 Amiri,serif;color:var(--hd);margin:8px 0;text-shadow:0 3px 0 rgba(240,180,41,.12)}.hero p{max-width:670px;margin:12px auto;color:var(--mut);font-size:1.15rem}.orn{width:90px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:5px;margin:20px auto}
-main{padding:28px 0 70px}.daily{background:linear-gradient(135deg,#0d7a5f,#095a45);color:#fff;border:1px solid rgba(240,180,41,.5);border-radius:24px;padding:26px 30px;margin-bottom:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}.daily:after{content:'✦';position:absolute;left:24px;top:-28px;font-size:9rem;color:#ffffff12}.daily .tag{color:#f4d98c}.daily h2{font:700 1.8rem Amiri,serif;margin:5px 0 12px}.daily p{margin:0;color:#edf8f1}.daily a{display:inline-block;margin-top:14px;color:#f7dfa0;border-bottom:1px solid}
-.tools{display:grid;grid-template-columns:1fr auto;gap:12px;margin:22px 0}.search{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 16px;background:var(--sf);color:var(--ink);outline-offset:3px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.filter{border:1px solid var(--line);background:var(--sf);color:var(--mut);padding:8px 15px;border-radius:99px;cursor:pointer}.filter.active{background:var(--pri);color:#fff;border-color:var(--pri)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:var(--sf);border:1px solid var(--line);border-top:3px solid var(--pri);border-radius:18px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0;position:relative;transition:transform .18s ease,border-color .18s ease}.card:hover{transform:translateY(-3px);border-top-color:var(--gold)}.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--mut);font-size:.9rem}.cat{background:var(--sf2);color:var(--pri);padding:4px 11px;border-radius:99px;font-weight:800}.card h3{font:700 1.55rem Amiri,serif;color:var(--hd);margin:13px 0 6px}.lead{color:var(--mut);margin:0 0 12px}.quote{background:var(--sf2);border-right:3px solid var(--gold);border-radius:12px;padding:13px 15px;font:400 1.28rem/2 Amiri,serif;margin:8px 0}.detail{margin:8px 0}.details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.details summary{cursor:pointer;color:var(--pri);font-weight:800}.details p{margin:9px 0}.grade{display:inline-block;background:var(--soft);color:var(--hd);padding:3px 9px;border-radius:8px;font-size:.88rem}.source{font-size:.9rem;color:var(--mut)}.source a{color:var(--pri);text-decoration:underline;text-underline-offset:3px}.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:16px}.small{border:1px solid var(--line);background:var(--sf);color:var(--pri);padding:7px 12px;border-radius:10px;cursor:pointer}.small.saved{background:var(--soft);border-color:var(--gold)}.empty{display:none;text-align:center;padding:35px;background:var(--sf);border:1px solid var(--line);border-radius:16px;color:var(--mut)}.notice{margin-top:30px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px 20px;color:var(--mut)}.notice strong{color:var(--hd)}
-footer{background:#073b2d;color:#d9eee4;padding:28px 0;text-align:center}footer a{color:#f4d98c;text-decoration:underline}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.hero{padding:42px 0 32px}.daily{padding:22px}.card{padding:18px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+:root{--bg:#071410;--card:#0d1f19;--card2:#132c24;--line:#1f3f33;--text:#eaf4f0;--muted:#9cb8ac;--primary:#1f9174;--mint:#9be8c9;--gold:#e3ad3f;--gold2:#f6dc9b;--gs:rgba(227,173,63,.14);--sh:0 14px 34px rgba(0,0,0,.4);--pat:.07;--r:18px}
+[data-theme=light]{--bg:#f5f8f4;--card:#fff;--card2:#edf5ef;--line:#d8e5dc;--text:#14241d;--muted:#55695f;--primary:#0d7a5f;--mint:#0b6952;--gold:#a97612;--gold2:#7a5410;--gs:rgba(169,118,18,.1);--sh:0 10px 26px rgba(13,60,45,.1);--pat:.12}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.9;overflow-x:hidden}
+a{color:inherit}button,input{font:inherit;color:inherit}.wrap{width:min(1100px,92%);margin-inline:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+#bar{position:fixed;top:0;inset-inline:0;height:3px;z-index:200;background:linear-gradient(90deg,var(--primary),var(--gold));transform-origin:right;transform:scaleX(0)}
+.nav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid color-mix(in srgb,var(--gold) 55%,var(--line))}
+.brand b{color:var(--mint);font:700 1.38rem Amiri,serif}
+.tools{display:flex;gap:8px;align-items:center}
+.ibtn{min-width:40px;height:40px;padding:0 12px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:1rem;text-decoration:none;transition:.2s}
+.ibtn:hover{border-color:var(--gold);background:var(--card2)}
+/* الواجهة */
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:46px 0 54px;border-bottom:1px solid var(--line);--mx:50%;--my:40%;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--primary) 22%,transparent),transparent 62%)}
+.pat,.pat-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke-width='1'%3E%3Cpath d='M45 5 55 25 75 15 65 35 85 45 65 55 75 75 55 65 45 85 35 65 15 75 25 55 5 45 25 35 15 15 35 25Z' stroke='%23e3ad3f'/%3E%3Ccircle cx='45' cy='45' r='7' stroke='%233fbf98'/%3E%3C/svg%3E");background-size:90px}
+.pat{opacity:var(--pat);-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 78%)}
+.pat-glow{opacity:.85;filter:brightness(1.6);-webkit-mask-image:radial-gradient(circle 180px at var(--mx) var(--my),#000,transparent);mask-image:radial-gradient(circle 180px at var(--mx) var(--my),#000,transparent)}
+[data-theme=light] .pat-glow{filter:none}
+.seal{width:112px;height:112px;overflow:visible;color:var(--gold);display:block;margin:0 auto 4px}
+.seal .ln{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .2s cubic-bezier(.5,0,.2,1) forwards}
+.seal .ln.m{stroke:var(--mint);animation-delay:.6s}.seal .spin{transform-origin:60px 60px;animation:turn 70s linear infinite}
+.seal image{opacity:0;animation:pop .8s 2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1}}@keyframes turn{to{transform:rotate(360deg)}}
+.bism{font:700 1.35rem Amiri,serif;background:linear-gradient(100deg,var(--gold) 35%,var(--gold2) 50%,var(--gold) 65%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 5.5s 2s ease-in-out infinite}
+@keyframes shine{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
+h1{font:700 clamp(3rem,10vw,5.2rem)/1.3 Amiri,serif;color:var(--mint);margin:2px 0 6px}
+.sub{color:var(--muted);max-width:600px;margin:0 auto;font-size:1.08rem}
+.marq{direction:ltr;overflow:hidden;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);padding:10px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq-t{display:flex;width:max-content;animation:marq 40s linear infinite}.marq:hover .marq-t{animation-play-state:paused}
+.marq span{direction:rtl;font:1.2rem Amiri,serif;color:var(--gold);padding:0 22px;white-space:nowrap}.marq span::after{content:"✦";margin-inline-start:44px;color:var(--mint);opacity:.6;font-size:.8rem}
+@keyframes marq{to{transform:translateX(-50%)}}
+main{padding:30px 0 60px}
+/* ومضة اليوم */
+.daily{position:relative;display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;padding:18px 24px;margin-bottom:22px;border-radius:20px;border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));background:radial-gradient(ellipse at 5% 0,rgba(31,145,116,.2),transparent 50%),linear-gradient(135deg,var(--card2),var(--card));box-shadow:var(--sh)}
+.daily small{color:var(--gold);font-weight:700}.daily h2{font:700 1.5rem Amiri,serif;color:var(--mint);line-height:1.5}.daily p{color:var(--muted);font-size:.95rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 22px;border-radius:12px;border:0;cursor:pointer;background:linear-gradient(135deg,var(--primary),color-mix(in srgb,var(--primary) 75%,#063529));color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(31,145,116,.3);transition:transform .2s}.btn:hover{transform:translateY(-2px)}
+/* الأدوات والمراحل */
+.bar2{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:14px}
+.search{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 16px;background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:8px}
+.stp{display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 6px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:.2s;font-weight:700;color:var(--muted)}
+.stp i{font-style:normal;font-size:1.4rem;line-height:1.5}.stp b{font-weight:700;font-size:.92rem}.stp small{font-size:.75rem;opacity:.75}
+.stp:hover{border-color:var(--gold)}.stp.on{border-color:var(--gold);background:var(--gs);color:var(--gold)}
+.count{color:var(--muted);font-size:.88rem;margin:8px 2px 14px}
+/* البطاقات */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{--mx:50%;--my:50%;position:relative;overflow:hidden;display:flex;flex-direction:column;text-align:start;cursor:pointer;background:var(--card);border:1px solid color-mix(in srgb,var(--gold) 26%,var(--line));border-radius:var(--r);padding:20px;transition:transform .25s,border-color .25s,box-shadow .25s;min-height:200px}
+.tile::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx) var(--my),color-mix(in srgb,var(--gold) 22%,transparent),transparent 65%)}
+.tile:hover::before{opacity:1}.tile:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--gold) 70%,var(--primary));box-shadow:var(--sh)}
+.tile>*{position:relative}
+.tt{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tile i{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--card2);border:1px solid var(--line);font-style:normal;font-size:1.35rem;transition:transform .4s}.tile:hover i{transform:rotate(-8deg) scale(1.1)}
+.tile em{font-style:normal;font-size:.74rem;font-weight:700;color:var(--gold);background:var(--gs);padding:2px 10px;border-radius:99px}
+.tile h3{font:700 1.3rem/1.5 Amiri,serif;color:var(--mint)}
+.tile p{color:var(--muted);font-size:.9rem;line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tf{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted)}
+.tf b{color:var(--text);font-weight:600}.tf span:last-child{color:var(--gold);font-weight:700}
+.empty{display:none;text-align:center;padding:34px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);color:var(--muted)}
+.notice{margin-top:26px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:var(--r);padding:16px 22px;color:var(--muted);font-size:.95rem}.notice strong{color:var(--gold)}
+footer{border-top:1px solid var(--line);background:var(--card);padding:26px 0;text-align:center;color:var(--muted);font-size:.9rem}footer a{color:var(--mint)}
+/* نافذة الحديث */
+dialog{margin:auto;width:min(680px,94vw);max-height:90vh;padding:0;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:22px;background:linear-gradient(160deg,var(--card2),var(--card));color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:auto}
+dialog::backdrop{background:rgba(2,8,6,.72);backdrop-filter:blur(4px)}
+dialog[open]{animation:dl .3s ease}@keyframes dl{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 22px 0}
+.dh .x{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer}.dh .x:hover{border-color:var(--gold)}
+.dh .chip{color:var(--gold);background:var(--gs);border:1px solid color-mix(in srgb,var(--gold) 38%,transparent);padding:2px 14px;border-radius:99px;font-size:.82rem;font-weight:700}
+.db{padding:10px 26px 22px}
+.db h2{font:700 1.8rem/1.5 Amiri,serif;color:var(--mint)}.db .lead{color:var(--muted);font-size:.95rem}
+.q{margin:14px 0;padding:18px 22px;border-radius:var(--r);background:var(--bg);border:1px solid color-mix(in srgb,var(--gold) 28%,var(--line));border-inline-start:4px solid var(--gold);font:700 1.4rem/2.1 Amiri,serif}
+.rows{display:grid;gap:8px;margin-bottom:12px}.row{padding:8px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:.95rem;line-height:1.85}.row b{display:block;color:var(--gold);font-size:.86rem}
+.note{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+.src{border-top:1px dashed color-mix(in srgb,var(--gold) 45%,var(--line));padding-top:12px;font-size:.92rem;color:var(--muted)}.src .nar{color:var(--text);font-weight:700}
+.src a{color:var(--mint);font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-inline-end:12px}
+.df{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:14px 22px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--card)}
+.df .g{display:flex;gap:8px}.sm{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:600;transition:.2s}.sm:hover{border-color:var(--gold);color:var(--gold)}.sm.on{border-color:var(--gold);color:var(--gold);background:var(--gs)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);background:var(--primary);color:#fff;padding:9px 22px;border-radius:12px;opacity:0;transition:.3s;z-index:9999;pointer-events:none;font-weight:600}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.bar2{grid-template-columns:1fr}.steps{grid-template-columns:repeat(5,minmax(70px,1fr));overflow-x:auto;padding-bottom:4px}.stp small{display:none}.tile{min-height:0}.seal{width:90px;height:90px}.db{padding:8px 18px 18px}.q{font-size:1.2rem;padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.seal .ln{stroke-dashoffset:0}.seal image{opacity:1}.pat-glow{display:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap bar"><a class="brand" href="./index.html"><img src="./logo-zad-almuslim.webp.png" alt=""><span>زاد عبيدة</span></a><div class="actions"><a class="ib" href="./index.html">الرئيسية</a><button class="ib" id="theme" type="button" aria-label="تبديل المظهر">◐</button></div></div></header>
-<section class="hero"><div class="wrap"><div class="eyebrow">زادٌ من المعرفة الموثوقة</div><h1>وَمْضَة</h1><div class="orn"></div><p>معلومة تنير يومك؛ فوائد قصيرة من القرآن والسنة، مع شرح واضح وتوثيق للمصدر وبيان درجة الحديث.</p></div></section>
+<div id="bar" aria-hidden="true"></div>
+<nav class="nav"><div class="wrap nav-in"><a class="brand" href="./index.html"><img src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة" width="40" height="40"><b>زاد عبيدة</b></a><div class="tools"><a class="ibtn" href="./index.html">الرئيسية</a><button class="ibtn" id="theme" type="button" aria-label="تبديل المظهر">◐</button></div></div></nav>
+
+<header class="hero" id="hero"><div class="pat" aria-hidden="true"></div><div class="pat-glow" aria-hidden="true"></div>
+<div class="wrap">
+<svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><g class="spin"><rect class="ln" pathLength="1" x="24" y="24" width="72" height="72"/><rect class="ln m" pathLength="1" x="24" y="24" width="72" height="72" transform="rotate(45 60 60)"/></g><circle class="ln" pathLength="1" cx="60" cy="60" r="50" style="opacity:.6"/><image href="./logo-zad-almuslim.webp.png" x="36" y="36" width="48" height="48"/></svg>
+<p class="bism">بسم الله الرحمن الرحيم</p>
+<h1>وَمْضَة</h1>
+<p class="sub">أحاديث صحيحة في الصلاة: وقتها وكيفيتها وما يُقال فيها وفضلها، بالراوي والمصدر ورقم الحديث.</p>
+</div></header>
+<div class="marq" aria-hidden="true"><div class="marq-t"><span>الصلاة على وقتها</span><span>صلّوا كما رأيتموني أصلي</span><span>سبحان الله وبحمده</span><span>أقرب ما يكون العبد من ربه وهو ساجد</span><span>أستغفر الله</span><span>اللهم أنت السلام ومنك السلام</span><span>الصلاة على وقتها</span><span>صلّوا كما رأيتموني أصلي</span><span>سبحان الله وبحمده</span><span>أقرب ما يكون العبد من ربه وهو ساجد</span><span>أستغفر الله</span><span>اللهم أنت السلام ومنك السلام</span></div></div>
+
 <main class="wrap">
-<section class="daily" aria-labelledby="dailyTitle"><div class="tag">✦ ومضة اليوم</div><h2 id="dailyTitle">جارٍ اختيار ومضة اليوم…</h2><p id="dailyText">فوائد نافعة، بدليلها ومصدرها.</p><a id="dailyLink" href="#library">اكتشف المكتبة ↓</a></section>
-<div class="tools"><input class="search" id="search" type="search" placeholder="ابحث في العناوين والمعلومات والمصادر…" aria-label="البحث في ومضة"><button class="ib" id="savedOnly" type="button">المحفوظات ☆</button></div>
-<div class="filters" id="filters" aria-label="تصنيف المعلومات">
-<button class="filter active" data-cat="الكل">الكل</button><button class="filter" data-cat="الصلاة">الصلاة</button><button class="filter" data-cat="الدعاء">الدعاء</button><button class="filter" data-cat="القرآن">القرآن</button><button class="filter" data-cat="الأذكار">الأذكار</button><button class="filter" data-cat="الأخلاق">الأخلاق</button><button class="filter" data-cat="العمل الصالح">العمل الصالح</button>
-</div>
-<section class="grid" id="library" aria-live="polite">
-<article class="card" data-id="zawal" data-cat="الصلاة" data-search="صلاة الزوال أربع ركعات قبل الظهر عبد الله بن السائب الترمذي 478 أبواب السماء">
-<div class="meta"><span class="cat">الصلاة</span><span>نافلة الظهر</span></div><h3>أربع ركعات بعد زوال الشمس</h3><p class="lead">هل تعلم أن النبي ﷺ كان يصلي أربع ركعات بعد زوال الشمس وقبل صلاة الظهر؟</p>
-<div class="quote">«كان يصلي أربعًا بعد أن تزول الشمس قبل الظهر، وقال: إنها ساعة تفتح فيها أبواب السماء، وأحب أن يصعد لي فيها عمل صالح».</div>
-<p class="detail">المقصود بالزوال: ميل الشمس عن وسط السماء إلى جهة الغرب، وهو بداية وقت الظهر.</p>
-<div class="details"><details><summary>عدد الركعات وكيفية أدائها</summary><p>الوارد في الحديث أربع ركعات نافلة بعد تحقق الزوال وقبل فرض الظهر. وجاء في بعض الروايات وصف الأربع بأنها بتسليمة واحدة، كما ذكر الترمذي رواية ذلك؛ وتوجد تفصيلات فقهية في صفة النوافل. لذلك لا نجعل هيئة واحدة شرطًا لصحة الصلاة، ويمكن سؤال أهل العلم في العمل المعتمد في المذهب المتَّبع.</p><p>تُقرأ الفاتحة وما تيسر من القرآن في كل ركعة، ولا تثبت سورة مخصوصة لهذه الصلاة.</p></details><details><summary>ما الدعاء الذي يقال فيها؟</summary><p>لم يثبت دعاء مخصوص لصلاة الزوال، ولا يصح الجزم بأن دعاءً بعينه مستجاب حتمًا في هذا الوقت. الحديث يثبت فضل العمل الصالح في هذا الوقت وفتح أبواب السماء؛ فيشرع للمسلم أن يدعو بما شاء من خيري الدنيا والآخرة دون تخصيص صيغة لم يرد بها دليل.</p><p>ومن جوامع الدعاء الثابتة: «اللهم إني أسألك الهدى والتقى والعفاف والغنى».</p></details></div>
-<p class="source">الراوي: عبد الله بن السائب · سنن الترمذي (478). <span class="grade">حسن غريب عند الترمذي؛ وصححه الألباني</span><br><a href="https://dorar.net/hadith/sharh/36507" target="_blank" rel="noopener noreferrer">التخريج والشرح ودرجات الحكم</a> · <a href="https://alssunnah.com/ar/hadith/2268/478" target="_blank" rel="noopener noreferrer">نص الحديث في جامع الترمذي</a></p>
-<div class="card-actions"><button class="small save" type="button">☆ حفظ</button><button class="small share" type="button">مشاركة</button></div></article>
-
-<article class="card" data-id="sujud" data-cat="الدعاء" data-search="السجود أقرب ما يكون العبد ربه الدعاء صحيح مسلم 482">
-<div class="meta"><span class="cat">الدعاء</span><span>أثناء الصلاة</span></div><h3>موضع عظيم للدعاء</h3><p class="lead">هل تعلم أن السجود من المواضع التي يُشرع فيها الإكثار من الدعاء؟</p><div class="quote">«أقرب ما يكون العبد من ربه وهو ساجد، فأكثروا الدعاء».</div>
-<p class="detail">اغتنم السجود بالدعاء، مع الإتيان بتسبيح السجود المشروع، وادعُ بخيري الدنيا والآخرة.</p>
-<p class="source">الراوي: أبو هريرة · صحيح مسلم (482). <span class="grade">صحيح</span><br><a href="https://sunnah.com/muslim:482" target="_blank" rel="noopener noreferrer">نص الحديث</a></p>
-<div class="card-actions"><button class="small save" type="button">☆ حفظ</button><button class="small share" type="button">مشاركة</button></div></article>
-
-<article class="card" data-id="night" data-cat="الدعاء" data-search="الثلث الأخير من الليل الدعاء النزول الإلهي صحيح البخاري 1145 صحيح مسلم 758">
-<div class="meta"><span class="cat">الدعاء</span><span>قيام الليل</span></div><h3>الثلث الأخير من الليل</h3><p class="lead">هل تعلم أن الثلث الأخير من الليل وقت عظيم للدعاء والاستغفار؟</p><div class="quote">«هل من سائل فأعطيه؟ هل من داع فأستجيب له؟ هل من مستغفر فأغفر له؟»</div>
-<p class="detail">يبدأ الثلث الأخير بحساب الليل من غروب الشمس إلى طلوع الفجر، ثم تقسيم مدته إلى ثلاثة أجزاء؛ والثلث الأخير هو الجزء الأخير منها.</p>
-<p class="source">الراوي: أبو هريرة رضي الله عنه · صحيح البخاري (1145)، وصحيح مسلم (758). <span class="grade">متفق عليه بألفاظ متقاربة</span><br><a href="https://sunnah.com/bukhari:1145" target="_blank" rel="noopener noreferrer">البخاري</a> · <a href="https://sunnah.com/muslim:758" target="_blank" rel="noopener noreferrer">مسلم</a></p>
-<div class="card-actions"><button class="small save" type="button">☆ حفظ</button><button class="small share" type="button">مشاركة</button></div></article>
-
-<article class="card" data-id="friday" data-cat="الدعاء" data-search="ساعة الإجابة يوم الجمعة صحيح البخاري 935 صحيح مسلم 852">
-<div class="meta"><span class="cat">الدعاء</span><span>يوم الجمعة</span></div><h3>ساعة في يوم الجمعة</h3><p class="lead">في يوم الجمعة ساعة يُرجى فيها إجابة دعاء المسلم إذا وافقها وهو يسأل الله خيرًا.</p><div class="quote">«لا يوافقها عبد مسلم وهو قائم يصلي يسأل الله شيئًا إلا أعطاه إياه».</div>
-<p class="detail">وردت أقوال مشهورة في تعيينها، منها ما بين جلوس الإمام على المنبر وانقضاء الصلاة، ومنها آخر ساعة بعد العصر. فلا نجزم بتعيين واحد على أنه محل اتفاق.</p>
-<p class="source">الراوي: أبو هريرة رضي الله عنه · صحيح البخاري (935)، وصحيح مسلم (852). <span class="grade">صحيح</span><br><a href="https://sunnah.com/bukhari:935" target="_blank" rel="noopener noreferrer">البخاري</a> · <a href="https://sunnah.com/muslim:852" target="_blank" rel="noopener noreferrer">مسلم</a></p>
-<div class="card-actions"><button class="small save" type="button">☆ حفظ</button><button class="small share" type="button">مشاركة</button></div></article>
-
-<article class="card" data-id="rawatib" data-cat="الصلاة" data-search="أربع ركعات قبل الظهر ركعتين بعد الظهر عائشة البخاري 1182 مسلم 730 السنن الرواتب">
-<div class="meta"><span class="cat">الصلاة</span><span>السنن الرواتب</span></div><h3>أربع قبل الظهر</h3><p class="lead">كان النبي ﷺ يحافظ على أربع ركعات قبل الظهر، وركعتين قبل صلاة الفجر.</p><div class="quote">«كان لا يدع أربعًا قبل الظهر، وركعتين قبل الغداة».</div>
-<p class="detail">هذه من السنن الرواتب المؤكدة. ويُستحب المحافظة عليها، وهي غير فرض الظهر.</p>
-<p class="source">الراوي: عائشة أم المؤمنين رضي الله عنها · صحيح البخاري (1182)، وله شاهد مفصل في صحيح مسلم (730). <span class="grade">صحيح</span><br><a href="https://dorar.net/h/N8prl10i" target="_blank" rel="noopener noreferrer">التخريج والحكم</a></p>
-<div class="card-actions"><button class="small save" type="button">☆ حفظ</button><button class="small share" type="button">مشاركة</button></div></article>
-
-<article class="card" data-id="dua" data-cat="القرآن" data-search="ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار البقرة 201 دعاء جامع">
-<div class="meta"><span class="cat">القرآن</span><span>دعاء قرآني</span></div><h3>دعاء يجمع خيري الدنيا والآخرة</h3><p class="lead">من أكثر الأدعية التي كان النبي ﷺ يدعو بها:</p><div class="quote">﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾</div>
-<p class="detail">دعاء جامع يشمل صلاح الدنيا والآخرة، ويجوز للمسلم أن يسأل الله به في صلاته وخارجها.</p>
-<p class="source">الآية: سورة البقرة (201). والحديث المبيّن لكونه من أكثر دعاء النبي ﷺ: الراوي أنس بن مالك رضي الله عنه · صحيح البخاري (6389)، وصحيح مسلم (2690). <span class="grade">صحيح</span><br><a href="https://quran.com/2/201" target="_blank" rel="noopener noreferrer">الآية</a> · <a href="https://sunnah.com/bukhari:6389" target="_blank" rel="noopener noreferrer">الحديث</a></p>
-<div class="card-actions"><button class="small save" type="button">☆ حفظ</button><button class="small share" type="button">مشاركة</button></div></article>
-
-<article class="card" data-id="quran-dua" data-cat="القرآن" data-search="وإذا سألك عبادي عني فإني قريب أجيب دعوة الداع إذا دعان البقرة 186">
-<div class="meta"><span class="cat">القرآن</span><span>آية وتدبر</span></div><h3>الله قريب يجيب الدعاء</h3><p class="lead">تذكّر أن باب الدعاء مفتوح، وأن الله تعالى دعانا إلى سؤاله.</p><div class="quote">﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ﴾</div>
-<p class="detail">الآية من سورة البقرة (186). وفيها بيان قرب الله من عباده وإجابته لدعائهم، مع الإيمان بحكمته في الإجابة وتوقيتها.</p>
-<p class="source">القرآن الكريم · سورة البقرة، الآية 186.<br><a href="https://quran.com/2/186" target="_blank" rel="noopener noreferrer">قراءة الآية وتفسيرها</a></p>
-<div class="card-actions"><button class="small save" type="button">☆ حفظ</button><button class="small share" type="button">مشاركة</button></div></article>
-
-<article class="card" data-id="neighbor" data-cat="الأخلاق" data-search="حق الجار إكرام الضيف قول الخير الصمت أبو هريرة صحيح البخاري 6018 مسلم 47">
-<div class="meta"><span class="cat">الأخلاق</span><span>حسن المعاملة</span></div><h3>ثلاث وصايا تجمع حسن الخلق</h3><p class="lead">الإيمان يظهر في التعامل مع الجار والضيف، وفي اختيار الكلام.</p><div class="quote">«فلا يؤذِ جارَه، وليُكرم ضيفَه، وليقل خيرًا أو ليصمت».</div><p class="detail">يجمع الحديث ثلاثة آداب عظيمة: كف الأذى عن الجار، وإكرام الضيف، وانتقاء الكلام النافع؛ فإن لم يكن الكلام خيرًا فالصمت أسلم.</p><p class="source">الراوي: أبو هريرة رضي الله عنه · صحيح البخاري (6018)، وصحيح مسلم (47). <span class="grade">صحيح</span><br><a href="https://dorar.net/hadith/sharh/63435" target="_blank" rel="noopener noreferrer">التخريج والشرح ودرجة الحديث</a> · <a href="https://sunna.alifta.gov.sa/BookToc/ViewMatnPage?BookID=1&mainId=9337" target="_blank" rel="noopener noreferrer">نصه في صحيح البخاري</a></p><div class="card-actions"><button class="small save" type="button">☆ حفظ</button><button class="small share" type="button">مشاركة</button></div></article>
-
-<article class="card" data-id="love-brother" data-cat="الأخلاق" data-search="لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه أنس بن مالك صحيح البخاري 13 مسلم 45">
-<div class="meta"><span class="cat">الأخلاق</span><span>الإيثار والمحبة</span></div><h3>أحب للناس ما تحبه لنفسك</h3><p class="lead">من علامات كمال الإيمان أن تحب لأخيك الخير كما تحبه لنفسك.</p><div class="quote">«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه».</div><p class="detail">المقصود نفي كمال الإيمان الواجب، لا أصل الإيمان؛ فيحرص المسلم على الخير لإخوانه كما يحرص عليه لنفسه.</p><p class="source">الراوي: أنس بن مالك رضي الله عنه · صحيح البخاري (13)، وصحيح مسلم (45). <span class="grade">صحيح</span><br><a href="https://dorar.net/hadith/sharh/7317" target="_blank" rel="noopener noreferrer">التخريج والشرح ودرجة الحديث</a></p><div class="card-actions"><button class="small save" type="button">☆ حفظ</button><button class="small share" type="button">مشاركة</button></div></article>
-
-<article class="card" data-id="steady-deeds" data-cat="العمل الصالح" data-search="أحب الأعمال إلى الله أدومها وإن قل عائشة البخاري 6464 مسلم 2818">
-<div class="meta"><span class="cat">العمل الصالح</span><span>المداومة</span></div><h3>القليل الدائم خير من المنقطع</h3><p class="lead">ليس المطلوب أن تُحمّل نفسك فوق طاقتها؛ بل أن تثبت على الطاعة.</p><div class="quote">«وأن أحب الأعمال إلى الله أدومها وإن قل».</div><p class="detail">يشجع الحديث على الاعتدال والاستمرار في العمل الصالح، ولو كان قليلًا، مع الإخلاص والإتقان.</p><p class="source">الراوي: عائشة أم المؤمنين رضي الله عنها · صحيح البخاري (6464)، وصحيح مسلم (2818). <span class="grade">صحيح</span><br><a href="https://dorar.net/h/Sbgu4t05?osoul=1" target="_blank" rel="noopener noreferrer">التخريج والشرح ودرجة الحديث</a> · <a href="https://sunna.alifta.gov.sa/BookToc/ViewMatnPage?bookId=1&mainId=10018" target="_blank" rel="noopener noreferrer">نص الحديث في صحيح البخاري</a></p><div class="card-actions"><button class="small save" type="button">☆ حفظ</button><button class="small share" type="button">مشاركة</button></div></article>
-
-<article class="card" data-id="no-envy" data-cat="الأخلاق" data-search="لا تحاسدوا ولا تباغضوا أبو هريرة صحيح مسلم 2564">
-<div class="meta"><span class="cat">الأخلاق</span><span>سلامة القلب</span></div><h3>لا تجعل النعمة سببًا للحسد</h3><p class="lead">نهى النبي ﷺ عن الحسد والتباغض والتدابر، ودعا إلى الأخوة.</p><div class="quote">«لا تحاسدوا، ولا تباغضوا، ولا تدابروا، وكونوا عباد الله إخوانًا».</div><p class="detail">الحسد المذموم هو تمني زوال نعمة الغير. أما أن تتمنى لنفسك مثل النعمة دون زوالها عن صاحبها فهذه غبطة وليست حسدًا.</p><p class="source">الراوي: أبو هريرة رضي الله عنه · صحيح مسلم (2564)، وأخرجه البخاري مختصرًا (6064). <span class="grade">صحيح</span><br><a href="https://dorar.net/hadith/sharh/17129" target="_blank" rel="noopener noreferrer">التخريج والشرح ودرجة الحديث</a></p><div class="card-actions"><button class="small save" type="button">☆ حفظ</button><button class="small share" type="button">مشاركة</button></div></article>
-
-<article class="card" data-id="ease" data-cat="القرآن" data-search="فإن مع العسر يسرا إن مع العسر يسرا سورة الشرح 5 6">
-<div class="meta"><span class="cat">القرآن</span><span>بشارة وتثبيت</span></div><h3>مع العسر يسر</h3><p class="lead">تكرر هذا الوعد في سورة الشرح لتثبيت القلب وحسن الظن بالله.</p><div class="quote">﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾</div><p class="detail">آيتان كريمتان من سورة الشرح (5–6)، تذكران المؤمن بأن الشدة لا تدوم، وأن مع العسر يسرًا بفضل الله.</p><p class="source">المصدر: القرآن الكريم · سورة الشرح، الآيتان 5–6. <span class="grade">نص قرآني</span><br><a href="https://quran.com/94/5-6" target="_blank" rel="noopener noreferrer">قراءة الآيتين وتفسيرهما</a></p><div class="card-actions"><button class="small save" type="button">☆ حفظ</button><button class="small share" type="button">مشاركة</button></div></article>
-</section>
-<div class="empty" id="empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى أو غيّر التصنيف.</div>
-<div class="notice"><strong>منهجية ومضة:</strong> نميّز بين نص القرآن والحديث والشرح، ونذكر المصدر ورقم الحديث ودرجة الحكم عند توفرها. لا ننسب دعاءً مخصوصًا أو وقتًا مضمون الإجابة إلى الشرع دون دليل، ولا نعرض المسائل الاجتهادية على أنها محل اتفاق.</div>
+<section class="daily" aria-labelledby="dT"><div><small>✦ ومضة اليوم</small><h2 id="dT"></h2><p id="dP"></p></div><button class="btn" id="dB" type="button">اقرأ الحديث</button></section>
+<div class="bar2"><input class="search" id="q" type="search" placeholder="ابحث: الظهر، السجود، الراوي، رقم الحديث…" aria-label="البحث"><button class="ibtn" id="svOnly" type="button">المحفوظات ☆</button></div>
+<div class="steps" id="steps" role="group" aria-label="مراحل الصلاة"></div>
+<div class="count" id="cnt" aria-live="polite"></div>
+<section class="grid" id="grid"></section>
+<div class="empty" id="empty">لا توجد نتائج. جرّب كلمة أخرى أو اختر «الكل».</div>
+<div class="notice"><strong>منهجية ومضة:</strong> نورد أحاديث الصحيحين أو أحدهما، وما كان من غيرهما (كحديث صلاة الزوال) بُيّنت درجته على البطاقة. وننقل اللفظ كما جاء أو موضع الشاهد منه. الشرح المرافق مختصر ولا يغني عن كتب الفقه وسؤال أهل العلم. الساعة الدقيقة للصلاة تُعتمد من الجهة الرسمية في بلدك.</div>
 </main>
-<footer><div class="wrap">© <span id="year"></span> زاد عبيدة · <a href="./index.html">العودة إلى الرئيسية</a> · <a href="./opinions.html">الإبلاغ عن خطأ علمي</a></div></footer>
+<footer><div class="wrap">© <span id="yr"></span> زاد عبيدة · <a href="./index.html">الرئيسية</a> · <a href="./opinions.html">الإبلاغ عن خطأ علمي</a></div></footer>
+
+<dialog id="dlg" aria-labelledby="mT"><div class="dh"><span class="chip" id="mC"></span><button class="x" type="button" id="mX" aria-label="إغلاق">✕</button></div>
+<div class="db"><h2 id="mT"></h2><p class="lead" id="mL"></p><blockquote class="q" id="mQ"></blockquote><div class="rows" id="mR"></div><p class="note" id="mN"></p><div class="src"><span class="nar" id="mNar"></span><br><span id="mLk"></span></div></div>
+<div class="df"><div class="g"><button class="sm" id="mP" type="button">→ السابق</button><button class="sm" id="mNx" type="button">التالي ←</button></div><div class="g"><button class="sm" id="mS" type="button">☆ حفظ</button><button class="sm" id="mSh" type="button">نسخ ومشاركة</button></div></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script>
 (function(){
 'use strict';
-var $=function(id){return document.getElementById(id)}, cards=[].slice.call(document.querySelectorAll('.card')), active='الكل', onlySaved=false, key='zad_wamda_saved_v1';
-function read(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}}
-function write(a){try{localStorage.setItem(key,JSON.stringify(a))}catch(e){}}
-function refreshButtons(){var saved=read();cards.forEach(function(c){var b=c.querySelector('.save'),yes=saved.indexOf(c.dataset.id)>-1;b.textContent=yes?'★ محفوظ':'☆ حفظ';b.classList.toggle('saved',yes)})}
-function filter(){var q=$('search').value.trim().toLowerCase(),saved=read(),count=0;cards.forEach(function(c){var ok=(active==='الكل'||c.dataset.cat===active)&&(!onlySaved||saved.indexOf(c.dataset.id)>-1)&&(!q||(c.innerText+' '+c.dataset.search).toLowerCase().indexOf(q)>-1);c.style.display=ok?'flex':'none';if(ok)count++});$('empty').style.display=count?'none':'block'}
-$('filters').addEventListener('click',function(e){var b=e.target.closest('button[data-cat]');if(!b)return;active=b.dataset.cat;[].forEach.call(document.querySelectorAll('.filter'),function(x){x.classList.toggle('active',x===b)});filter()});
-$('search').addEventListener('input',filter);
-$('savedOnly').addEventListener('click',function(){onlySaved=!onlySaved;this.textContent=onlySaved?'عرض الكل':'المحفوظات ☆';this.classList.toggle('saved',onlySaved);filter()});
-cards.forEach(function(c){c.querySelector('.save').addEventListener('click',function(){var a=read(),i=a.indexOf(c.dataset.id);if(i>-1)a.splice(i,1);else a.push(c.dataset.id);write(a);refreshButtons();filter()});c.querySelector('.share').addEventListener('click',function(){var title=c.querySelector('h3').innerText,txt=title+' — '+c.querySelector('.lead').innerText+'\n'+location.href.split('#')[0]+'#'+c.dataset.id;if(navigator.share){navigator.share({title:title,text:txt,url:location.href.split('#')[0]+'#'+c.dataset.id}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){alert('تم نسخ المعلومة')}).catch(function(){alert(txt)})}else alert(txt)})});
-var list=cards,day=Math.floor(Date.now()/86400000),item=list[((day%list.length)+list.length)%list.length];$('dailyTitle').textContent=item.querySelector('h3').textContent;$('dailyText').textContent=item.querySelector('.lead').textContent;$('dailyLink').href='#'+item.dataset.id;item.id=item.dataset.id;
-$('year').textContent=new Date().getFullYear();refreshButtons();
-var t=$('theme');function setIcon(){t.textContent=document.documentElement.dataset.theme==='dark'?'☀':'◐'}setIcon();t.addEventListener('click',function(){var next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('zad_theme',next)}catch(e){}setIcon()});
+var BK='صحيح البخاري',MS='صحيح مسلم';
+var D=[
+{id:'times',c:'الوقت',h:'أوقات الصلوات الخمس',l:'متى يبدأ وقت كل صلاة ومتى ينتهي؟',
+ q:'«وقت الظهر إذا زالت الشمس… ووقت العصر ما لم تصفر الشمس، ووقت صلاة المغرب ما لم يغب الشفق، ووقت صلاة العشاء إلى نصف الليل الأوسط، ووقت صلاة الصبح من طلوع الفجر ما لم تطلع الشمس».',
+ r:'عبد الله بن عمرو بن العاص',m:[612],
+ rows:[['الفجر','من طلوع الفجر الصادق إلى طلوع الشمس.'],['الظهر','من زوال الشمس إلى أن يصير ظل كل شيء مثله تقريبًا.'],['العصر','يمتد إلى اصفرار الشمس، وما بعده وقت اضطرار إلى الغروب.'],['المغرب','من غروب الشمس إلى مغيب الشفق الأحمر.'],['العشاء','من مغيب الشفق إلى نصف الليل.']],
+ n:'اعتمد في الساعة الدقيقة تقويم بلدك الرسمي.'},
+{id:'waqt',c:'الوقت',h:'أحب الأعمال: الصلاة في وقتها',l:'سأل ابن مسعود النبي ﷺ عن أفضل الأعمال.',
+ q:'«سألت النبي ﷺ: أي العمل أحب إلى الله؟ قال: الصلاة على وقتها. قلت: ثم أي؟ قال: ثم بر الوالدين. قلت: ثم أي؟ قال: الجهاد في سبيل الله».',
+ r:'عبد الله بن مسعود',b:[527],m:[85],n:'فالمبادرة إلى الصلاة أول وقتها من أحب الأعمال إلى الله.'},
+{id:'zawal',c:'الوقت',h:'صلاة الزوال: أربع ركعات قبل الظهر',l:'ساعة تُفتح فيها أبواب السماء.',
+ q:'«كان رسول الله ﷺ يصلي أربعًا بعد أن تزول الشمس قبل الظهر، وقال: إنها ساعة تفتح فيها أبواب السماء، وأحب أن يصعد لي فيها عمل صالح».',
+ r:'عبد الله بن السائب',t:[478],g:'حسن غريب عند الترمذي',gs:'حسن غريب',
+ rows:[['الوقت','بعد زوال الشمس مباشرة، وقبل فرض الظهر. والزوال: ميل الشمس عن وسط السماء إلى جهة الغرب.'],['الكيفية','أربع ركعات نافلة، تُقرأ في كل ركعة الفاتحة وما تيسر، ولا تثبت سورة مخصوصة.'],['ما يقال','لم يثبت دعاء مخصوص لها، فيدعو المسلم بما شاء من خيري الدنيا والآخرة.']],
+ n:'الحديث في جامع الترمذي وليس في الصحيحين، فدرجته مبيّنة هنا كما ذكرها الترمذي. راجع أحكام أهل العلم الأخرى عليه قبل الجزم. وأصل المحافظة على أربع قبل الظهر ثابت في صحيح البخاري (1182) من حديث عائشة.'},
+{id:'kayfa',c:'الكيفية',h:'«صلّوا كما رأيتموني أصلي»',l:'الأصل في صفة الصلاة هو فعل النبي ﷺ.',
+ q:'«صلوا كما رأيتموني أصلي».',r:'مالك بن الحويرث',b:[631],n:'وفي الحديث نفسه ذكر الأذان وإمامة أكبرهم، وقد كان هذا قول النبي ﷺ لوفد قومه بعد أن أقاموا عنده.'},
+{id:'musi',c:'الكيفية',h:'أركان الصلاة في حديث المسيء صلاته',l:'علّم النبي ﷺ رجلًا أساء صلاته كيف يصلي.',
+ q:'«إذا قمت إلى الصلاة فأسبغ الوضوء، ثم استقبل القبلة فكبّر، ثم اقرأ بما تيسر معك من القرآن، ثم اركع حتى تطمئن راكعًا، ثم ارفع حتى تعتدل قائمًا، ثم اسجد حتى تطمئن ساجدًا، ثم ارفع حتى تطمئن جالسًا، ثم اسجد حتى تطمئن ساجدًا، ثم افعل ذلك في صلاتك كلها».',
+ r:'أبو هريرة',b:[757],m:[397],
+ rows:[['الخلاصة','وضوء، فاستقبال القبلة، فتكبيرة الإحرام، فقراءة، فركوع، فاعتدال، فسجودان بينهما جلسة، والطمأنينة في كل ركن.']],
+ n:'الحديث يبيّن الأركان. أما السنن والتفاصيل فمحلها كتب الفقه.'},
+{id:'istift',c:'ما يقال',h:'دعاء الاستفتاح',l:'يُقال بعد تكبيرة الإحرام وقبل القراءة.',
+ q:'«اللهم باعد بيني وبين خطاياي كما باعدت بين المشرق والمغرب، اللهم نقّني من الخطايا كما يُنقّى الثوب الأبيض من الدنس، اللهم اغسل خطاياي بالماء والثلج والبرد».',
+ r:'أبو هريرة',b:[744],m:[598],n:'سأل أبو هريرة النبي ﷺ عن سكتته بين التكبير والقراءة فأجابه بهذا الدعاء. وقد وردت صيغ أخرى للاستفتاح.'},
+{id:'ruku',c:'ما يقال',h:'ما يُقال في الركوع والسجود',l:'ذكر كان النبي ﷺ يكثر منه، تأويلًا لقوله تعالى: «فسبّح بحمد ربك واستغفره».',
+ q:'«كان رسول الله ﷺ يقول في ركوعه وسجوده: سبحانك اللهم ربنا وبحمدك، اللهم اغفر لي».',
+ r:'عائشة أم المؤمنين',b:[817],m:[484],n:'ومن الأذكار الثابتة أيضًا «سبحان ربي العظيم» في الركوع، و«سبحان ربي الأعلى» في السجود، وهي في صحيح مسلم (772) في حديث حذيفة.'},
+{id:'sujud',c:'ما يقال',h:'السجود موضع للدعاء',l:'أقرب ما يكون العبد من ربه وهو ساجد.',
+ q:'«أقرب ما يكون العبد من ربه وهو ساجد، فأكثروا الدعاء».',r:'أبو هريرة',m:[482],n:'ادعُ في سجودك بما شئت من خيري الدنيا والآخرة.'},
+{id:'salam',c:'ما يقال',h:'ما يُقال بعد السلام من الصلاة',l:'أول ما يفعله المصلي بعد التسليم.',
+ q:'«كان رسول الله ﷺ إذا انصرف من صلاته استغفر ثلاثًا، وقال: اللهم أنت السلام، ومنك السلام، تباركت يا ذا الجلال والإكرام».',r:'ثوبان مولى رسول الله ﷺ',m:[591]},
+{id:'tasbih',c:'ما يقال',h:'التسبيح دبر كل صلاة',l:'ثلاث وثلاثون تسبيحة وتحميدة وتكبيرة، ثم تمام المئة.',
+ q:'«من سبّح الله في دبر كل صلاة ثلاثًا وثلاثين، وحمد الله ثلاثًا وثلاثين، وكبّر الله ثلاثًا وثلاثين، فتلك تسعة وتسعون، وقال تمام المئة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، غُفرت خطاياه وإن كانت مثل زبد البحر».',
+ r:'أبو هريرة',m:[597]},
+{id:'kalimatan',c:'ما يقال',h:'كلمتان خفيفتان وثقيلتان',l:'ذكر يسير على اللسان عظيم في الميزان.',
+ q:'«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم».',r:'أبو هريرة',b:[6406],m:[2694]},
+{id:'jamaa',c:'الفضل',h:'فضل صلاة الجماعة',l:'الجماعة أعظم أجرًا من صلاة المنفرد.',
+ q:'«صلاة الجماعة أفضل من صلاة الفذّ بسبع وعشرين درجة».',r:'عبد الله بن عمر',b:[645],m:[650],n:'الفذّ: المنفرد.'},
+{id:'rawatib',c:'الفضل',h:'اثنتا عشرة ركعة تطوعًا كل يوم',l:'بيت في الجنة لمن حافظ على السنن الرواتب.',
+ q:'«ما من عبد مسلم يصلي لله كل يوم ثنتي عشرة ركعة تطوعًا غير فريضة، إلا بنى الله له بيتًا في الجنة».',r:'أم حبيبة رضي الله عنها',m:[728],
+ rows:[['التفصيل','جاء تفصيلها في رواية عائشة عند الترمذي والنسائي وصححها الألباني: أربع قبل الظهر وركعتان بعدها، وركعتان بعد المغرب، وركعتان بعد العشاء، وركعتان قبل الفجر.']]},
+{id:'fajr2',c:'الفضل',h:'ركعتا الفجر',l:'أعظم السنن الرواتب تأكيدًا.',
+ q:'«ركعتا الفجر خير من الدنيا وما فيها».',r:'عائشة أم المؤمنين',m:[725],n:'وقتهما بعد طلوع الفجر وقبل صلاة الفريضة.'},
+{id:'night',c:'الفضل',h:'الثلث الأخير من الليل',l:'وقت النزول الإلهي، وفرصة للدعاء والاستغفار.',
+ q:'«ينزل ربنا تبارك وتعالى كل ليلة إلى السماء الدنيا حين يبقى ثلث الليل الآخر، فيقول: من يدعوني فأستجيب له؟ من يسألني فأعطيه؟ من يستغفرني فأغفر له؟».',
+ r:'أبو هريرة',b:[1145],m:[758],n:'يُحسب الليل من غروب الشمس إلى طلوع الفجر، ويُقسم ثلاثة أقسام.'}
+];
+var $=function(i){return document.getElementById(i)},KEY='zad_wamda_saved_v2',CATS=['الوقت','الكيفية','ما يقال','الفضل'];
+var IC={'الوقت':'🕰️','الكيفية':'🕌','ما يقال':'🤲','الفضل':'✨'},SUB={'الوقت':'متى؟','الكيفية':'كيف؟','ما يقال':'ماذا؟','الفضل':'لماذا؟'};
+var active='الكل',onlySaved=false,vis=[],cur=null;
+function rd(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function wr(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function toast(s){var t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},1900)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function byId(id){return D.filter(function(x){return x.id===id})[0]}
+function grade(x){if(x.g)return x.g;return x.b&&x.m?'صحيح · متفق عليه':x.b?'صحيح · رواه البخاري':'صحيح · رواه مسلم'}
+function srcs(x){if(x.t)return 'الترمذي';return x.b&&x.m?'البخاري ومسلم':x.b?'البخاري':'مسلم'}
+function links(x){var o=[];(x.b||[]).forEach(function(n){o.push('<a href="https://sunnah.com/bukhari:'+n+'" target="_blank" rel="noopener noreferrer">'+BK+' ('+n+')</a>')});(x.m||[]).forEach(function(n){o.push('<a href="https://sunnah.com/muslim:'+n+'" target="_blank" rel="noopener noreferrer">'+MS+' ('+n+')</a>')});(x.t||[]).forEach(function(n){o.push('<a href="https://sunnah.com/tirmidhi:'+n+'" target="_blank" rel="noopener noreferrer">جامع الترمذي ('+n+')</a>')});return o.join('')}
+/* المراحل: تسلسل فعلي للصلاة */
+function mkSteps(){
+ var a=[['الكل',D.length,'📿','الجميع']].concat(CATS.map(function(c,i){return[c,D.filter(function(x){return x.c===c}).length,IC[c],SUB[c]]}));
+ $('steps').innerHTML=a.map(function(s){return '<button type="button" class="stp'+(s[0]===active?' on':'')+'" data-c="'+s[0]+'" aria-pressed="'+(s[0]===active)+'"><i aria-hidden="true">'+s[2]+'</i><b>'+s[0]+'</b><small>'+s[3]+' · '+s[1]+'</small></button>'}).join('');
+}
+function draw(){
+ var q=$('q').value.trim(),s=rd();
+ vis=D.filter(function(x){
+  var t=[x.h,x.l,x.q,x.r,(x.b||[]).join(' '),(x.m||[]).join(' '),x.n||'',(x.rows||[]).join(' ')].join(' ');
+  return (active==='الكل'||x.c===active)&&(!onlySaved||s.indexOf(x.id)>-1)&&(!q||t.indexOf(q)>-1)});
+ $('grid').innerHTML=vis.map(function(x){return '<article class="tile" tabindex="0" role="button" data-id="'+x.id+'" aria-label="'+esc(x.h)+'"><div class="tt"><i aria-hidden="true">'+IC[x.c]+'</i><em>'+(x.gs||grade(x).replace('صحيح · ',''))+'</em></div><h3>'+esc(x.h)+'</h3><p>'+esc(x.l)+'</p><div class="tf"><span>الراوي: <b>'+esc(x.r.split(' ').slice(0,3).join(' '))+'</b></span><span>'+x.c+'</span></div></article>'}).join('');
+ $('empty').style.display=vis.length?'none':'block';$('cnt').textContent=vis.length+' من '+D.length+' حديثًا';
+}
+function open(id){
+ var x=byId(id);if(!x)return;cur=x;
+ $('mC').textContent=IC[x.c]+' '+x.c+' · '+grade(x);$('mT').textContent=x.h;$('mL').textContent=x.l;$('mQ').textContent=x.q;
+ $('mR').innerHTML=(x.rows||[]).map(function(r){return '<div class="row"><b>'+esc(r[0])+'</b>'+esc(r[1])+'</div>'}).join('');
+ $('mN').textContent=x.n||'';$('mN').style.display=x.n?'':'none';
+ $('mNar').textContent='الراوي: '+x.r;$('mLk').innerHTML=links(x);
+ var y=rd().indexOf(x.id)>-1;$('mS').textContent=y?'★ محفوظ':'☆ حفظ';$('mS').classList.toggle('on',y);
+ if(!$('dlg').open)$('dlg').showModal();
+ try{history.replaceState(null,'','#'+x.id)}catch(e){}
+}
+function step(d){var l=vis.length?vis:D,i=l.indexOf(cur);i=(i+d+l.length)%l.length;open(l[i].id)}
+$('steps').addEventListener('click',function(e){var b=e.target.closest('button[data-c]');if(!b)return;active=b.dataset.c;mkSteps();draw()});
+$('q').addEventListener('input',draw);
+$('svOnly').addEventListener('click',function(){onlySaved=!onlySaved;this.textContent=onlySaved?'عرض الكل':'المحفوظات ☆';draw()});
+var g=$('grid');
+g.addEventListener('click',function(e){var t=e.target.closest('.tile');if(t)open(t.dataset.id)});
+g.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('tile')){e.preventDefault();open(e.target.dataset.id)}});
+g.addEventListener('pointermove',function(e){var c=e.target.closest('.tile');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+$('mX').onclick=function(){$('dlg').close()};
+$('dlg').addEventListener('click',function(e){if(e.target===this)this.close()});
+$('dlg').addEventListener('close',function(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
+$('mP').onclick=function(){step(-1)};$('mNx').onclick=function(){step(1)};
+$('dlg').addEventListener('keydown',function(e){if(e.key==='ArrowRight')step(-1);if(e.key==='ArrowLeft')step(1)});
+$('mS').onclick=function(){var a=rd(),i=a.indexOf(cur.id);if(i>-1)a.splice(i,1);else a.push(cur.id);wr(a);this.textContent=i>-1?'☆ حفظ':'★ محفوظ';this.classList.toggle('on',i<0);toast(i>-1?'أُزيل من المحفوظات':'تم الحفظ');if(onlySaved)draw()};
+$('mSh').onclick=function(){
+ var u=location.href.split('#')[0]+'#'+cur.id,t=cur.h+'\n'+cur.q+'\nالراوي: '+cur.r+' · '+srcs(cur)+'\n'+u;
+ if(navigator.share)navigator.share({title:cur.h,text:t}).catch(function(){});
+ else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('تم النسخ')},function(){toast('تعذّر النسخ')});
+ else toast('المتصفح لا يدعم النسخ')};
+var day=Math.floor(Date.now()/864e5),it=D[((day%D.length)+D.length)%D.length];
+$('dT').textContent=it.h;$('dP').textContent=it.l;$('dB').onclick=function(){open(it.id)};
+$('yr').textContent=new Date().getFullYear();
+function meta(){var m=document.querySelector('meta[name=theme-color]');m.content=document.documentElement.getAttribute('data-theme')==='light'?'#f5f8f4':'#081410'}meta();
+$('theme').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);meta();try{localStorage.setItem('zad_theme',n)}catch(e){}};
+var bar=$('bar'),tk=false;addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';tk=false})},{passive:true});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){var hr=$('hero');hr.addEventListener('pointermove',function(e){var r=hr.getBoundingClientRect();hr.style.setProperty('--mx',(e.clientX-r.left)+'px');hr.style.setProperty('--my',(e.clientY-r.top)+'px')})}
+mkSteps();draw();
+if(location.hash.length>1)open(decodeURIComponent(location.hash.slice(1)));
 })();
 </script>
-</body></html>
+</body>
+</html>

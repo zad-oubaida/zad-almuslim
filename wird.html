@@ -312,6 +312,79 @@ footer a:hover{color:var(--mint)}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .js .rv.in{opacity:1;transform:none}
 
+
+/* ===== اختصارات الصفحة + وضع السكينة ===== */
+.jump{position:sticky;top:calc(68px + env(safe-area-inset-top,0px));z-index:90;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:0 0 12px;scrollbar-width:none;background:linear-gradient(var(--bg) 70%,transparent)}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;padding:6px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:.85rem;white-space:nowrap;transition:.2s}
+.jump a:hover{border-color:var(--gold);color:var(--gold)}
+button.chip{cursor:pointer;transition:.2s}
+button.chip[aria-pressed="true"]{background:var(--gold);color:#1a1405}
+body.calm .level,body.calm .challenge,body.calm #sec-badges,body.calm .xp-tag,body.calm .xp-float,body.calm .extra small,body.calm .pxp,body.calm .ptiles .xpt,body.calm #stats-hide{display:none!important}
+
+/* ===== الصلوات ===== */
+.prayer-card{border-color:color-mix(in srgb,var(--gold) 38%,var(--line));background:radial-gradient(circle at 0 0,color-mix(in srgb,var(--sky) 10%,transparent),transparent 50%),radial-gradient(circle at 100% 0,var(--gold-soft),transparent 45%),var(--card)}
+.prayer-card::after{content:"🕌";position:absolute;inset-inline-end:-14px;bottom:-30px;font-size:9rem;opacity:.04;pointer-events:none}
+.p-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.chip-btn{min-height:38px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:.82rem;transition:.2s}
+.chip-btn:hover{border-color:var(--gold)}
+.chip-btn[aria-pressed="true"]{background:color-mix(in srgb,#ff7aa8 16%,var(--card2));border-color:#ff7aa8}
+.pnow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;margin:6px 0 14px;border-radius:16px;background:var(--gold-soft);border:1px dashed color-mix(in srgb,var(--gold) 55%,transparent);font-weight:700;font-size:.92rem}
+.pnow b{color:var(--gold)}
+.pcd{font-variant-numeric:tabular-nums;direction:ltr;color:var(--mint);font-size:1.1rem;font-weight:800}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.pcard{position:relative;border:1.5px solid var(--line);background:var(--card2);border-radius:18px;padding:14px;transition:border-color .3s,background .3s,transform .2s;display:flex;flex-direction:column;gap:10px}
+.pcard.st-onTime{border-color:var(--ok);background:linear-gradient(160deg,var(--ok-soft),var(--card2) 70%)}
+.pcard.st-qada{border-color:var(--gold);background:linear-gradient(160deg,var(--gold-soft),var(--card2) 70%)}
+.pcard.now{box-shadow:0 0 0 3px var(--gold-soft);animation:glow 2.4s infinite}
+.pcard.now::before{content:"الآن";position:absolute;top:-9px;inset-inline-end:14px;padding:0 10px;border-radius:99px;background:var(--gold);color:#1a1405;font-size:.7rem;font-weight:800}
+.ph{display:flex;align-items:center;gap:10px}
+.pi{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:1.4rem;background:var(--card);flex:none}
+.ph b{display:block;font-size:1.02rem;line-height:1.5}
+.ph small{color:var(--muted);font-size:.76rem;font-variant-numeric:tabular-nums}
+.pbadge{margin-inline-start:auto;font-size:.7rem;font-weight:800;padding:0 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.st-onTime .pbadge{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.st-qada .pbadge{color:var(--gold);border-color:var(--gold);background:var(--gold-soft)}
+.pbtns,.popt{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pbtns button,.popt button{min-height:44px;padding:4px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:.84rem;line-height:1.35;transition:.2s}
+.pbtns button:hover,.popt button:hover{border-color:var(--gold)}
+.pbtns button em,.popt button em{display:block;font-style:normal;font-size:.68rem;color:var(--gold);font-weight:800}
+.pbtns button[aria-pressed="true"][data-pst="onTime"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.pbtns button[aria-pressed="true"][data-pst="onTime"] em{color:#fff}
+.pbtns button[aria-pressed="true"][data-pst="qada"]{background:var(--gold);border-color:var(--gold);color:#1a1405}
+.pbtns button[aria-pressed="true"][data-pst="qada"] em{color:#1a1405}
+.popt button[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+.popt .sun{grid-column:1/-1}
+.pexc{grid-column:1/-1;padding:18px;border-radius:18px;text-align:center;background:color-mix(in srgb,#ff7aa8 9%,var(--card2));border:1px dashed #ff7aa8}
+.pexc b{display:block;font:700 1.3rem Amiri,serif;color:var(--mint)}
+.pexc p{color:var(--muted);font-size:.88rem}
+.ptiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.ptiles div{padding:10px 4px;border-radius:14px;background:var(--card2);border:1px solid var(--line);text-align:center}
+.ptiles b{display:block;font-size:1.3rem;color:var(--gold);line-height:1.4;font-variant-numeric:tabular-nums}
+.ptiles span{font-size:.7rem;color:var(--muted)}
+.pweek-wrap{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
+.pweek-t{font-weight:800;font-size:.86rem;margin-bottom:8px}
+.pweek{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end}
+.pw{text-align:center;font-size:.68rem;color:var(--muted);font-weight:700}
+.pw .col{display:flex;flex-direction:column-reverse;gap:3px;margin-bottom:4px;min-height:58px;justify-content:flex-start}
+.pw .col i{display:block;height:9px;border-radius:3px;background:var(--line)}
+.pw .col i.on{background:var(--ok)}
+.pw .col i.q{background:var(--gold)}
+.pw.today span{color:var(--gold)}
+.pw .ex{display:block;font-size:1.1rem;line-height:58px}
+.pfaida{margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,var(--gold-soft),transparent),var(--card2);border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));text-align:center}
+.pfaida small{color:var(--gold);font-weight:800;font-size:.76rem}
+.pfaida q{display:block;quotes:none;font:700 1.3rem/2 Amiri,serif;margin:2px 0}
+.pfaida cite{font-style:normal;color:var(--muted);font-size:.8rem}
+.pnote{margin-top:10px;font-size:.76rem;color:var(--muted);text-align:center}
+.pnote a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:520px){
+  .pgrid{grid-template-columns:1fr}
+  .ptiles{grid-template-columns:1fr 1fr}
+  .pcard{padding:12px}
+  .jump{top:calc(68px + env(safe-area-inset-top,0px))}
+}
+
 @keyframes flicker{0%,100%{transform:scale(1) rotate(-2deg)}25%{transform:scale(1.07) rotate(2deg)}50%{transform:scale(.97)}75%{transform:scale(1.1) rotate(2deg)}}
 @keyframes bump{40%{transform:scale(1.35)}}
 @keyframes pop{0%{transform:scale(.75);opacity:0}70%{transform:scale(1.04)}100%{transform:none;opacity:1}}
@@ -349,10 +422,6 @@ footer a:hover{color:var(--mint)}
   .footer-inner{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero h1 .w{opacity:1;filter:none;transform:none}.js .rv{opacity:1;transform:none}.pat-glow{display:none}}
-
-/* شارة منارات شرعية الجديدة */
-.featured-dropdown>.dropdown-trigger{position:relative;padding-top:13px!important}
-.new-badge{position:absolute;top:-8px;right:50%;transform:translateX(50%);z-index:3;display:inline-block;padding:1px 9px;border-radius:999px;background:#d92332;color:#fff!important;font:800 .62rem/1.65 Cairo,system-ui,sans-serif;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.2);pointer-events:none}
 </style>
 </head>
 <body>
@@ -361,7 +430,7 @@ footer a:hover{color:var(--mint)}
 <nav class="navbar" aria-label="التنقل الرئيسي">
   <div class="wrap nav-inner">
     <a href="./index.html" class="brand" aria-label="زاد عبيدة"><img src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة" width="40" height="40"><span>زاد عبيدة</span></a>
-    <div class="nav-links standard-nav" id="navLinks"><a href="./index.html">الرئيسية</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><div class="dropdown featured-dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false"><span class="new-badge">جديد</span>منارات شرعية <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./fatwa.html">الفتاوى</a><a href="./wamda.html">ومضة</a><a href="./sahihayn.html">الصحيحان</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">أذكار المسلم <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html">أذكار الصباح</a><a href="./azkar-evening.html">أذكار المساء</a><a href="./azkar-sleep.html">أذكار النوم</a><a href="./index.html#mine">أذكاري</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger active" aria-haspopup="true" aria-expanded="false">زادك اليومي <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html" aria-current="page">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">مزيد <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a></div></div></div>
+    <div class="nav-links standard-nav" id="navLinks"><a href="./index.html">الرئيسية</a><a href="./quran.html">القرآن</a><a href="./quran-audio.html">الاستماع</a><a href="./nawawi.html">الأحاديث</a><a href="./articles.html">المقالات</a><a href="./sahihayn.html">الصحيحان</a><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">أذكار المسلم <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./adhkar.html">الأذكار العامة</a><a href="./azkar-morning.html">أذكار الصباح</a><a href="./azkar-evening.html">أذكار المساء</a><a href="./azkar-sleep.html">أذكار النوم</a><a href="./index.html#mine">أذكاري</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger active" aria-haspopup="true" aria-expanded="false">زاد عبيدة <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html" aria-current="page">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></div><div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">مزيد <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a></div></div></div>
     <div class="nav-tools">
       <button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي">☀️</button>
       <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
@@ -372,7 +441,7 @@ footer a:hover{color:var(--mint)}
 <header class="hero" id="hero">
   <div class="pat" aria-hidden="true"></div><div class="pat-glow" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="chips"><span class="chip" id="hijri"></span><span class="chip" id="greg"></span><span class="chip" id="heroStreak">🔥 0</span></div>
+    <div class="chips"><span class="chip" id="hijri"></span><span class="chip" id="greg"></span><span class="chip" id="heroStreak">🔥 0</span><button class="chip" id="calmBtn" type="button" aria-pressed="false">🕊️ وضع السكينة</button></div>
     <p class="greet" id="greet"></p>
     <h1><span class="w" style="--i:0">وردك</span> <span class="w g" style="--i:1">اليومي</span></h1>
     <figure class="verse">
@@ -385,6 +454,8 @@ footer a:hover{color:var(--mint)}
 </header>
 
 <main class="wrap wird-main" id="main">
+
+  <nav class="jump" aria-label="اختصارات الصفحة"><a href="#sec-wird">📿 الورد</a><a href="#sec-prayer">🕌 الصلوات</a><a href="#giftCard">🎁 الهدية</a><a href="#sec-cal">📅 التقويم</a><a href="#sec-badges">🏅 الأوسمة</a></nav>
 
   <!-- المنزلة والنقاط -->
   <section class="card level rv" aria-labelledby="lvName">
@@ -433,19 +504,25 @@ footer a:hover{color:var(--mint)}
   </section>
 
   <!-- المهام -->
-  <section class="card rv">
+  <section class="card rv" id="sec-wird">
     <h3>📿 ورد اليوم</h3>
     <p class="sub">اضغط على الدائرة لإتمام المهمة، أو افتح المسبحة للأذكار المعدودة.</p>
     <div class="niyya"><label for="niyya">نيّتي اليوم</label><input id="niyya" maxlength="120" placeholder="مثال: أن يرضى الله عني وأن يصلح قلبي"></div>
     <div id="wirdTasksList"></div>
   </section>
 
-  <!-- متابعة الصلوات -->
-  <section class="card rv" id="prayerTracker" aria-labelledby="prayerTrackerTitle">
-    <h3 id="prayerTrackerTitle">🕌 متابعة الصلوات الخمس</h3>
-    <p class="sub">سجّل حالة كل صلاة، ثم اختر إن أُدّيت جماعة أو منفردًا. يمكنك تعديل التسجيل في أي وقت.</p>
-    <div id="prayerRows"></div>
-    <div class="prayer-summary" id="prayerSummary" aria-live="polite"></div>
+  <!-- الصلوات -->
+  <section class="card rv prayer-card" id="sec-prayer" aria-labelledby="prayerTrackerTitle">
+    <div class="p-head">
+      <div><h3 id="prayerTrackerTitle">🕌 صلواتي الخمس</h3><p class="sub" style="margin-bottom:0">سجّل كل صلاة بنقرة، واختر جماعةً أو منفردًا. الصلاة نور، والمحافظة عليها أصل الراحة.</p></div>
+      <button class="chip-btn" id="pExcuse" type="button" aria-pressed="false" title="للمرأة في أيام الحيض أو النفاس">🌸 عذر شرعي اليوم</button>
+    </div>
+    <div class="pnow" id="pNow"></div>
+    <div class="pgrid" id="prayerRows"></div>
+    <div class="ptiles" id="prayerSummary" aria-live="polite"></div>
+    <div class="pweek-wrap"><div class="pweek-t">📊 صلواتك في الأسبوع الأخير</div><div class="pweek" id="pWeek"></div></div>
+    <div class="pfaida" id="pFaida"></div>
+    <p class="pnote">تُحفظ البيانات على جهازك (وتُزامَن مع حسابك إن سجّلت). المواقيت من خدمة <a href="https://aladhan.com" target="_blank" rel="noopener noreferrer">Aladhan</a> بحسب موقعك التقريبي، وتُحفظ إحداثيات مقرّبة على جهازك فقط؛ والمعتمد جدول مسجدك المحلي.</p>
   </section>
 
   <!-- أعمال إضافية -->
@@ -468,7 +545,7 @@ footer a:hover{color:var(--mint)}
   </section>
 
   <!-- التقويم -->
-  <section class="card rv">
+  <section class="card rv" id="sec-cal">
     <div class="cal-head">
       <h3>📅 <span id="calTitle"></span></h3>
       <div class="cal-nav"><button type="button" id="calPrev" aria-label="الشهر السابق">›</button><button type="button" id="calNext" aria-label="الشهر التالي">‹</button></div>
@@ -482,7 +559,7 @@ footer a:hover{color:var(--mint)}
   </section>
 
   <!-- الأوسمة -->
-  <section class="card rv">
+  <section class="card rv" id="sec-badges">
     <h3>🏅 خزانة الأوسمة</h3>
     <p class="sub">أوسمة للمواظبة وللأذكار التي جمعتها عبر الأيام.</p>
     <div class="badges" id="badges"></div>
@@ -579,6 +656,25 @@ footer a:hover{color:var(--mint)}
     { id: 'istighfar', icon: '🤲', title: 'الاستغفار',               sub: '100 مرة',                link: './adhkar.html',        target: 100 }
   ];
   const TASK_XP = 10, DAY_BONUS = 50, GIFT_XP = 5;
+  const PRAYERS = [
+    { id: 'fajr', name: 'الفجر', icon: '🌅', sun: 'ركعتا الفجر' },
+    { id: 'dhuhr', name: 'الظهر', icon: '☀️', sun: 'سنة الظهر' },
+    { id: 'asr', name: 'العصر', icon: '🌤️', sun: '' },
+    { id: 'maghrib', name: 'المغرب', icon: '🌇', sun: 'سنة المغرب' },
+    { id: 'isha', name: 'العشاء', icon: '🌙', sun: 'سنة العشاء' }
+  ];
+  const PFAIDA = [
+    { t: 'الصَّلَوَاتُ الْخَمْسُ، وَالْجُمُعَةُ إِلَى الْجُمُعَةِ، وَرَمَضَانُ إِلَى رَمَضَانَ، مُكَفِّرَاتٌ مَا بَيْنَهُنَّ إِذَا اجْتَنَبَ الْكَبَائِرَ', s: 'رواه مسلم' },
+    { t: 'أَرَأَيْتُمْ لَوْ أَنَّ نَهَرًا بِبَابِ أَحَدِكُمْ يَغْتَسِلُ فِيهِ كُلَّ يَوْمٍ خَمْسًا، هَلْ يَبْقَى مِنْ دَرَنِهِ شَيْءٌ؟ ... فَذَلِكَ مَثَلُ الصَّلَوَاتِ الْخَمْسِ، يَمْحُو اللَّهُ بِهِنَّ الْخَطَايَا', s: 'متفق عليه' },
+    { t: 'مَنْ صَلَّى الْبَرْدَيْنِ دَخَلَ الْجَنَّةَ', s: 'متفق عليه (الفجر والعصر)' },
+    { t: 'مَنْ صَلَّى الصُّبْحَ فَهُوَ فِي ذِمَّةِ اللَّهِ', s: 'رواه مسلم' },
+    { t: 'مَنْ صَلَّى الْعِشَاءَ فِي جَمَاعَةٍ فَكَأَنَّمَا قَامَ نِصْفَ اللَّيْلِ، وَمَنْ صَلَّى الصُّبْحَ فِي جَمَاعَةٍ فَكَأَنَّمَا صَلَّى اللَّيْلَ كُلَّهُ', s: 'رواه مسلم' },
+    { t: 'رَكْعَتَا الْفَجْرِ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيهَا', s: 'رواه مسلم' },
+    { t: 'إِنَّ أَوَّلَ مَا يُحَاسَبُ بِهِ الْعَبْدُ يَوْمَ الْقِيَامَةِ مِنْ عَمَلِهِ صَلَاتُهُ، فَإِنْ صَلَحَتْ فَقَدْ أَفْلَحَ وَأَنْجَحَ', s: 'رواه الترمذي، وصححه الألباني' },
+    { t: 'جُعِلَتْ قُرَّةُ عَيْنِي فِي الصَّلَاةِ', s: 'رواه النسائي، وصححه الألباني' },
+    { t: 'الصَّلَاةُ نُورٌ', s: 'رواه مسلم' },
+    { t: 'صَلَاةُ الْجَمَاعَةِ تَفْضُلُ صَلَاةَ الْفَذِّ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً', s: 'متفق عليه' }
+  ];
   const EXTRAS = [
     { id: 'x_duha',   icon: '☀️', title: 'صلاة الضحى',              xp: 15 },
     { id: 'x_qiyam',  icon: '🌌', title: 'قيام الليل أو الوتر',      xp: 20 },
@@ -631,7 +727,9 @@ footer a:hover{color:var(--mint)}
     { k: 'best', n: 30, icon: '🏆', name: 'شهر من النور' }, { k: 'best', n: 100, icon: '💎', name: 'المئة الذهبية' },
     { k: 'total', n: 40, icon: '📿', name: 'أربعون يومًا' }, { k: 'ist', n: 1000, icon: '🤲', name: 'ألف استغفار' },
     { k: 'ist', n: 10000, icon: '🌊', name: 'عشرة آلاف استغفار' }, { k: 'sal', n: 500, icon: '🤍', name: 'محبّ النبي ﷺ' },
-    { k: 'gifts', n: 10, icon: '🎁', name: 'جامع الفوائد' }, { k: 'extra', n: 30, icon: '✨', name: 'السبّاق للخيرات' }
+    { k: 'gifts', n: 10, icon: '🎁', name: 'جامع الفوائد' }, { k: 'extra', n: 30, icon: '✨', name: 'السبّاق للخيرات' },
+    { k: 'pfull', n: 7, icon: '🕌', name: 'محافظ على الصلوات' }, { k: 'pfull', n: 30, icon: '🌟', name: 'ثبات الصلوات' },
+    { k: 'pjam', n: 50, icon: '👥', name: 'عمّار المساجد' }, { k: 'pjam', n: 200, icon: '🕋', name: 'من أهل الجماعة' }
   ];
 
   /* ================== أدوات ================== */
@@ -716,18 +814,34 @@ footer a:hover{color:var(--mint)}
   }
   function dayXp(s) {
     const n = TASKS.filter(t => s[t.id]).length;
-    return n * TASK_XP + (n === TASKS.length ? DAY_BONUS : 0) + EXTRAS.reduce((a, x) => a + (s[x.id] ? x.xp : 0), 0);
+    return n * TASK_XP + (n === TASKS.length ? DAY_BONUS : 0) + EXTRAS.reduce((a, x) => a + (s[x.id] ? x.xp : 0), 0) + prayerXp(s);
   }
+  function pStat(s) {
+    const r = { excused: !!(s && s.pExcused), done: 0, on: 0, qada: 0, jam: 0, sun: 0 };
+    if (r.excused) return r;
+    const p = (s && s.prayers && typeof s.prayers === 'object') ? s.prayers : {};
+    PRAYERS.forEach(x => {
+      const i = p[x.id] || {};
+      if (i.status === 'onTime' || i.status === 'qada') {
+        r.done++; if (i.status === 'onTime') r.on++; else r.qada++;
+        if (i.method === 'jamaah') r.jam++;
+        if (i.sunnah) r.sun++;
+      }
+    });
+    return r;
+  }
+  function prayerXp(s) { const r = pStat(s); return r.excused ? 0 : r.on * 10 + r.qada * 4 + r.jam * 5 + r.sun * 3 + (r.on === 5 ? 25 : 0); }
   function totals() {
-    const days = allDays(); let xp = 0, ist = 0, sal = 0, extra = 0;
+    const days = allDays(); let xp = 0, ist = 0, sal = 0, extra = 0, pfull = 0, pjam = 0;
     for (const d in days) {
       const s = days[d].state || {}, c = days[d].counts || {};
       xp += dayXp(s); ist += +c.istighfar || 0; sal += +c.salawat || 0;
       extra += EXTRAS.filter(x => s[x.id]).length;
+      const ps = pStat(s); if (ps.done === 5) pfull++; pjam += ps.jam;
     }
     const gifts = Object.keys(meta.gifts).length;
     xp += gifts * GIFT_XP;
-    return { xp, ist, sal, extra, gifts };
+    return { xp, ist, sal, extra, gifts, pfull, pjam };
   }
   const levelIdx = xp => { let i = 0; LEVELS.forEach((l, j) => { if (xp >= l.xp) i = j; }); return i; };
   function streakInfo() {
@@ -812,61 +926,132 @@ footer a:hover{color:var(--mint)}
     buzz(12); commit();
   });
 
-  /* ================== متابعة الصلوات ================== */
-  const PRAYERS = [
-    { id: 'fajr', name: 'الفجر', icon: '🌅' },
-    { id: 'dhuhr', name: 'الظهر', icon: '☀️' },
-    { id: 'asr', name: 'العصر', icon: '🌤️' },
-    { id: 'maghrib', name: 'المغرب', icon: '🌇' },
-    { id: 'isha', name: 'العشاء', icon: '🌙' }
-  ];
+
+  /* ================== الصلوات: التسجيل والمواقيت والمكافآت ================== */
   const prayerRows = $('prayerRows');
+  const PT_KEY = 'zad_prayer_times', PL_KEY = 'zad_prayer_loc';
+  const PAPI = { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' };
+  let ptimes = load(PT_KEY, null); if (!ptimes || ptimes.date !== todayKey) ptimes = null;
+  const tmin = t => { const p = String(t).slice(0, 5).split(':').map(Number); return p[0] * 60 + p[1]; };
+  const cd = sec => pad(Math.floor(sec / 3600)) + ':' + pad(Math.floor(sec % 3600 / 60)) + ':' + pad(sec % 60);
+  function currentPrayerId() {
+    if (!ptimes) return null;
+    const d = new Date(), m = d.getHours() * 60 + d.getMinutes(); let cur = 'isha';
+    PRAYERS.forEach(p => { if (tmin(ptimes.t[p.id]) <= m) cur = p.id; });
+    return cur;
+  }
+  function nextPrayer() {
+    const d = new Date(), m = d.getHours() * 60 + d.getMinutes(), sec = d.getSeconds();
+    for (const p of PRAYERS) { const t = tmin(ptimes.t[p.id]); if (t > m) return { p, secs: (t - m) * 60 - sec }; }
+    return { p: PRAYERS[0], secs: (24 * 60 - m + tmin(ptimes.t.fajr)) * 60 - sec };
+  }
+  function renderPNow() {
+    const el = $('pNow');
+    if (!ptimes) { el.innerHTML = '<span>📍 اعرض مواقيت الصلاة لتعرف الصلاة القادمة</span><button class="btn gold sm" type="button" id="pLoc">اعرض المواقيت</button>'; return; }
+    const n = nextPrayer();
+    el.innerHTML = '<span>🕌 الصلاة القادمة: <b>' + n.p.name + '</b> — ' + ptimes.t[n.p.id] + '</span><span class="pcd" id="pCd">' + cd(n.secs) + '</span>';
+  }
+  async function loadTimes(lat, lng, silent) {
+    try {
+      const d = new Date(), ds = pad(d.getDate()) + '-' + pad(d.getMonth() + 1) + '-' + d.getFullYear();
+      const r = await fetch('https://api.aladhan.com/v1/timings/' + ds + '?latitude=' + lat + '&longitude=' + lng);
+      const j = await r.json(), t = j && j.data && j.data.timings; if (!t) throw new Error('no timings');
+      const o = {}; PRAYERS.forEach(p => { o[p.id] = String(t[PAPI[p.id]]).slice(0, 5); });
+      ptimes = { date: todayKey, t: o }; save(PT_KEY, ptimes); renderPrayers();
+      if (!silent) toast('تم تحديد المواقيت ✓');
+    } catch (e) { if (!silent) toast('تعذّر جلب المواقيت الآن'); }
+  }
+  function askLocation() {
+    if (!navigator.geolocation) { toast('المتصفح لا يدعم تحديد الموقع'); return; }
+    toast('جارٍ تحديد موقعك…');
+    navigator.geolocation.getCurrentPosition(pos => {
+      const lat = +pos.coords.latitude.toFixed(2), lng = +pos.coords.longitude.toFixed(2);
+      save(PL_KEY, { lat, lng }); loadTimes(lat, lng, false);
+    }, () => toast('لم يُسمح بتحديد الموقع'), { timeout: 10000, maximumAge: 3600000 });
+  }
+  $('pNow').addEventListener('click', e => { if (e.target.closest('#pLoc')) askLocation(); });
+  const savedLoc = load(PL_KEY, null); if (!ptimes && savedLoc) loadTimes(savedLoc.lat, savedLoc.lng, true);
+
   function renderPrayers() {
     if (!state.prayers || typeof state.prayers !== 'object') state.prayers = {};
-    let completed = 0, onTime = 0, qada = 0, congregation = 0, alone = 0;
-    prayerRows.innerHTML = PRAYERS.map(p => {
-      const item = state.prayers[p.id] || {};
-      const status = ['onTime', 'qada', 'pending'].includes(item.status) ? item.status : 'pending';
-      const done = status === 'onTime' || status === 'qada';
-      if (done) completed++;
-      if (status === 'onTime') onTime++;
-      if (status === 'qada') qada++;
-      if (done && item.method === 'jamaah') congregation++;
-      if (done && item.method === 'alone') alone++;
-      return '<div class="task prayer-row" data-prayer="' + p.id + '">' +
-        '<div class="ico" aria-hidden="true">' + p.icon + '</div>' +
-        '<div class="info"><div class="t">صلاة ' + p.name + '</div>' +
-        '<div class="s">حالة الصلاة</div></div>' +
-        '<div class="actions"><select class="prayer-select" data-prayer-status aria-label="حالة صلاة ' + p.name + '">' +
-        '<option value="pending"' + (status === 'pending' ? ' selected' : '') + '>لم أصلِّ بعد</option>' +
-        '<option value="onTime"' + (status === 'onTime' ? ' selected' : '') + '>صليتها في وقتها</option>' +
-        '<option value="qada"' + (status === 'qada' ? ' selected' : '') + '>صليتها قضاءً</option></select>' +
-        (done ? '<select class="prayer-select" data-prayer-method aria-label="طريقة أداء صلاة ' + p.name + '">' +
-        '<option value="">اختر الطريقة</option>' +
-        '<option value="jamaah"' + (item.method === 'jamaah' ? ' selected' : '') + '>جماعة</option>' +
-        '<option value="alone"' + (item.method === 'alone' ? ' selected' : '') + '>منفردًا</option></select>' : '') +
-        '</div></div>';
-    }).join('');
-    $('prayerSummary').innerHTML = '<strong>ملخص اليوم:</strong> ' + completed + ' من 5 صلوات مسجّلة' +
-      ' <span>• في وقتها: ' + onTime + '</span><span>• قضاءً: ' + qada +
-      '</span><span>• جماعة: ' + congregation + '</span><span>• منفردًا: ' + alone + '</span>';
+    const P = state.prayers, st = pStat(state), cur = currentPrayerId(), fri = new Date().getDay() === 5;
+    if (state.pExcused) {
+      prayerRows.innerHTML = '<div class="pexc"><b>🌸 لا صلاة عليكِ اليوم</b><p>رخّص الله لكِ في أيام الحيض والنفاس، ولا تُقضى الصلاة بعدها. «كان يصيبنا ذلك فنؤمر بقضاء الصوم ولا نؤمر بقضاء الصلاة» — رواه مسلم. أكثري من الذكر والدعاء وقراءة القرآن، وتقبّل الله منكِ.</p></div>';
+    } else {
+      prayerRows.innerHTML = PRAYERS.map(p => {
+        const it = P[p.id] || {}, s = it.status === 'onTime' || it.status === 'qada' ? it.status : 'pending', done = s !== 'pending';
+        const badge = s === 'onTime' ? '✓ في وقتها' : s === 'qada' ? '↺ قضاء' : 'لم تُسجَّل';
+        const t = ptimes ? ptimes.t[p.id] : '';
+        return '<article class="pcard st-' + s + (cur === p.id ? ' now' : '') + '" data-prayer="' + p.id + '">' +
+          '<div class="ph"><span class="pi" aria-hidden="true">' + p.icon + '</span><div><b>صلاة ' + p.name + (p.id === 'dhuhr' && fri ? ' (الجمعة)' : '') + '</b><small>' + (t || 'سجّل حالتها') + '</small></div><span class="pbadge">' + badge + '</span></div>' +
+          '<div class="pbtns"><button type="button" data-pst="onTime" aria-pressed="' + (s === 'onTime') + '">✓ في وقتها<em class="pxp">+10 نقاط</em></button>' +
+          '<button type="button" data-pst="qada" aria-pressed="' + (s === 'qada') + '">↺ قضاءً<em class="pxp">+4 نقاط</em></button></div>' +
+          (done ? '<div class="popt"><button type="button" data-pm="jamaah" aria-pressed="' + (it.method === 'jamaah') + '">👥 جماعة<em class="pxp">+5</em></button>' +
+            '<button type="button" data-pm="alone" aria-pressed="' + (it.method === 'alone') + '">🧍 منفردًا</button>' +
+            (p.sun ? '<button type="button" class="sun" data-psun aria-pressed="' + (!!it.sunnah) + '">🌿 أديتُ ' + p.sun + '<em class="pxp">+3</em></button>' : '') + '</div>' : '') +
+          '</article>';
+      }).join('');
+    }
+    $('pExcuse').setAttribute('aria-pressed', !!state.pExcused);
+
+    /* ملخص + أسبوع */
+    const days = allDays(); let wDone = 0, wJam = 0, wDays = 0, full = 0, weekHtml = '';
+    for (const d in days) if (pStat(days[d].state || {}).done === 5) full++;
+    const letters = ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'];
+    for (let i = 6; i >= 0; i--) {
+      const dt = addDays(now, -i), k = ymd(dt), r = pStat(i === 0 ? state : (days[k] ? days[k].state : {}));
+      if (!r.excused) { wDone += r.done; wJam += r.jam; wDays++; }
+      let col = '';
+      if (r.excused) col = '<span class="ex" title="عذر شرعي">🌸</span>';
+      else { col = '<div class="col">'; for (let j = 0; j < 5; j++) col += '<i class="' + (j < r.on ? 'on' : j < r.on + r.qada ? 'q' : '') + '"></i>'; col += '</div>'; }
+      weekHtml += '<div class="pw' + (i === 0 ? ' today' : '') + '">' + col + '<span>' + letters[dt.getDay()] + '</span></div>';
+    }
+    $('pWeek').innerHTML = weekHtml;
+    const pct = wDays ? Math.round(wDone / (wDays * 5) * 100) : 0;
+    $('prayerSummary').innerHTML = st.excused ? '' :
+      '<div><b>' + st.done + ' / 5</b><span>صلوات اليوم</span></div><div><b>' + pct + '%</b><span>التزام الأسبوع</span></div><div><b>' + fmt(wJam) + '</b><span>جماعة هذا الأسبوع</span></div><div><b>' + fmt(full) + '</b><span>يوم بصلوات كاملة</span></div>';
+    const f = PFAIDA[dayNum % PFAIDA.length];
+    $('pFaida').innerHTML = '<small>🌿 من فضل الصلاة</small><q>«' + f.t + '»</q><cite>' + f.s + '</cite>';
+    renderPNow();
   }
-  prayerRows.addEventListener('change', e => {
-    const row = e.target.closest('[data-prayer]');
-    if (!row) return;
-    const id = row.dataset.prayer;
+  prayerRows.addEventListener('click', e => {
+    const card = e.target.closest('[data-prayer]'); if (!card) return;
+    const id = card.dataset.prayer;
     if (!state.prayers || typeof state.prayers !== 'object') state.prayers = {};
-    const item = { ...(state.prayers[id] || {}) };
-    if (e.target.matches('[data-prayer-status]')) {
-      item.status = e.target.value;
-      if (item.status === 'pending') delete item.method;
-      else if (!['jamaah', 'alone'].includes(item.method)) item.method = '';
-    } else if (e.target.matches('[data-prayer-method]')) {
-      item.method = e.target.value;
+    const before = pStat(state), it = { ...(state.prayers[id] || {}) };
+    const isD = it.status === 'onTime' || it.status === 'qada';
+    const bs = e.target.closest('[data-pst]'), bm = e.target.closest('[data-pm]'), bu = e.target.closest('[data-psun]');
+    if (bs) {
+      const v = bs.dataset.pst;
+      if (it.status === v) { it.status = 'pending'; delete it.method; delete it.sunnah; }
+      else { it.status = v; if (typeof it.method !== 'string') it.method = ''; floatXP(bs, '+' + (v === 'onTime' ? 10 : 4) + ' 🕌'); }
+    } else if (bm) {
+      if (!isD) return;
+      it.method = it.method === bm.dataset.pm ? '' : bm.dataset.pm;
+      if (it.method === 'jamaah') floatXP(bm, '+5 👥');
+    } else if (bu) {
+      if (!isD) return;
+      it.sunnah = !it.sunnah; if (it.sunnah) floatXP(bu, '+3 🌿');
     } else return;
-    state.prayers[id] = item;
-    commit();
+    state.prayers[id] = it; buzz(12); commit();
+    const after = pStat(state);
+    if (after.done === 5 && before.done < 5) {
+      confetti(.7); buzz([30, 40, 30]);
+      toast(after.on === 5 ? '🕌 ما شاء الله! الخمس في وقتها (+25) — تقبّل الله منك' : '🕌 أتممتَ صلوات اليوم الخمس — تقبّل الله منك');
+    }
   });
+  $('pExcuse').addEventListener('click', () => { state.pExcused = !state.pExcused; commit(); toast(state.pExcused ? '🌸 سُجّل عذرك اليوم، ولا يُحسب تقصيرًا' : 'أُلغي تسجيل العذر'); });
+  setInterval(() => {
+    if (!ptimes) return;
+    const el = $('pCd'); if (el) el.textContent = cd(nextPrayer().secs);
+    if (new Date().getSeconds() === 0) renderPrayers();
+  }, 1000);
+
+  /* وضع السكينة: إخفاء النقاط والمنازل لمن يريد عبادة هادئة */
+  const calmBtn = $('calmBtn'); let calm = !!load('zad_wird_calm', false);
+  function paintCalm() { document.body.classList.toggle('calm', calm); calmBtn.setAttribute('aria-pressed', calm); calmBtn.textContent = calm ? '🕊️ وضع السكينة: مفعّل' : '🕊️ وضع السكينة'; }
+  calmBtn.addEventListener('click', () => { calm = !calm; save('zad_wird_calm', calm); paintCalm(); toast(calm ? '🕊️ أخفينا النقاط والمنازل لتبقى مع عبادتك بهدوء' : 'عادت النقاط والمنازل'); });
+  paintCalm();
 
   /* الأعمال الإضافية */
   const wd = now.getDay();
@@ -1028,8 +1213,8 @@ footer a:hover{color:var(--mint)}
   $('calNext').addEventListener('click', () => { if (view.y === nowMonth.y && view.m === nowMonth.m) return; if (++view.m > 11) { view.m = 0; view.y++; } renderCalendar(); });
 
   function renderBadges(t, s) {
-    const val = { best: s.best, total: s.total, ist: t.ist, sal: t.sal, gifts: t.gifts, extra: t.extra };
-    const unit = { best: 'يوم متتالٍ', total: 'يوم مكتمل', ist: 'استغفار', sal: 'صلاة', gifts: 'فائدة', extra: 'عمل إضافي' };
+    const val = { best: s.best, total: s.total, ist: t.ist, sal: t.sal, gifts: t.gifts, extra: t.extra, pfull: t.pfull, pjam: t.pjam };
+    const unit = { best: 'يوم متتالٍ', total: 'يوم مكتمل', ist: 'استغفار', sal: 'صلاة', gifts: 'فائدة', extra: 'عمل إضافي', pfull: 'يوم بصلوات كاملة', pjam: 'صلاة جماعة' };
     $('badges').innerHTML = BADGES.map(b => {
       const on = val[b.k] >= b.n;
       return '<div class="badge ' + (on ? 'on' : 'locked') + '"><span class="bi">' + b.icon + '</span><b>' + b.name + '</b><small>' + (on ? 'مفتوح ✓' : fmt(Math.min(val[b.k], b.n)) + ' / ' + fmt(b.n) + ' ' + unit[b.k]) + '</small></div>';
@@ -1156,14 +1341,8 @@ footer a:hover{color:var(--mint)}
     Object.keys(local.days).forEach(date => {
       const a = mergedDays[date] || { state: {}, counts: {} }, b = local.days[date] || { state: {}, counts: {} };
       const ms = { ...(a.state || {}) }; Object.keys(b.state || {}).forEach(id => {
-        if (id === 'prayers') {
-          const mergedPrayers = { ...(ms.prayers || {}) };
-          Object.keys(b.state.prayers || {}).forEach(pid => {
-            const remotePrayer = mergedPrayers[pid] || {}, localPrayer = b.state.prayers[pid] || {};
-            mergedPrayers[pid] = { ...remotePrayer, ...localPrayer };
-          });
-          ms.prayers = mergedPrayers;
-        } else ms[id] = !!(ms[id] || b.state[id]);
+        if (id === 'prayers') { const mp = { ...(ms.prayers || {}) }; Object.keys(b.state.prayers || {}).forEach(pid => { mp[pid] = { ...(mp[pid] || {}), ...(b.state.prayers[pid] || {}) }; }); ms.prayers = mp; }
+        else ms[id] = !!(ms[id] || b.state[id]);
       });
       const mc = { ...(a.counts || {}) }; Object.keys(b.counts || {}).forEach(id => { mc[id] = Math.max(Number(mc[id]) || 0, Number(b.counts[id]) || 0); });
       mergedDays[date] = { state: ms, counts: mc };

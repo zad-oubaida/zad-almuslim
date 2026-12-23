@@ -1,7 +1,41 @@
+# Public pages can be crawled by search engines.
 User-agent: *
 Allow: /
 
+# OpenAI: ChatGPT Search
 User-agent: OAI-SearchBot
 Allow: /
+
+# Perplexity: search results and user-requested retrieval
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Anthropic: Claude Search and user-requested retrieval
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Google Search and Gemini-related retrieval
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Microsoft Bing and Copilot discovery
+User-agent: Bingbot
+Allow: /
+
+# Training crawlers are separate from search crawlers.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
 
 Sitemap: https://zad-oubaida.github.io/zad-almuslim/sitemap.xml

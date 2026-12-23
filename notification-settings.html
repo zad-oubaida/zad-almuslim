@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071410">
+<meta name="robots" content="noindex,follow">
+<title>تفضيلات الإشعارات — زاد عبيدة</title>
+<meta name="description" content="تحكم في أنواع الإشعارات التي تصلك من زاد عبيدة.">
+<link rel="icon" type="image/png" href="./logo-zad-almuslim.webp.png">
+<link rel="apple-touch-icon" href="./logo-zad-almuslim.webp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071410;--card:#0d1f19;--card2:#132c24;--line:#244638;--text:#eaf4f0;--muted:#a8beb3;--primary:#0d7a5f;--mint:#9be8c9;--gold:#e3ad3f;--danger:#f2aaa4;--shadow:0 18px 50px rgba(0,0,0,.28)}
+[data-theme="light"]{color-scheme:light;--bg:#f5f8f4;--card:#fff;--card2:#edf5ef;--line:#d8e5dc;--text:#14241d;--muted:#586d62;--primary:#0d7a5f;--mint:#0b6952;--gold:#a97612;--danger:#ad3535;--shadow:0 16px 42px rgba(13,60,45,.1)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,color-mix(in srgb,var(--primary) 24%,transparent),transparent 55%),var(--bg);color:var(--text);font:500 17px/1.85 Tajawal,Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}
+.shell{width:min(760px,calc(100% - 28px));margin:0 auto}
+header{padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--mint);font:700 1.65rem Amiri,serif}
+.brand img{width:43px;height:43px;object-fit:cover;border-radius:50%;border:2px solid color-mix(in srgb,var(--gold) 65%,transparent)}
+.back{border:1px solid var(--line);border-radius:12px;padding:8px 14px;color:var(--muted);font-weight:700}
+main{padding:22px 0 62px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:25px;padding:clamp(20px,4vw,34px);box-shadow:var(--shadow)}
+.eyebrow{color:var(--gold);font-weight:800;font-size:.95rem}
+h1{font:700 clamp(2rem,5vw,2.7rem)/1.4 Amiri,serif;margin:5px 0 7px;color:var(--mint)}
+.lead{color:var(--muted);margin:0 0 24px}
+.note{border:1px solid color-mix(in srgb,var(--gold) 42%,var(--line));background:color-mix(in srgb,var(--gold) 9%,var(--card));border-radius:15px;padding:13px 15px;color:var(--muted);font-size:.95rem;margin:18px 0}
+.options{display:grid;gap:11px}
+.option{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:var(--card2);border-radius:17px;padding:15px 16px;cursor:pointer;transition:border-color .2s,transform .2s}
+.option:hover{border-color:var(--gold);transform:translateY(-1px)}
+.option input{width:21px;height:21px;flex:0 0 auto;accent-color:var(--primary)}
+.option .copy{display:block;min-width:0}
+.option strong{display:block;font-size:1.08rem;color:var(--text)}
+.option small{display:block;color:var(--muted);font-size:.91rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+button{font:700 1rem Tajawal,sans-serif;cursor:pointer;border-radius:13px;padding:11px 20px;min-height:46px}
+.save{border:1px solid var(--primary);background:var(--primary);color:#fff}
+.reset{border:1px solid var(--line);background:transparent;color:var(--muted)}
+.status{min-height:48px;margin:17px 0 0;padding:12px 14px;border-radius:13px;background:var(--card2);color:var(--muted);font-size:.95rem}
+.status.good{color:var(--mint);border:1px solid color-mix(in srgb,var(--mint) 28%,var(--line))}
+.status.warn{color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 34%,var(--line))}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:0 0 28px}
+@media(max-width:520px){header{padding:14px 0}.brand{font-size:1.4rem}.back{font-size:.9rem;padding:7px 10px}.option{padding:13px}.actions>*{flex:1}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <a class="brand" href="./index.html"><img src="./logo-zad-almuslim.webp.png" alt="شعار زاد عبيدة"><span>زاد عبيدة</span></a>
+  <a class="back" href="./index.html">العودة للموقع ←</a>
+</header>
+<main>
+<section class="panel" aria-labelledby="pageTitle">
+  <div class="eyebrow">تحكم بما يصلك</div>
+  <h1 id="pageTitle">تفضيلات الإشعارات</h1>
+  <p class="lead">اختر الموضوعات التي ترغب في استقبال إشعاراتها من زاد عبيدة. يمكنك تغيير اختياراتك متى شئت.</p>
+
+  <div class="options" id="options">
+    <label class="option"><input type="checkbox" data-pref="daily" checked><span class="copy"><strong>التذكيرات اليومية</strong><small>الورد اليومي والأذكار والتذكيرات العامة.</small></span></label>
+    <label class="option"><input type="checkbox" data-pref="quran" checked><span class="copy"><strong>القرآن الكريم</strong><small>إضافات وأخبار تخص المصحف والتلاوات.</small></span></label>
+    <label class="option"><input type="checkbox" data-pref="hadith_duas" checked><span class="copy"><strong>الأحاديث والأدعية</strong><small>المحتوى الجديد في الحديث والدعاء والأذكار.</small></span></label>
+    <label class="option"><input type="checkbox" data-pref="articles_fatwa" checked><span class="copy"><strong>المقالات والفتاوى</strong><small>المقالات والمواد الفقهية الجديدة.</small></span></label>
+    <label class="option"><input type="checkbox" data-pref="announcements" checked><span class="copy"><strong>إعلانات زاد عبيدة</strong><small>التحديثات المهمة وأخبار المنصة.</small></span></label>
+  </div>
+
+  <div class="note">هذه الاختيارات تخص هذا المتصفح والجهاز. إذا اشتركت في الإشعارات من متصفح آخر، اضبط تفضيلاته هناك أيضًا.</div>
+  <div class="actions">
+    <button class="save" id="save" type="button">حفظ تفضيلاتي</button>
+    <button class="reset" id="reset" type="button">تفعيل جميع الأنواع</button>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite">حمّلنا اختياراتك على هذا الجهاز. اضغط «حفظ تفضيلاتي» لإرسالها إلى اشتراك Webpushr عند توفره.</p>
+</section>
+</main>
+<footer>زاد عبيدة — إشعارات نافعة باختيارك.</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'zad_notification_preferences_v1';
+  var KEYS = {
+    daily: 'zad_daily',
+    quran: 'zad_quran',
+    hadith_duas: 'zad_hadith_duas',
+    articles_fatwa: 'zad_articles_fatwa',
+    announcements: 'zad_announcements'
+  };
+  var defaults = {
+    daily: true,
+    quran: true,
+    hadith_duas: true,
+    articles_fatwa: true,
+    announcements: true
+  };
+  var preferences = Object.assign({}, defaults);
+  var hasSavedPreferences = false;
+  var webpushrReady = false;
+  var hasSubscriber = false;
+  var statusNode = document.getElementById('status');
+
+  function setStatus(message, kind) {
+    statusNode.textContent = message;
+    statusNode.className = 'status' + (kind ? ' ' + kind : '');
+  }
+
+  function readStoredPreferences() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      Object.keys(defaults).forEach(function (key) {
+        if (typeof saved[key] === 'boolean') preferences[key] = saved[key];
+      });
+      hasSavedPreferences = true;
+    } catch (error) {
+      setStatus('تعذّر قراءة التفضيلات المحفوظة؛ يمكنك تحديدها وحفظها من جديد.', 'warn');
+    }
+  }
+
+  function renderPreferences() {
+    document.querySelectorAll('[data-pref]').forEach(function (input) {
+      input.checked = preferences[input.getAttribute('data-pref')] === true;
+    });
+  }
+
+  function readControls() {
+    var next = {};
+    document.querySelectorAll('[data-pref]').forEach(function (input) {
+      next[input.getAttribute('data-pref')] = input.checked;
+    });
+    return next;
+  }
+
+  function toWebpushrAttributes(prefs) {
+    var attrs = {};
+    Object.keys(KEYS).forEach(function (key) {
+      attrs[KEYS[key]] = prefs[key] ? 'on' : 'off';
+    });
+    return attrs;
+  }
+
+  function syncPreferences() {
+    if (!webpushrReady || !hasSubscriber || typeof window.webpushr !== 'function') {
+      setStatus('حُفظت اختياراتك على هذا الجهاز. لم نتمكن بعد من ربطها باشتراك إشعارات في هذا المتصفح. تأكد من الاشتراك عبر نافذة Webpushr في الموقع ثم أعد الحفظ.', 'warn');
+      return;
+    }
+    try {
+      window.webpushr('attributes', toWebpushrAttributes(preferences));
+      setStatus('تم حفظ تفضيلاتك وربطها باشتراك الإشعارات في هذا المتصفح. سيُستخدم هذا الاختيار عند استهداف الحملات بالمجموعات المناسبة.', 'good');
+    } catch (error) {
+      setStatus('حُفظت اختياراتك على الجهاز، لكن تعذّر إرسالها إلى Webpushr. أعد المحاولة لاحقًا.', 'warn');
+    }
+  }
+
+  document.getElementById('save').addEventListener('click', function () {
+    preferences = readControls();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
+      hasSavedPreferences = true;
+      syncPreferences();
+    } catch (error) {
+      setStatus('تعذّر الحفظ في هذا المتصفح. تحقق من إعدادات التخزين ثم أعد المحاولة.', 'warn');
+    }
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    preferences = Object.assign({}, defaults);
+    renderPreferences();
+    setStatus('تم تحديد جميع الأنواع. اضغط «حفظ تفضيلاتي» لتأكيد الاختيار.', '');
+  });
+
+  readStoredPreferences();
+  renderPreferences();
+
+  window._webpushrScriptReady = function () {
+    webpushrReady = true;
+    try {
+      window.webpushr('fetch_id', function (subscriberId) {
+        hasSubscriber = !!subscriberId;
+        if (hasSubscriber && hasSavedPreferences) {
+          window.webpushr('attributes', toWebpushrAttributes(preferences));
+          setStatus('تمت مزامنة تفضيلاتك المحفوظة مع اشتراك Webpushr.', 'good');
+        } else if (hasSubscriber) {
+          setStatus('اشتراك الإشعارات موجود. اختر الأنواع التي تريدها ثم اضغط «حفظ تفضيلاتي».', 'good');
+        } else {
+          setStatus('لم نعثر على اشتراك Webpushr في هذا المتصفح. اشترك أولًا من نافذة الإشعارات في الموقع، ثم ارجع واحفظ اختياراتك.', 'warn');
+        }
+      });
+    } catch (error) {
+      setStatus('تعذّر التحقق من اشتراك Webpushr. يمكنك حفظ اختياراتك محليًا والمحاولة لاحقًا.', 'warn');
+    }
+  };
+})();
+</script>
+
+<script>
+(function(w,d,s,id){
+  if(typeof(w.webpushr)!=='undefined') return;
+  w.webpushr=w.webpushr||function(){(w.webpushr.q=w.webpushr.q||[]).push(arguments)};
+  var js,fjs=d.getElementsByTagName(s)[0];
+  js=d.createElement(s);js.id=id;js.async=1;js.src="https://cdn.webpushr.com/app.min.js";
+  fjs.parentNode.appendChild(js);
+}(window,document,'script','webpushr-jssdk'));
+webpushr('setup',{'key':'BFvRzs9ZHTdJ-9XImWg_HX3EWdipxLaCK33czROqJ6L37d3Z4H926PP4N-K-NCmrkFBd18eWwY_jO9BtBSZAL7o','sw':'none'});
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

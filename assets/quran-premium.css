@@ -352,3 +352,47 @@ body.q-page #quranContainer.mushaf-book-open{touch-action:pan-y}
 @media(prefers-reduced-motion:reduce){
   body.q-page .mushaf-turn-sheet,body.q-page .mushaf-page.mushaf-dragging,body.q-page .mushaf-page.mushaf-returning{animation:none!important;transition:none!important;transform:none!important}
 }
+
+
+/* محرك تقليب الورق متعدد الشرائح — انحناء متدرج وظلال مستقلة لكل شريحة */
+body.q-page .mushaf-curl-stage{
+  position:absolute;z-index:30;pointer-events:none;isolation:isolate;
+  transform-style:preserve-3d;perspective:1800px;perspective-origin:50% 50%;
+  overflow:visible;will-change:contents;
+}
+body.q-page .mushaf-curl-segment{
+  position:absolute;inset:0;overflow:visible;transform-style:preserve-3d;
+  backface-visibility:visible;will-change:transform,filter;
+}
+body.q-page .mushaf-curl-segment::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(64,43,16,.24),rgba(255,255,255,.12) 42%,rgba(53,36,15,.19));
+  opacity:.5;transform:translateZ(2px);
+}
+body.q-page .mushaf-curl-stage .mushaf-turn-face{
+  position:absolute!important;inset:0!important;overflow:hidden!important;
+  backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
+  box-shadow:none!important;
+}
+body.q-page .mushaf-curl-stage .mushaf-turn-front{transform:rotateY(0deg) translateZ(1px)}
+body.q-page .mushaf-curl-stage .mushaf-turn-back{
+  transform:rotateY(180deg) translateZ(1px);
+  background:linear-gradient(105deg,#e9dcc0,#fffaf0 16%,#f6eddc 82%,#e6d7b8)!important;
+}
+body.q-page .mushaf-page.mushaf-dragging{
+  transform-origin:left center;
+  transform:perspective(1400px) rotateY(var(--mushaf-drag-angle,0deg)) rotateX(2deg);
+  box-shadow:0 24px 42px rgba(0,0,0,.3),inset 0 0 28px rgba(115,82,35,.15)!important;
+  transition:none!important;
+}
+body.q-page .mushaf-page.mushaf-returning{
+  transform:perspective(1400px) rotateY(0deg)!important;
+  transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s ease!important;
+}
+@media(max-width:640px){
+  body.q-page .mushaf-curl-stage{perspective:1200px}
+  body.q-page .mushaf-page.mushaf-dragging{transform-origin:left center}
+}
+@media(prefers-reduced-motion:reduce){
+  body.q-page .mushaf-curl-stage,body.q-page .mushaf-curl-segment{animation:none!important;transition:none!important}
+}

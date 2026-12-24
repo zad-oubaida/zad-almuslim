@@ -377,7 +377,7 @@ footer a:hover{color:var(--mint)}
           'Content-Type': 'application/json',
           'apikey': FEEDBACK_PUBLIC_KEY
         },
-        body: JSON.stringify({ name: name, email: email, message: message, type: type })
+        body: JSON.stringify({ name: name, email: email, message: message, type: type, website: $('website').value })
       });
       var result = await response.json().catch(function () { return {}; });
       if (!response.ok || !result.ok) {

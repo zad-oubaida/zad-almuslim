@@ -53,8 +53,6 @@ jobs:
               except Exception as exc:
                   errors.append(f"{path}: invalid XML ({exc})")
 
-          # Only check the actual homepage as a full HTML document.
-          # Some .html files in this repository are intentionally reusable fragments.
           homepage = Path("index.html")
           if not homepage.is_file():
               errors.append("index.html: homepage file is missing")
@@ -63,20 +61,18 @@ jobs:
                   source = homepage.read_text(encoding="utf-8")
                   if "\x00" in source:
                       errors.append("index.html: contains a NUL character")
-                  if not re.search(r"<html(?:\\s|>)", source, re.IGNORECASE):
+                  if not re.search(r"<html(?:\s|>)", source, re.IGNORECASE):
                       errors.append("index.html: missing opening <html> tag")
-                  if not re.search(r"</html\\s*>", source, re.IGNORECASE):
+                  if not re.search(r"</html\s*>", source, re.IGNORECASE):
                       errors.append("index.html: missing closing </html> tag")
               except Exception as exc:
                   errors.append(f"index.html: could not read ({exc})")
 
-          # Flag only unmistakable conflict-start/end markers at line beginnings.
-          # A standalone ======= line is often a legitimate visual separator.
           for path in [p for p in files if p.suffix.lower() in (".html", ".htm", ".js", ".css", ".json", ".xml")]:
               try:
                   source = path.read_text(encoding="utf-8")
                   for line_number, line in enumerate(source.splitlines(), 1):
-                      if re.match(r"^\\s*(<<<<<<<|>>>>>>>)(?:\\s|$)", line):
+                      if re.match(r"^\s*(<<<<<<<|>>>>>>>)(?:\s|$)", line):
                           errors.append(f"{path}:{line_number}: possible unresolved merge-conflict marker")
               except Exception as exc:
                   errors.append(f"{path}: could not read ({exc})")

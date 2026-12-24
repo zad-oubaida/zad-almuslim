@@ -350,20 +350,9 @@ footer a:hover{color:var(--mint)}
   var dt; [nameEl, mail, msg].forEach(function (el) { el.addEventListener('input', function () { el.classList.remove('err'); upd(); clearTimeout(dt); dt = setTimeout(saveDraft, 400); }); });
   msg.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : submit.click(); } });
 
-  /* تحميل Supabase عند الحاجة فقط (أخف وأسرع) */
-  var clientP = null;
-  function getClient() {
-    if (clientP) return clientP;
-    clientP = new Promise(function (res, rej) {
-      function make() { try { res(window.supabase.createClient('https://yhxreubqxnvqppmqhozf.supabase.co', 'sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X')); } catch (e) { rej(e); } }
-      if (window.supabase) return make();
-      var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'; s.async = true;
-      s.onload = make; s.onerror = function () { clientP = null; rej(new Error('load')); };
-      document.head.appendChild(s);
-    });
-    return clientP;
-  }
-  form.addEventListener('focusin', function once() { form.removeEventListener('focusin', once); getClient().catch(function () {}); });
+  /* نموذج الآراء يرسل إلى وظيفة خادمية للتحقق وتحديد المعدل. */
+  var FEEDBACK_URL = 'https://yhxreubqxnvqppmqhozf.supabase.co/functions/v1/submit-feedback';
+  var FEEDBACK_PUBLIC_KEY = 'sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X';
 
   function setErr(t) { status.className = 'status error'; status.textContent = t; }
 
@@ -381,16 +370,25 @@ footer a:hover{color:var(--mint)}
 
     submit.disabled = true; submit.innerHTML = '<span class="spin" aria-hidden="true"></span> جارٍ الإرسال...';
     try {
-      var client = await getClient();
-      var full = '[' + type + ']\n' + message;
-      var r = await client.from('feedback').insert({ name: name || null, email: email || null, message: full });
-      if (r.error) throw r.error;
+      var response = await fetch(FEEDBACK_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': FEEDBACK_PUBLIC_KEY
+        },
+        body: JSON.stringify({ name: name, email: email, message: message, type: type })
+      });
+      var result = await response.json().catch(function () { return {}; });
+      if (!response.ok || !result.ok) {
+        if (response.status === 429) throw new Error('rate_limited');
+        throw new Error(result.error || 'submit_failed');
+      }
       ls.set(LAST, String(Date.now())); ls.del(DRAFT);
       form.hidden = true; $('done').hidden = false; $('formCard').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
       if (navigator.vibrate) try { navigator.vibrate([20, 40, 20]); } catch (e) {}
     } catch (err) {
       console.error('Feedback submission failed:', err);
-      setErr('تعذر إرسال الرسالة الآن. ما كتبته محفوظ على جهازك، حاول مرة أخرى لاحقًا.');
+      setErr(err.message === 'rate_limited' ? 'أرسلت عددًا كبيرًا من الرسائل؛ حاول لاحقًا.' : 'تعذر إرسال الرسالة الآن. ما كتبته محفوظ على جهازك، حاول مرة أخرى لاحقًا.');
     }
     submit.disabled = false; submit.textContent = 'إرسال الرسالة';
   });

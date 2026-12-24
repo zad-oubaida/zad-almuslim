@@ -1384,6 +1384,8 @@
   var useSimpleScript = store.get(SCRIPT_KEY) === '1';
   var currentId = null;
   var currentPage = 1;
+  var pageFlipBusy = false;
+  var pageSwipeStart = null;
   var selAyah = null;
   var hifzMode = false;
 
@@ -2345,8 +2347,8 @@
     var next = el('button', '', pageNum < maxPage ? 'الصفحة التالية (' + (pageNum + 1) + ') ←' : '');
     prev.type = next.type = 'button';
     prev.disabled = pageNum <= 1; next.disabled = pageNum >= maxPage;
-    prev.addEventListener('click', function () { renderPage(pageNum - 1); });
-    next.addEventListener('click', function () { renderPage(pageNum + 1); });
+    prev.addEventListener('click', function () { flipToPage(pageNum - 1, 'backward'); });
+    next.addEventListener('click', function () { flipToPage(pageNum + 1, 'forward'); });
     nav.appendChild(prev); nav.appendChild(next);
     block.appendChild(nav);
 
@@ -2363,6 +2365,57 @@
       if (t) gentleEnsureVisible(t);
     }
   }
+
+  /* تقليب الورقة: نعرض الصفحة الجديدة تحت نسخة متحركة من الورقة القديمة */
+  function flipToPage(targetPage, direction) {
+    if (pageFlipBusy || targetPage < 1 || targetPage > maxPage || targetPage === currentPage) return;
+    var oldPage = container.querySelector('.mushaf-page');
+    if (!oldPage) { renderPage(targetPage); return; }
+
+    var hostRect = container.getBoundingClientRect();
+    var oldRect = oldPage.getBoundingClientRect();
+    var sheet = oldPage.cloneNode(true);
+    var top = oldRect.top - hostRect.top + container.scrollTop;
+    var left = oldRect.left - hostRect.left + container.scrollLeft;
+
+    pageFlipBusy = true;
+    renderPage(targetPage);
+    sheet.classList.add('flip-sheet', direction === 'forward' ? 'flip-forward' : 'flip-backward');
+    sheet.setAttribute('aria-hidden', 'true');
+    sheet.style.top = top + 'px';
+    sheet.style.left = left + 'px';
+    sheet.style.width = oldRect.width + 'px';
+    sheet.style.height = oldRect.height + 'px';
+    sheet.style.margin = '0';
+    container.appendChild(sheet);
+
+    var finished = false;
+    function finishFlip() {
+      if (finished) return;
+      finished = true;
+      sheet.remove();
+      pageFlipBusy = false;
+    }
+    sheet.addEventListener('animationend', finishFlip, { once: true });
+    window.setTimeout(finishFlip, 1050);
+  }
+
+  /* السحب الأفقي على الورقة يقلب الصفحة، مع إبقاء التمرير العمودي طبيعياً */
+  container.addEventListener('pointerdown', function (event) {
+    if (viewMode !== 'page' || pageFlipBusy || !event.target.closest('.mushaf-page')) return;
+    if (event.target.closest('button,a,input,select,textarea,[role="button"]')) return;
+    pageSwipeStart = { x: event.clientX, y: event.clientY };
+  });
+  container.addEventListener('pointerup', function (event) {
+    if (!pageSwipeStart || viewMode !== 'page' || pageFlipBusy) { pageSwipeStart = null; return; }
+    var dx = event.clientX - pageSwipeStart.x;
+    var dy = event.clientY - pageSwipeStart.y;
+    pageSwipeStart = null;
+    if (Math.abs(dx) < 85 || Math.abs(dy) > 65) return;
+    if (dx < 0) flipToPage(currentPage + 1, 'forward');
+    else flipToPage(currentPage - 1, 'backward');
+  });
+  container.addEventListener('pointercancel', function () { pageSwipeStart = null; });
 
   /* عرض السورة الكاملة */
   function renderSurah(id, restoreScroll, ayah) {

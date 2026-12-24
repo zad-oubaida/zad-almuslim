@@ -193,3 +193,83 @@ body.q-page .kh-stats #mfTime{color:var(--q-muted);font-weight:600;font-size:.82
 @media(prefers-reduced-motion:reduce){
   .mf-in-next,.mf-in-prev,.mf-in-fade,body.mf-on .surah-block.has-bm::after,body.mf-on .ayah-text.sel,body.q-page .q-hero h1{animation:none!important}
 }
+
+/* وضع المصحف الورقي — عرض الصفحات فقط، مع إبقاء منطق الآيات كما هو */
+body.q-page .mushaf-page{
+  box-sizing:border-box;width:min(100%,760px);min-height:980px;margin:18px auto 24px;
+  padding:34px clamp(18px,4.5vw,48px) 30px;position:relative;overflow:visible;
+  color:#29271f!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(221,190,125,.12),transparent 58%),
+    repeating-linear-gradient(0deg,rgba(124,92,40,.018) 0,rgba(124,92,40,.018) 1px,transparent 1px,transparent 5px),
+    #fffaf0!important;
+  border:5px double #b38b45!important;border-radius:5px!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.24),inset 0 0 0 5px rgba(179,139,69,.08)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+body.q-page .mushaf-page::before{content:"";position:absolute;inset:8px;border:1px solid rgba(179,139,69,.55);border-radius:1px;pointer-events:none}
+body.q-page .mushaf-page .surah-banner{
+  max-width:none;margin:0 0 25px;padding:8px 12px 12px;color:#174d3c!important;
+  background:transparent!important;border:0!important;border-bottom:2px solid #b38b45!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+body.q-page .mushaf-page .surah-banner h2{
+  color:#174d3c!important;font-family:'Amiri Quran','Amiri',serif!important;
+  font-size:1.45rem!important;line-height:1.5;
+}
+body.q-page .mushaf-page .sb-chips{margin-top:5px;gap:6px}
+body.q-page .mushaf-page .sb-chips span{
+  color:#67532d!important;background:transparent!important;border:0!important;
+  padding:0 5px!important;font-size:.76rem!important;
+}
+body.q-page .mushaf-page .flow-wrap{
+  position:relative;z-index:1;color:#29271f!important;text-align:justify;
+  text-align-last:center;line-height:2.55!important;direction:rtl;
+}
+body.q-page .mushaf-page .ayah-text{
+  display:inline!important;margin:0!important;padding:1px 2px!important;color:#29271f!important;
+  font-family:'Amiri Quran','Amiri',serif!important;font-size:clamp(1.35rem,2.45vw,1.78rem)!important;
+  line-height:2.55!important;text-align:justify;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;cursor:pointer;
+}
+body.q-page .mushaf-page .ayah-text::after{content:" "}
+body.q-page .mushaf-page .ayah-text:hover,
+body.q-page .mushaf-page .ayah-text.sel,
+body.q-page .mushaf-page .ayah-text.bm{
+  color:#174d3c!important;background:rgba(179,139,69,.10)!important;border-radius:5px!important;
+}
+body.q-page .mushaf-page .ayah-number{
+  min-width:1.8em;height:1.8em;margin:0 3px;border:1px solid #ad8848!important;
+  color:#765a25!important;background:#fff8e7!important;font-family:'Amiri',serif!important;
+  font-size:.48em!important;box-shadow:none!important;
+}
+body.q-page .mushaf-page .page-surah-divider{
+  margin:18px auto 12px;padding:5px 10px;color:#174d3c!important;background:transparent!important;
+  border-block:1px solid rgba(179,139,69,.55)!important;
+  font-family:'Amiri Quran','Amiri',serif!important;font-size:1.35rem!important;
+}
+body.q-page .mushaf-page .basmala{
+  color:#174d3c!important;font-family:'Amiri Quran','Amiri',serif!important;
+  font-size:1.5rem!important;margin:6px 0 12px!important;
+}
+body.q-page .mushaf-page .surah-nav{
+  position:relative;z-index:2;display:flex;justify-content:space-between;gap:10px;
+  margin:30px 0 0;padding-top:14px;border-top:1px solid rgba(179,139,69,.45);
+}
+body.q-page .mushaf-page .surah-nav button{
+  color:#174d3c!important;background:#f6eedc!important;border:1px solid #c6a66b!important;
+  border-radius:6px!important;padding:9px 14px;
+}
+body.q-page .mushaf-page .surah-nav button:hover:not(:disabled){color:#fff!important;background:#17644c!important}
+body.q-page .mushaf-page .q-word.karaoke-word-done{color:#29271f!important}
+body.q-page .mushaf-page .q-word.karaoke-word-now{color:#087b4d!important;background:rgba(8,123,77,.12)!important}
+@media(max-width:640px){
+  body.q-page .mushaf-page{width:calc(100% - 12px);min-height:0;margin:8px auto 18px;padding:22px 14px 20px;border-width:3px!important;border-radius:3px!important}
+  body.q-page .mushaf-page::before{inset:5px}
+  body.q-page .mushaf-page .surah-banner{margin-bottom:16px;padding:5px 4px 9px}
+  body.q-page .mushaf-page .surah-banner h2{font-size:1.2rem!important}
+  body.q-page .mushaf-page .flow-wrap{line-height:2.35!important}
+  body.q-page .mushaf-page .ayah-text{font-size:clamp(1.25rem,5.2vw,1.55rem)!important;line-height:2.35!important}
+  body.q-page .mushaf-page .surah-nav button{padding:8px 10px;font-size:.82rem}
+}
+@media(prefers-reduced-motion:reduce){body.q-page .mushaf-page *{transition:none!important;animation:none!important}}
+

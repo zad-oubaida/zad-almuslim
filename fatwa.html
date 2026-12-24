@@ -707,7 +707,7 @@ footer a:hover{color:var(--mint)}
     submit.disabled = true; submit.innerHTML = '<span class="spin" aria-hidden="true"></span> جارٍ إرسال السؤال...';
     try {
       var full = '[سؤال فتوى - قيد المراجعة]\nالموضوع: ' + $('qTopic').value + '\nالمذهب المطلوب: ' + $('qSchool').value + '\nالسؤال: ' + message;
-      var r = await fetch('https://yhxreubqxnvqppmqhozf.supabase.co/functions/v1/submit-fatwa-question', { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': 'sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X' }, body: JSON.stringify({ name: name, email: email, message: full }) });
+      var r = await fetch('https://yhxreubqxnvqppmqhozf.supabase.co/functions/v1/submit-fatwa-question', { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': 'sb_publishable_aXn3LZmhkd35HYjOFLebAg_9T8Rf27X' }, body: JSON.stringify({ name: name, email: email, message: full, website: $('qWebsite').value }) });
       var result = await r.json().catch(function () { return {}; });
       if (!r.ok || !result.ok) { if (r.status === 429) throw new Error('rate_limited'); throw new Error(result.error || 'submit_failed'); }
       ls.s('zad_fatwa_last', String(Date.now())); try { localStorage.removeItem(DR); } catch (x) {}

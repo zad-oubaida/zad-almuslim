@@ -243,7 +243,7 @@ footer a:hover{color:var(--mint)}
 
         <label class="field" for="visitorMessage">رسالتك <span aria-hidden="true" style="color:var(--gold)">*</span></label>
         <textarea class="input" id="visitorMessage" name="message" required maxlength="3000" rows="6" placeholder="اكتب رأيك أو اقتراحك هنا..."></textarea>
-        <div class="msg-foot"><span>يُحفظ ما تكتبه تلقائيًا على جهازك حتى تُرسله · <kbd style="font-family:inherit">Ctrl</kbd>+<kbd style="font-family:inherit">Enter</kbd> للإرسال</span><span class="count" id="count">0 / 3000</span></div>
+        <div class="msg-foot"><span>يُحفظ ما تكتبه تلقائيًا على جهازك حتى تُرسله · <kbd style="font-family:inherit">Ctrl</kbd>+<kbd style="font-family:inherit">Enter</kbd> للإرسال</span><span class="count" id="count">0 / 2950</span></div>
 
         <input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -340,7 +340,7 @@ footer a:hover{color:var(--mint)}
   });
 
   /* العدّاد والمسودة */
-  function upd() { var n = msg.value.length, c = $('count'); c.textContent = n + ' / 3000'; c.classList.toggle('warn', n > 2700); }
+  function upd() { var n = msg.value.length, c = $('count'); c.textContent = n + ' / 2950'; c.classList.toggle('warn', n > 2700); }
   function saveDraft() { ls.set(DRAFT, JSON.stringify({ n: nameEl.value, e: mail.value, m: msg.value, t: type })); }
   try {
     var d = JSON.parse(ls.get(DRAFT) || 'null');

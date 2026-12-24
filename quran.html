@@ -2311,7 +2311,7 @@
     trackKhatmahPage(pageNum);
 
     var first = list[0];
-    var block = el('div', 'surah-block' + (flow ? ' flow' : '') + (hifzMode ? ' hifz' : ''));
+    var block = el('div', 'surah-block mushaf-page flow' + (hifzMode ? ' hifz' : ''));
     var banner = el('div', 'surah-banner');
     banner.appendChild(el('h2', '', 'صفحة ' + num(pageNum) + ' — سورة ' + surahName(first.s)));
     var chips = el('div', 'sb-chips');

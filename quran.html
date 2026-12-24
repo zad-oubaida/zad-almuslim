@@ -2367,7 +2367,7 @@
     }
   }
 
-  /* محرك تقليب ورقي مقسّم: شرائح مستقلة تحافظ على نص الصفحة وطبقاتها */
+  /* محرك تقليب ثلاثي الأبعاد: وجه الصفحة الحالية ووجه الصفحة التالية */
   function flipToPage(targetPage, direction) {
     if (pageFlipBusy || targetPage < 1 || targetPage > maxPage || targetPage === currentPage) return;
     var oldPage = container.querySelector('.mushaf-page');
@@ -2375,94 +2375,61 @@
 
     var hostRect = container.getBoundingClientRect();
     var oldRect = oldPage.getBoundingClientRect();
+    var front = oldPage.cloneNode(true);
     var top = oldRect.top - hostRect.top + container.scrollTop;
     var left = oldRect.left - hostRect.left + container.scrollLeft;
-    var frontSource = oldPage.cloneNode(true);
 
     pageFlipBusy = true;
     renderPage(targetPage);
     var newPage = container.querySelector('.mushaf-page');
     if (!newPage) { pageFlipBusy = false; return; }
-    var backSource = newPage.cloneNode(true);
 
-    var stage = document.createElement('div');
-    stage.className = 'mushaf-curl-stage ' + (direction === 'forward' ? 'curl-forward' : 'curl-backward');
-    stage.setAttribute('aria-hidden', 'true');
-    stage.style.top = top + 'px';
-    stage.style.left = left + 'px';
-    stage.style.width = oldRect.width + 'px';
-    stage.style.height = oldRect.height + 'px';
+    var back = newPage.cloneNode(true);
+    var sheet = document.createElement('div');
+    sheet.className = 'mushaf-turn-sheet ' + (direction === 'forward' ? 'turn-forward' : 'turn-backward');
+    sheet.setAttribute('aria-hidden', 'true');
+    sheet.style.top = top + 'px';
+    sheet.style.left = left + 'px';
+    sheet.style.width = oldRect.width + 'px';
+    sheet.style.height = oldRect.height + 'px';
+
+    front.classList.add('mushaf-turn-face', 'mushaf-turn-front');
+    back.classList.add('mushaf-turn-face', 'mushaf-turn-back');
+    [front, back].forEach(function (face) {
+      face.style.width = '100%';
+      face.style.height = '100%';
+      face.style.minHeight = '0';
+      face.style.margin = '0';
+      face.style.boxSizing = 'border-box';
+      face.querySelectorAll('.surah-nav').forEach(function (nav) { nav.hidden = true; });
+    });
+    sheet.appendChild(front);
+    sheet.appendChild(back);
+    container.appendChild(sheet);
 
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var supported = typeof Element !== 'undefined' && Element.prototype.animate;
-    var count = Math.max(12, Math.min(22, Math.round(oldRect.width / 38)));
-    var animations = [];
+    var sign = direction === 'forward' ? -1 : 1;
     var finished = false;
-
     function finishFlip() {
       if (finished) return;
       finished = true;
-      animations.forEach(function (animation) { try { animation.cancel(); } catch (e) {} });
-      stage.remove();
+      sheet.remove();
       pageFlipBusy = false;
     }
-
-    if (reduceMotion || !supported) {
-      pageFlipBusy = false;
+    if (reduceMotion || typeof sheet.animate !== 'function') {
+      finishFlip();
       return;
     }
 
-    for (var i = 0; i < count; i++) {
-      var segment = document.createElement('div');
-      segment.className = 'mushaf-curl-segment';
-      var leftPct = i / count * 100;
-      var rightPct = (count - i - 1) / count * 100;
-      segment.style.clipPath = 'inset(0 ' + rightPct + '% 0 ' + leftPct + '%)';
-      segment.style.zIndex = String(direction === 'forward' ? count - i : i + 1);
-
-      var front = frontSource.cloneNode(true);
-      var back = backSource.cloneNode(true);
-      front.classList.add('mushaf-turn-face', 'mushaf-turn-front');
-      back.classList.add('mushaf-turn-face', 'mushaf-turn-back');
-      [front, back].forEach(function (face) {
-        face.style.width = '100%';
-        face.style.height = '100%';
-        face.style.minHeight = '0';
-        face.style.margin = '0';
-        face.style.boxSizing = 'border-box';
-        face.querySelectorAll('.surah-nav').forEach(function (nav) { nav.hidden = true; });
-      });
-      segment.appendChild(front);
-      segment.appendChild(back);
-      stage.appendChild(segment);
-
-      var p = (i + .5) / count;
-      var curve = Math.sin(p * Math.PI);
-      var startAngle = 0;
-      var midAngle = direction === 'forward' ? -92 : 92;
-      var endAngle = direction === 'forward' ? -180 : 180;
-      var hinge = direction === 'forward' ? 'left center' : 'right center';
-      segment.style.transformOrigin = hinge;
-      var zLift = 15 + curve * 30;
-      var animation = segment.animate([
-        { transform: 'perspective(1800px) rotateY(' + startAngle + 'deg) translateZ(0px) rotateX(0deg)', filter: 'brightness(1)' },
-        { offset: .22, transform: 'perspective(1800px) rotateY(' + (midAngle * .28) + 'deg) translateZ(' + (zLift * .55) + 'px) rotateX(' + (curve * 2.2) + 'deg)', filter: 'brightness(1.035)' },
-        { offset: .5, transform: 'perspective(1800px) rotateY(' + midAngle + 'deg) translateZ(' + zLift + 'px) rotateX(' + (curve * 4.2) + 'deg)', filter: 'brightness(.88)' },
-        { offset: .78, transform: 'perspective(1800px) rotateY(' + (midAngle + (endAngle - midAngle) * .72) + 'deg) translateZ(' + (zLift * .5) + 'px) rotateX(' + (curve * 1.8) + 'deg)', filter: 'brightness(1.025)' },
-        { transform: 'perspective(1800px) rotateY(' + endAngle + 'deg) translateZ(0px) rotateX(0deg)', filter: 'brightness(1)' }
-      ], {
-        duration: 1050 + Math.round(curve * 90),
-        delay: Math.round((direction === 'forward' ? p : 1 - p) * 42),
-        easing: 'cubic-bezier(.28,.02,.18,1)',
-        fill: 'forwards'
-      });
-      animations.push(animation);
-    }
-
-    container.appendChild(stage);
-    Promise.all(animations.map(function (animation) { return animation.finished.catch(function () {}); }))
-      .then(finishFlip);
-    window.setTimeout(finishFlip, 1450);
+    var animation = sheet.animate([
+      { transform: 'rotateY(0deg) rotateX(0deg) scaleX(1)', boxShadow: '0 18px 30px rgba(0,0,0,.24)', filter: 'brightness(1)' },
+      { offset: .2, transform: 'rotateY(' + (sign * 24) + 'deg) rotateX(3deg) scaleX(.985)', boxShadow: '0 18px 34px rgba(0,0,0,.30)', filter: 'brightness(1.04)' },
+      { offset: .48, transform: 'rotateY(' + (sign * 88) + 'deg) rotateX(6deg) scaleX(.91)', boxShadow: '0 8px 26px rgba(0,0,0,.28)', filter: 'brightness(.91)' },
+      { offset: .72, transform: 'rotateY(' + (sign * 142) + 'deg) rotateX(3deg) scaleX(.96)', boxShadow: '0 4px 18px rgba(0,0,0,.16)', filter: 'brightness(1.03)' },
+      { transform: 'rotateY(' + (sign * 180) + 'deg) rotateX(0deg) scaleX(1)', boxShadow: '0 0 0 rgba(0,0,0,0)', filter: 'brightness(1)' }
+    ], { duration: 980, easing: 'cubic-bezier(.34,.02,.18,1)', fill: 'forwards' });
+    animation.finished.then(finishFlip).catch(finishFlip);
+    window.setTimeout(finishFlip, 1250);
   }
 
   function resetPageDrag(page, animateBack) {
@@ -2471,50 +2438,39 @@
     page.classList.remove('mushaf-dragging');
     page.style.removeProperty('--mushaf-drag-angle');
     if (animateBack) {
-      window.setTimeout(function () { page.classList.remove('mushaf-returning'); }, 320);
+      window.setTimeout(function () { page.classList.remove('mushaf-returning'); }, 300);
     }
   }
-
   container.addEventListener('pointerdown', function (event) {
     if (viewMode !== 'page' || pageFlipBusy || !event.target.closest('.mushaf-page')) return;
     if (event.target.closest('button,a,input,select,textarea,[role="button"]')) return;
-    pageSwipeStart = {
-      x: event.clientX, y: event.clientY,
-      page: event.target.closest('.mushaf-page'),
-      pointerId: event.pointerId, dragging: false
-    };
-    if (event.pointerType === 'mouse' && event.button !== 0) { pageSwipeStart = null; return; }
+    pageSwipeStart = { x: event.clientX, y: event.clientY, page: event.target.closest('.mushaf-page'), dragging: false };
   });
   container.addEventListener('pointermove', function (event) {
-    if (!pageSwipeStart || pageFlipBusy || event.pointerId !== pageSwipeStart.pointerId) return;
+    if (!pageSwipeStart || pageFlipBusy) return;
     var dx = event.clientX - pageSwipeStart.x;
     var dy = event.clientY - pageSwipeStart.y;
     if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
     pageSwipeStart.dragging = true;
     var width = Math.max(1, pageSwipeStart.page.getBoundingClientRect().width);
-    var angle = Math.max(-72, Math.min(72, (dx / width) * 112));
+    var angle = Math.max(-58, Math.min(58, (dx / width) * 92));
     pageSwipeStart.page.classList.add('mushaf-dragging');
     pageSwipeStart.page.style.setProperty('--mushaf-drag-angle', angle.toFixed(2) + 'deg');
   });
   container.addEventListener('pointerup', function (event) {
-    if (!pageSwipeStart || event.pointerId !== pageSwipeStart.pointerId || viewMode !== 'page' || pageFlipBusy) {
-      if (pageSwipeStart && event.pointerId === pageSwipeStart.pointerId) pageSwipeStart = null;
-      return;
-    }
+    if (!pageSwipeStart || viewMode !== 'page' || pageFlipBusy) { pageSwipeStart = null; return; }
     var drag = pageSwipeStart;
     var dx = event.clientX - drag.x;
     var dy = event.clientY - drag.y;
     pageSwipeStart = null;
-    resetPageDrag(drag.page, Math.abs(dx) < 78 || Math.abs(dy) > 72);
-    if (Math.abs(dx) < 78 || Math.abs(dy) > 72) return;
+    resetPageDrag(drag.page, Math.abs(dx) < 85 || Math.abs(dy) > 65);
+    if (Math.abs(dx) < 85 || Math.abs(dy) > 65) return;
     if (dx < 0) flipToPage(currentPage + 1, 'forward');
     else flipToPage(currentPage - 1, 'backward');
   });
-  container.addEventListener('pointercancel', function (event) {
-    if (pageSwipeStart && event.pointerId === pageSwipeStart.pointerId) {
-      resetPageDrag(pageSwipeStart.page, true);
-      pageSwipeStart = null;
-    }
+  container.addEventListener('pointercancel', function () {
+    if (pageSwipeStart) resetPageDrag(pageSwipeStart.page, true);
+    pageSwipeStart = null;
   });
 
   /* عرض السورة الكاملة */

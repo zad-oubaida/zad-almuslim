@@ -363,6 +363,7 @@ footer a:hover{color:var(--mint)}
     if ($('website').value) return;                                            // فخ الروبوتات
     if (!message) { msg.classList.add('err'); msg.focus(); setErr('يرجى كتابة رسالتك أولاً.'); return; }
     if (message.length < 5) { msg.classList.add('err'); setErr('رسالتك قصيرة جدًا، أضف بعض التفاصيل من فضلك.'); return; }
+    if (message.length > 2950) { msg.classList.add('err'); setErr('اختصر الرسالة قليلًا لتتمكن من إرسالها.'); return; }
     if (email && !mail.checkValidity()) { mail.classList.add('err'); mail.focus(); setErr('يرجى التأكد من صحة البريد الإلكتروني.'); return; }
     var last = Number(ls.get(LAST) || 0), wait = 30000 - (Date.now() - last);
     if (wait > 0) { setErr('انتظر ' + Math.ceil(wait / 1000) + ' ثانية قبل إرسال رسالة أخرى.'); return; }

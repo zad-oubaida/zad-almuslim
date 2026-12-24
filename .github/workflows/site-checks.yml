@@ -22,38 +22,22 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Validate JSON, XML, and HTML files
+      - name: Validate JSON, XML, and key HTML files
         shell: bash
         run: |
           python3 - <<'PY'
           import json
+          import re
           import sys
           from pathlib import Path
-          from html.parser import HTMLParser
           import xml.etree.ElementTree as ET
 
           errors = []
-
-          class BasicHTMLCheck(HTMLParser):
-              def __init__(self):
-                  super().__init__(convert_charrefs=True)
-                  self.html_open = 0
-                  self.html_close = 0
-
-              def handle_starttag(self, tag, attrs):
-                  if tag.lower() == "html":
-                      self.html_open += 1
-
-              def handle_endtag(self, tag):
-                  if tag.lower() == "html":
-                      self.html_close += 1
-
           files = [p for p in Path(".").rglob("*") if p.is_file()
                    and ".git" not in p.parts
                    and ".github" not in p.parts]
 
           json_files = [p for p in files if p.suffix.lower() == ".json"]
-          html_files = [p for p in files if p.suffix.lower() in (".html", ".htm")]
           xml_files = [p for p in files if p.suffix.lower() == ".xml"]
 
           for path in json_files:
@@ -69,26 +53,33 @@ jobs:
               except Exception as exc:
                   errors.append(f"{path}: invalid XML ({exc})")
 
-          for path in html_files:
+          # Only check the actual homepage as a full HTML document.
+          # Some .html files in this repository are intentionally reusable fragments.
+          homepage = Path("index.html")
+          if not homepage.is_file():
+              errors.append("index.html: homepage file is missing")
+          else:
+              try:
+                  source = homepage.read_text(encoding="utf-8")
+                  if "\x00" in source:
+                      errors.append("index.html: contains a NUL character")
+                  if not re.search(r"<html(?:\\s|>)", source, re.IGNORECASE):
+                      errors.append("index.html: missing opening <html> tag")
+                  if not re.search(r"</html\\s*>", source, re.IGNORECASE):
+                      errors.append("index.html: missing closing </html> tag")
+              except Exception as exc:
+                  errors.append(f"index.html: could not read ({exc})")
+
+          # Flag only unmistakable conflict-start/end markers at line beginnings.
+          # A standalone ======= line is often a legitimate visual separator.
+          for path in [p for p in files if p.suffix.lower() in (".html", ".htm", ".js", ".css", ".json", ".xml")]:
               try:
                   source = path.read_text(encoding="utf-8")
-                  if "\\x00" in source:
-                      errors.append(f"{path}: contains a NUL character")
-                  if any(marker in source for marker in ("<<<<<<<", "=======", ">>>>>>>")):
-                      errors.append(f"{path}: possible unresolved merge-conflict marker")
-                  parser = BasicHTMLCheck()
-                  parser.feed(source)
-                  parser.close()
-                  if parser.html_open != 1 or parser.html_close != 1:
-                      errors.append(
-                          f"{path}: expected one opening and one closing <html> tag "
-                          f"(found {parser.html_open} opening, {parser.html_close} closing)"
-                      )
+                  for line_number, line in enumerate(source.splitlines(), 1):
+                      if re.match(r"^\\s*(<<<<<<<|>>>>>>>)(?:\\s|$)", line):
+                          errors.append(f"{path}:{line_number}: possible unresolved merge-conflict marker")
               except Exception as exc:
-                  errors.append(f"{path}: could not read/parse HTML ({exc})")
-
-          if not Path("index.html").is_file():
-              errors.append("index.html: homepage file is missing")
+                  errors.append(f"{path}: could not read ({exc})")
 
           if errors:
               print("Site checks failed:")
@@ -97,7 +88,7 @@ jobs:
               sys.exit(1)
 
           print(
-              f"Checks passed: {len(html_files)} HTML, "
-              f"{len(json_files)} JSON, and {len(xml_files)} XML files."
+              f"Checks passed: {len(json_files)} JSON and {len(xml_files)} XML files; "
+              "homepage structure and conflict markers checked."
           )
           PY

@@ -417,6 +417,20 @@ footer{background:linear-gradient(145deg,#0b4c4e,#062b2e);margin-top:72px}
 .prayer-modes .btn.p{color:#fff!important;background:var(--pri);border-color:var(--pri)}
 [data-theme="dark"] .prayer-modes .btn.p{color:#071e20!important;background:#39a9a8;border-color:#39a9a8}
 
+
+/* Homepage-only language selector */
+.zad-language{position:relative;flex:none}
+#zad-language-trigger{display:flex;align-items:center;justify-content:center;gap:7px;min-width:46px;height:44px;padding:0 11px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--ink);font:700 .95rem Tajawal,sans-serif}
+#zad-language-trigger:hover{background:var(--mint);border-color:var(--link)}
+#zad-language-menu{position:absolute;top:calc(100% + 9px);inset-inline-end:0;z-index:100;min-width:205px;max-height:min(70vh,430px);overflow:auto;padding:7px;border:1px solid var(--ln);border-radius:16px;background:var(--sf);box-shadow:0 14px 38px rgba(0,0,0,.16)}
+#zad-language-menu[hidden]{display:none}
+.zad-language-option{display:flex;align-items:center;gap:11px;width:100%;min-height:42px;padding:8px 11px;border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:start;font:600 .98rem Tajawal,sans-serif}
+.zad-language-option:hover,.zad-language-option:focus-visible{background:var(--mint);color:var(--link)}
+.zad-language-option span:first-child{width:24px;text-align:center;font-size:1.15rem}
+@media(max-width:900px){.zad-language{margin-inline-start:auto}#zad-language-menu{inset-inline-end:0}.hd .w{gap:8px}}
+html[dir="ltr"] .hd .nav .dropdown-content a{text-align:left}
+html[dir="ltr"] .pt-search input{text-align:left}
+
 </style>
 
   <link rel="canonical" href="https://zad-oubaida.github.io/zad-almuslim/">
@@ -469,6 +483,10 @@ footer{background:linear-gradient(145deg,#0b4c4e,#062b2e);margin-top:72px}
     <div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">زادك اليومي <span class="daily-popular-badge" style="display:inline-block;background:linear-gradient(135deg,#f8e7ad,#d5aa4d);color:#67490b;border:1px solid #c99b36;border-radius:999px;padding:2px 7px;font-size:10px;font-weight:800;line-height:1.5;margin-inline-start:6px;white-space:nowrap;vertical-align:middle">الأكثر زيارة</span> <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></div>
     <div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">مزيد <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a><a href="./notification-settings.html">تفضيلات الإشعارات</a></div></div>
   </nav>
+  <div class="zad-language">
+    <button id="zad-language-trigger" type="button" aria-label="اختيار اللغة" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌍</span><span class="zad-language-current">العربية</span><span aria-hidden="true">⌄</span></button>
+    <div id="zad-language-menu" role="menu" aria-label="اختر اللغة" hidden></div>
+  </div>
   <button class="ib" id="th" aria-label="تبديل الوضع الداكن"><svg class="i"><use href="#moon"/></svg></button>
   <button class="ib" id="mn" aria-label="القائمة" aria-expanded="false" aria-controls="nv"><svg class="i"><use href="#menu"/></svg></button>
 </div></header>
@@ -907,6 +925,7 @@ window._webpushrScriptReady = function () {
 (function(w,d,s,id){if(typeof(w.webpushr)!=='undefined')return;w.webpushr=w.webpushr||function(){(w.webpushr.q=w.webpushr.q||[]).push(arguments)};var js,fjs=d.getElementsByTagName(s)[0];js=d.createElement(s);js.id=id;js.async=1;js.src="https://cdn.webpushr.com/app.min.js";fjs.parentNode.appendChild(js)}(window,document,'script','webpushr-jssdk'));
 webpushr('setup',{'key':'BFvRzs9ZHTdJ-9XImWg_HX3EWdipxLaCK33czROqJ6L37d3Z4H926PP4N-K-NCmrkFBd18eWwY_jO9BtBSZAL7o','sw':'none'});
 </script>
+<script src="./assets/home-language.js?v=20261225-1" defer></script>
 <script src="./assets/mobile-menu.js?v=20261201-2"></script>
 
 <style id="zad-cookie-consent-style">

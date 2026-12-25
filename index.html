@@ -895,9 +895,6 @@ updateInstallStatus();
 if(!isStandalone()&&navigator.getInstalledRelatedApps){
  navigator.getInstalledRelatedApps().then(function(apps){if(apps&&apps.length){setInstallStatus('مثبّت على هذا الجهاز ✓');if(installButton)installButton.textContent='التطبيق مثبّت'}}).catch(function(){});
 }
-('افتح الموقع في Chrome أو متصفح جهازك ثم اضغط تحميل التطبيق');
- toast('التثبيت غير متاح حاليًا في هذا المتصفح. افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');
-};
 $('#rm').onclick=function(){if(!('Notification' in window))return toast('متصفحك لا يدعم الإشعارات');
 Notification.requestPermission().then(function(p){if(p!=='granted')return toast('لم يُسمح بالإشعارات');ls.set('zad_remind','1');
 if(navigator.serviceWorker)navigator.serviceWorker.ready.then(function(r){r.active&&r.active.postMessage({type:'SHOW_REMINDER',title:'زاد عبيدة',body:'تم تفعيل التذكير. بارك الله فيك.',url:'./'})});toast('تم تفعيل التذكير')})};

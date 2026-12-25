@@ -2132,22 +2132,54 @@
   });
   $('kbStopBtn').addEventListener('click', stopKaraoke);
 
-  /* التفسير الميسر */
+  /* التفسير الميسر — نسخة محلية مطابقة لإصدار Al-Quran Cloud: ar.muyassar
+     أصل التفسير: مجمع الملك فهد لطباعة المصحف الشريف. */
+  var tafsirDataPromise = null;
+  var tafsirRequestId = 0;
+
+  function loadTafsirData() {
+    if (!tafsirDataPromise) {
+      tafsirDataPromise = fetch('./tafsir-muyassar.json')
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          if (!data || !Array.isArray(data['1']) || !Array.isArray(data['114'])) {
+            throw new Error('تنسيق ملف التفسير غير صحيح');
+          }
+          return data;
+        })
+        .catch(function (error) {
+          tafsirDataPromise = null;
+          throw error;
+        });
+    }
+    return tafsirDataPromise;
+  }
+
   function openTafsir(s, n) {
     var a = ayahData(s, n);
     if (!a) return;
+    var requestId = ++tafsirRequestId;
     $('tafsirTitle').textContent = '📖 التفسير الميسر — سورة ' + surahName(s) + ' (' + n + ')';
     $('tafsirAyahText').textContent = '﴿ ' + a.t + ' ﴾';
-    $('tafsirBody').textContent = 'جارٍ جلب التفسير الميسر...';
+    $('tafsirBody').textContent = 'جارٍ تحميل التفسير من الملف المحلي...';
     $('tafsirDlg').showModal();
 
-    fetch('https://api.alquran.cloud/v1/ayah/' + s + ':' + n + '/ar.muyassar')
-      .then(function (r) { return r.json(); })
-      .then(function (res) {
-        if (res && res.data && res.data.text) $('tafsirBody').textContent = res.data.text;
-        else $('tafsirBody').textContent = 'تعذّر تحميل التفسير حالياً.';
+    loadTafsirData()
+      .then(function (data) {
+        if (requestId !== tafsirRequestId) return;
+        var surahTafsir = data[String(s)];
+        var text = Array.isArray(surahTafsir) ? surahTafsir[n] : null;
+        $('tafsirBody').textContent = (typeof text === 'string' && text.trim())
+          ? text
+          : 'لا يتوفر تفسير لهذه الآية في الملف المحلي.';
       })
-      .catch(function () { $('tafsirBody').textContent = 'تعذّر الاتصال بخادم التفسير.'; });
+      .catch(function () {
+        if (requestId !== tafsirRequestId) return;
+        $('tafsirBody').textContent = 'تعذّر تحميل ملف التفسير المحلي. تحقق من اتصال الصفحة أو أعد تحميلها.';
+      });
   }
   $('tafsirClose').addEventListener('click', function () { $('tafsirDlg').close(); });
 

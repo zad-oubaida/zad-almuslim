@@ -575,7 +575,7 @@ footer{background:linear-gradient(145deg,#0b4c4e,#062b2e);margin-top:72px}
 
   <div class="band">
     <div><h2>خذ زادك معك</h2><p>ثبّت التطبيق على جهازك ليعمل بدون إنترنت. وفعّل تذكيرًا هادئًا في أوقات الأذكار.</p></div>
-    <div class="cta"><button class="btn" id="in" type="button"><svg class="i"><use href="#dwn"/></svg>تحميل التطبيق</button><button class="btn o" id="rm"><svg class="i"><use href="#bel"/></svg>فعّل التذكير</button></div>
+    <div class="cta" style="align-items:center;flex-wrap:wrap"><button class="btn" id="in" type="button"><svg class="i"><use href="#dwn"/></svg>تحميل التطبيق</button><span id="installStatus" role="status" aria-live="polite" style="font-size:.9rem;font-weight:700;color:var(--mut)">حالة التطبيق: جارٍ التحقق…</span><button class="btn o" id="rm"><svg class="i"><use href="#bel"/></svg>فعّل التذكير</button></div>
   </div>
 </div></section>
 </main>
@@ -857,19 +857,45 @@ $('#mb').onclick=function(){if(!mine.length)return toast('لا توجد أذكا
 $('#mi').onclick=function(){$('#mif').click()};
 $('#mif').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();
 r.onload=function(){try{var j=JSON.parse(r.result),a=j&&j.app==='zad-oubaida'&&Array.isArray(j.adhkar)?j.adhkar:null;if(!a)throw 0;
-var add=a.filter(function(t){return typeof t==='string'&&t.trim()&&mine.indexOf(t)<0}).map(function(t){return t.slice(0,2000)});
-mine=add.concat(mine);sv();rm();toast('تمت استعادة '+add.length+' ذكر')}catch(e){toast('ملف غير صالح')}};
-r.readAsText(f);this.value=''};
-
-/* التثبيت والتذكير */
-var dip;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e});
-window.addEventListener('appinstalled',function(){dip=null;toast('تم تثبيت زاد عبيدة بنجاح')});
-$('#in').onclick=function(){
- if(matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true)return toast('تطبيق زاد عبيدة مثبّت بالفعل');
- if(dip){var promptEvent=dip;dip=null;promptEvent.prompt();promptEvent.userChoice.then(function(choice){if(choice&&choice.outcome==='accepted')toast('جارٍ تثبيت زاد عبيدة…');else toast('لم يتم التثبيت. يمكنك المحاولة لاحقًا')}).catch(function(){toast('تعذّر فتح نافذة التثبيت. حاول مجددًا من المتصفح')});return}
+var add=a.filter(function(t){return typeof t==='string'&&t.trim()&&mine.indexO/* التثبيت والتذكير — تثبيت PWA وحالة واضحة */
+var dip=null;
+var installStatus=$('#installStatus');
+var installButton=$('#in');
+var isStandalone=function(){return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true};
+var setInstallStatus=function(message){if(installStatus)installStatus.textContent='حالة التطبيق: '+message};
+var updateInstallStatus=function(){
+ if(isStandalone()){setInstallStatus('مثبّت على هذا الجهاز ✓');if(installButton)installButton.textContent='التطبيق مثبّت';return}
+ if(dip){setInstallStatus('غير مثبّت — جاهز للتثبيت');if(installButton)installButton.innerHTML='<svg class="i"><use href="#dwn"/></svg>تثبيت التطبيق';return}
+ setInstallStatus('غير مثبّت');if(installButton)installButton.innerHTML='<svg class="i"><use href="#dwn"/></svg>تحميل التطبيق';
+};
+window.addEventListener('beforeinstallprompt',function(e){
+ e.preventDefault();dip=e;updateInstallStatus();
+});
+window.addEventListener('appinstalled',function(){dip=null;updateInstallStatus();toast('تم تثبيت زاد عبيدة بنجاح')});
+if(installButton)installButton.onclick=function(){
+ if(isStandalone()){updateInstallStatus();return toast('تطبيق زاد عبيدة مثبّت بالفعل')}
+ if(dip){
+  var promptEvent=dip;dip=null;installButton.disabled=true;
+  Promise.resolve().then(function(){return promptEvent.prompt()}).then(function(){return promptEvent.userChoice}).then(function(choice){
+   if(choice&&choice.outcome==='accepted')toast('تمت الموافقة على التثبيت. أكمل الخطوة التي يعرضها المتصفح.');
+   else toast('ألغيت عملية التثبيت. يمكنك المحاولة لاحقًا.');
+  }).catch(function(){toast('تعذّر فتح نافذة التثبيت. حدّث الصفحة وحاول مجددًا.')}).then(function(){installButton.disabled=false;updateInstallStatus()});
+  return;
+ }
  var ua=navigator.userAgent||'';
- if(/iphone|ipad|ipod/i.test(ua))return toast('للتثبيت: اضغط مشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية»');
- if(/FBAN|FBAV|Instagram|Line\\/|Snapchat|TikTok|musical_ly/i.test(ua))return toast('افتح الموقع في Chrome أو متصفح جهازك ثم اضغط تحميل التطبيق');
+ if(/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
+  toast('للتثبيت على آيفون: افتح الموقع في Safari، اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية».');return;
+ }
+ if(/FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly/i.test(ua)){
+  toast('افتح الموقع في Chrome أو Safari خارج التطبيق الحالي، ثم أعد المحاولة.');return;
+ }
+ toast('التثبيت المباشر غير متاح في هذه الجلسة. افتح قائمة المتصفح ⋮ واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');
+};
+updateInstallStatus();
+if(!isStandalone()&&navigator.getInstalledRelatedApps){
+ navigator.getInstalledRelatedApps().then(function(apps){if(apps&&apps.length){setInstallStatus('مثبّت على هذا الجهاز ✓');if(installButton)installButton.textContent='التطبيق مثبّت'}}).catch(function(){});
+}
+('افتح الموقع في Chrome أو متصفح جهازك ثم اضغط تحميل التطبيق');
  toast('التثبيت غير متاح حاليًا في هذا المتصفح. افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');
 };
 $('#rm').onclick=function(){if(!('Notification' in window))return toast('متصفحك لا يدعم الإشعارات');

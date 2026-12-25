@@ -575,7 +575,7 @@ footer{background:linear-gradient(145deg,#0b4c4e,#062b2e);margin-top:72px}
 
   <div class="band">
     <div><h2>خذ زادك معك</h2><p>ثبّت التطبيق على جهازك ليعمل بدون إنترنت. وفعّل تذكيرًا هادئًا في أوقات الأذكار.</p></div>
-    <div class="cta"><button class="btn" id="in"><svg class="i"><use href="#dwn"/></svg>ثبّت التطبيق</button><button class="btn o" id="rm"><svg class="i"><use href="#bel"/></svg>فعّل التذكير</button></div>
+    <div class="cta"><button class="btn" id="in" type="button"><svg class="i"><use href="#dwn"/></svg>تحميل التطبيق</button><button class="btn o" id="rm"><svg class="i"><use href="#bel"/></svg>فعّل التذكير</button></div>
   </div>
 </div></section>
 </main>
@@ -863,7 +863,15 @@ r.readAsText(f);this.value=''};
 
 /* التثبيت والتذكير */
 var dip;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e});
-$('#in').onclick=function(){if(dip){dip.prompt();dip=null}else if(matchMedia('(display-mode: standalone)').matches)toast('التطبيق مثبّت بالفعل');else toast('من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية»')};
+window.addEventListener('appinstalled',function(){dip=null;toast('تم تثبيت زاد عبيدة بنجاح')});
+$('#in').onclick=function(){
+ if(matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true)return toast('تطبيق زاد عبيدة مثبّت بالفعل');
+ if(dip){var promptEvent=dip;dip=null;promptEvent.prompt();promptEvent.userChoice.then(function(choice){if(choice&&choice.outcome==='accepted')toast('جارٍ تثبيت زاد عبيدة…');else toast('لم يتم التثبيت. يمكنك المحاولة لاحقًا')}).catch(function(){toast('تعذّر فتح نافذة التثبيت. حاول مجددًا من المتصفح')});return}
+ var ua=navigator.userAgent||'';
+ if(/iphone|ipad|ipod/i.test(ua))return toast('للتثبيت: اضغط مشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية»');
+ if(/FBAN|FBAV|Instagram|Line\\/|Snapchat|TikTok|musical_ly/i.test(ua))return toast('افتح الموقع في Chrome أو متصفح جهازك ثم اضغط تحميل التطبيق');
+ toast('التثبيت غير متاح حاليًا في هذا المتصفح. افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');
+};
 $('#rm').onclick=function(){if(!('Notification' in window))return toast('متصفحك لا يدعم الإشعارات');
 Notification.requestPermission().then(function(p){if(p!=='granted')return toast('لم يُسمح بالإشعارات');ls.set('zad_remind','1');
 if(navigator.serviceWorker)navigator.serviceWorker.ready.then(function(r){r.active&&r.active.postMessage({type:'SHOW_REMINDER',title:'زاد عبيدة',body:'تم تفعيل التذكير. بارك الله فيك.',url:'./'})});toast('تم تفعيل التذكير')})};

@@ -2486,7 +2486,7 @@
     if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
     pageSwipeStart.dragging = true;
     var width = Math.max(1, pageSwipeStart.page.getBoundingClientRect().width);
-    var angle = Math.max(-58, Math.min(58, (dx / width) * 92));
+    var angle = Math.max(-58, Math.min(58, (-dx / width) * 92));
     pageSwipeStart.page.classList.add('mushaf-dragging');
     pageSwipeStart.page.classList.toggle('turn-forward', dx < 0);
     pageSwipeStart.page.classList.toggle('turn-backward', dx > 0);

@@ -371,3 +371,23 @@ body.q-page #quranContainer.mushaf-book-open{touch-action:pan-y}
 @media(prefers-reduced-motion:reduce){
   body.q-page .mushaf-turn-sheet,body.q-page .mushaf-page.mushaf-dragging,body.q-page .mushaf-page.mushaf-returning{animation:none!important;transition:none!important;transform:none!important}
 }
+
+/* تحسين أداء المصحف على الهواتف: الإبقاء على حركة الورقة مع تقليل طبقات الرسم */
+@media (max-width:700px), (pointer:coarse) {
+  body.q-page .mushaf-turn-sheet{
+    perspective:1000px!important;
+    filter:none!important;
+    will-change:transform!important;
+    box-shadow:0 4px 12px rgba(35,25,12,.16);
+  }
+  body.q-page .mushaf-turn-sheet::before{transform:none!important}
+  body.q-page .mushaf-turn-sheet::after{width:9px;opacity:.45;transform:none!important}
+  body.q-page .mushaf-turn-face{backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
+  body.q-page .mushaf-page.mushaf-dragging{
+    will-change:transform;
+    box-shadow:0 7px 14px rgba(0,0,0,.14)!important;
+  }
+  body.q-page .mushaf-page.mushaf-returning{
+    transition:transform .18s ease-out!important;
+  }
+}

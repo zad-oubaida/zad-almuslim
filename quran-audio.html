@@ -1166,5 +1166,17 @@ body.zen .back{display:none}
   load();
 })();
 </script>
+
+<style>
+#zad-language-trigger{position:fixed;top:14px;inset-inline-end:16px;z-index:10050;width:44px;height:44px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--txt);font-size:21px;display:grid;place-items:center;box-shadow:0 5px 18px #0003}
+#zad-language-menu{position:fixed;top:64px;inset-inline-end:16px;z-index:10051;max-height:min(70vh,520px);overflow:auto;min-width:190px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #0005}
+#zad-language-menu[hidden]{display:none}
+.zad-language-option{width:100%;display:flex;align-items:center;gap:10px;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:var(--txt);font:600 .9rem Cairo,sans-serif;text-align:start;cursor:pointer}
+.zad-language-option:hover{background:var(--panel2)}
+</style>
+<button id="zad-language-trigger" type="button" aria-label="اختيار اللغة" title="اختيار اللغة" aria-haspopup="true" aria-expanded="false">🌍</button>
+<div id="zad-language-menu" role="menu" hidden></div>
+<script src="./assets/home-language.js" defer></script>
+
 </body>
 </html>

@@ -308,28 +308,45 @@ body.q-page #quranContainer.mushaf-book-open>.mushaf-page::after{
 }
 body.q-page #quranContainer.mushaf-book-open>.mushaf-page .flow-wrap{position:relative;z-index:1}
 
-/* وجه الورقة المتحرك: وجهان منفصلان مع إضاءة وظل متغيرين */
+/* ورقة واحدة حقيقية بصرياً: وجه مطبوع، وظهر ورقي، والصفحة التالية تحتها */
 body.q-page .mushaf-turn-sheet{
   position:absolute;z-index:12;top:0;left:0;transform-origin:left center;
   transform-style:preserve-3d;perspective:1800px;pointer-events:none;
   will-change:transform,filter;backface-visibility:visible;
+  filter:drop-shadow(5px 8px 8px rgba(35,25,10,.18));
 }
 body.q-page .mushaf-turn-sheet.turn-backward{transform-origin:right center}
 body.q-page .mushaf-turn-sheet::before{
   content:"";position:absolute;z-index:5;inset:0;pointer-events:none;
-  border-inline:1px solid rgba(112,83,39,.25);
-  background:linear-gradient(90deg,rgba(77,54,24,.20),transparent 12%,transparent 82%,rgba(77,54,24,.13));
-  transform:translateZ(1px);
+  border-inline:1px solid rgba(112,83,39,.2);
+  background:linear-gradient(90deg,rgba(77,54,24,.16),transparent 10%,transparent 84%,rgba(77,54,24,.10));
+  transform:translateZ(2px);
+}
+body.q-page .mushaf-turn-sheet::after{
+  content:"";position:absolute;z-index:6;top:0;bottom:0;right:0;width:18px;
+  pointer-events:none;opacity:.72;transform:translateZ(3px);
+  background:linear-gradient(90deg,transparent,rgba(91,66,31,.12) 42%,rgba(255,255,255,.48) 72%,rgba(112,83,39,.16));
 }
 body.q-page .mushaf-turn-face{
   position:absolute!important;inset:0!important;overflow:hidden!important;
   backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
-  box-shadow:none!important;
+  box-shadow:none!important;border-radius:1px!important;
 }
 body.q-page .mushaf-turn-front{transform:rotateY(0deg) translateZ(1px)}
-body.q-page .mushaf-turn-back{
+body.q-page .mushaf-turn-reverse-paper{
+  position:absolute;inset:0;overflow:hidden;box-sizing:border-box;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
   transform:rotateY(180deg) translateZ(1px);
-  background:linear-gradient(105deg,#e9dcc0,#fffaf0 16%,#f6eddc 82%,#e6d7b8)!important;
+  border:1px solid rgba(153,119,58,.32);
+  background:
+    linear-gradient(90deg,rgba(108,78,35,.17),transparent 8%,transparent 91%,rgba(108,78,35,.10)),
+    repeating-linear-gradient(0deg,rgba(111,82,39,.018) 0 1px,transparent 1px 4px),
+    linear-gradient(100deg,#eee2c8 0%,#fffaf0 14%,#f8f0df 84%,#e7d8ba 100%);
+  box-shadow:inset 0 0 18px rgba(130,99,47,.07);
+}
+body.q-page .mushaf-turn-reverse-paper::after{
+  content:"";position:absolute;inset:7px;border:1px solid rgba(179,139,69,.25);
+  pointer-events:none;
 }
 body.q-page .mushaf-turn-face .surah-nav{visibility:hidden!important}
 body.q-page .mushaf-page.mushaf-dragging{

@@ -2425,12 +2425,12 @@
     }
 
     var animation = sheet.animate([
-      { transform: 'rotateY(0deg) rotateX(0deg) scaleX(1)', boxShadow: '0 18px 30px rgba(0,0,0,.24)', filter: 'brightness(1)' },
-      { offset: .2, transform: 'rotateY(' + (sign * 24) + 'deg) rotateX(3deg) scaleX(.985)', boxShadow: '0 18px 34px rgba(0,0,0,.30)', filter: 'brightness(1.04)' },
-      { offset: .48, transform: 'rotateY(' + (sign * 88) + 'deg) rotateX(6deg) scaleX(.91)', boxShadow: '0 8px 26px rgba(0,0,0,.28)', filter: 'brightness(.91)' },
-      { offset: .72, transform: 'rotateY(' + (sign * 142) + 'deg) rotateX(3deg) scaleX(.96)', boxShadow: '0 4px 18px rgba(0,0,0,.16)', filter: 'brightness(1.03)' },
-      { transform: 'rotateY(' + (sign * 180) + 'deg) rotateX(0deg) scaleX(1)', boxShadow: '0 0 0 rgba(0,0,0,0)', filter: 'brightness(1)' }
-    ], { duration: 980, easing: 'cubic-bezier(.34,.02,.18,1)', fill: 'forwards' });
+      { transform: 'perspective(1800px) rotateY(0deg) rotateX(0deg) skewY(0deg) scaleX(1)', boxShadow: '0 5px 10px rgba(45,31,12,.12)', filter: 'brightness(1)', borderRadius: '1px 1px 1px 1px' },
+      { offset: .18, transform: 'perspective(1800px) rotateY(' + (sign * 22) + 'deg) rotateX(2deg) skewY(-.6deg) scaleX(.985)', boxShadow: '0 15px 25px rgba(45,31,12,.24)', filter: 'brightness(1.035)', borderRadius: '1px 8px 5px 1px' },
+      { offset: .46, transform: 'perspective(1800px) rotateY(' + (sign * 82) + 'deg) rotateX(5deg) skewY(-1.2deg) scaleX(.90)', boxShadow: '0 18px 30px rgba(45,31,12,.28)', filter: 'brightness(.90)', borderRadius: '2px 18px 14px 2px' },
+      { offset: .72, transform: 'perspective(1800px) rotateY(' + (sign * 145) + 'deg) rotateX(2deg) skewY(-.5deg) scaleX(.96)', boxShadow: '0 8px 16px rgba(45,31,12,.17)', filter: 'brightness(1.025)', borderRadius: '1px 9px 7px 1px' },
+      { transform: 'perspective(1800px) rotateY(' + (sign * 180) + 'deg) rotateX(0deg) skewY(0deg) scaleX(1)', boxShadow: '0 0 0 rgba(0,0,0,0)', filter: 'brightness(1)', borderRadius: '1px' }
+    ], { duration: 1120, easing: 'cubic-bezier(.34,.02,.18,1)', fill: 'forwards' });
     animation.finished.then(finishFlip).catch(finishFlip);
     window.setTimeout(finishFlip, 1250);
   }

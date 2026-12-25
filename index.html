@@ -420,7 +420,7 @@ footer{background:linear-gradient(145deg,#0b4c4e,#062b2e);margin-top:72px}
 
 /* Homepage-only language selector */
 .zad-language{position:relative;flex:none}
-#zad-language-trigger{display:flex;align-items:center;justify-content:center;gap:7px;min-width:46px;height:44px;padding:0 11px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--ink);font:700 .95rem Tajawal,sans-serif}
+#zad-language-trigger{display:flex;align-items:center;justify-content:center;gap:7px;width:42px;min-width:42px;height:42px;padding:0;border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--ink);font:700 .95rem Tajawal,sans-serif}
 #zad-language-trigger:hover{background:var(--mint);border-color:var(--link)}
 #zad-language-menu{position:absolute;top:calc(100% + 9px);inset-inline-end:0;z-index:100;min-width:205px;max-height:min(70vh,430px);overflow:auto;padding:7px;border:1px solid var(--ln);border-radius:16px;background:var(--sf);box-shadow:0 14px 38px rgba(0,0,0,.16)}
 #zad-language-menu[hidden]{display:none}
@@ -484,7 +484,7 @@ html[dir="ltr"] .pt-search input{text-align:left}
     <div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">مزيد <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a><a href="./notification-settings.html">تفضيلات الإشعارات</a></div></div>
   </nav>
   <div class="zad-language">
-    <button id="zad-language-trigger" type="button" aria-label="اختيار اللغة" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌍</span><span class="zad-language-current">العربية</span><span aria-hidden="true">⌄</span></button>
+    <button id="zad-language-trigger" type="button" aria-label="اختيار اللغة" title="اختيار اللغة" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌍</span><span class="zad-language-current" aria-hidden="true" hidden>العربية</span></button>
     <div id="zad-language-menu" role="menu" aria-label="اختر اللغة" hidden></div>
   </div>
   <button class="ib" id="th" aria-label="تبديل الوضع الداكن"><svg class="i"><use href="#moon"/></svg></button>

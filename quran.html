@@ -2384,7 +2384,10 @@
     var newPage = container.querySelector('.mushaf-page');
     if (!newPage) { pageFlipBusy = false; return; }
 
-    var back = newPage.cloneNode(true);
+    /* الورقة لها وجه أمامي واحد وظهر ورقي فارغ؛ الصفحة التالية تبقى تحتها. */
+    var back = document.createElement('div');
+    back.className = 'mushaf-turn-reverse-paper';
+    back.setAttribute('aria-hidden', 'true');
     var sheet = document.createElement('div');
     sheet.className = 'mushaf-turn-sheet ' + (direction === 'forward' ? 'turn-forward' : 'turn-backward');
     sheet.setAttribute('aria-hidden', 'true');

@@ -351,7 +351,7 @@ body.q-page .mushaf-turn-reverse-paper::after{
 }
 body.q-page .mushaf-turn-face .surah-nav{visibility:hidden!important}
 body.q-page .mushaf-page.mushaf-dragging{
-  transform-origin:center bottom;transform:perspective(1400px) rotateY(var(--mushaf-drag-angle,0deg)) rotateX(-9deg) translateY(-5px);
+  transform-origin:center bottom;transform:perspective(1400px) rotateY(var(--mushaf-drag-angle,0deg)) rotateX(0deg) translateY(-5px);
   box-shadow:0 22px 38px rgba(0,0,0,.27),inset 0 0 24px rgba(115,82,35,.12)!important;
   transition:none!important;
 }

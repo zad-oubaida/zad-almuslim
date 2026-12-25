@@ -2333,6 +2333,18 @@
     chips.appendChild(el('span', '', 'الجزء ' + num(first.j)));
     chips.appendChild(el('span', '', 'الحزب ' + num(first.h)));
     chips.appendChild(el('span', '', 'الصفحة ' + num(pageNum) + ' من ' + num(maxPage)));
+    if (surahPagingMode) {
+      var surahMemorized = !!loadSrs()[first.s];
+      var memButton = el('button', surahMemorized ? 'memorized' : '', surahMemorized ? '✓ محفوظة' : '🧠 أتممت حفظ السورة');
+      memButton.type = 'button';
+      memButton.addEventListener('click', function () {
+        markSurahMemorized(first.s);
+        var saved = !!loadSrs()[first.s];
+        memButton.classList.toggle('memorized', saved);
+        memButton.textContent = saved ? '✓ محفوظة' : '🧠 أتممت حفظ السورة';
+      });
+      chips.appendChild(memButton);
+    }
     banner.appendChild(chips);
     block.appendChild(banner);
 

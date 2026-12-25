@@ -1093,7 +1093,7 @@
 .featured-dropdown>.dropdown-trigger{position:relative;padding-top:13px!important}
 .new-badge{position:absolute;top:-8px;right:50%;transform:translateX(50%);z-index:3;display:inline-block;padding:1px 9px;border-radius:999px;background:#d92332;color:#fff!important;font:800 .62rem/1.65 Cairo,system-ui,sans-serif;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.2);pointer-events:none}
 </style>
-  <link rel="stylesheet" href="./assets/quran-premium.css?v=20261225-paperleaf-2">
+  <link rel="stylesheet" href="./assets/quran-premium.css?v=20261225-leafturn-3">
   <link rel="canonical" href="https://zad-oubaida.github.io/zad-almuslim/quran.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="زاد عبيدة">
@@ -1386,6 +1386,7 @@
   var currentPage = 1;
   var pageFlipBusy = false;
   var pageSwipeStart = null;
+  var surahPagingMode = false;
   var selAyah = null;
   var hifzMode = false;
 
@@ -1568,6 +1569,7 @@
     store.set(VIEW_KEY, viewMode === 'page' ? '1' : '0');
     applyViewButton();
     if (viewMode === 'page') {
+      surahPagingMode = false;
       var list = bySurah.get(currentId || 1);
       renderPage((list && list[0]) ? list[0].p : 1);
     } else {
@@ -2303,10 +2305,17 @@
   }
 
   /* عرض الصفحة (1 - 604) */
-  function renderPage(pageNum, ayahHighlight) {
+  function getSurahPageNumbers(surahId) {
+    var pages = [];
+    (bySurah.get(surahId) || []).forEach(function (a) { if (pages.indexOf(a.p) === -1) pages.push(a.p); });
+    return pages;
+  }
+
+  function renderPage(pageNum, ayahHighlight, onlyCurrentSurah) {
     pageNum = Math.max(1, Math.min(maxPage, Number(pageNum) || 1));
-    var list = byPage.get(pageNum);
-    if (!list || !list.length) return;
+    var list = (byPage.get(pageNum) || []).slice();
+    if (onlyCurrentSurah || surahPagingMode) list = list.filter(function (a) { return a.s === currentId; });
+    if (!list.length) return;
     container.classList.add('mushaf-book-open');
     currentPage = pageNum;
     currentId = list[0].s;
@@ -2344,12 +2353,16 @@
     block.appendChild(wrap);
 
     var nav = el('div', 'surah-nav');
-    var prev = el('button', '', pageNum > 1 ? '→ الصفحة السابقة (' + (pageNum - 1) + ')' : '');
-    var next = el('button', '', pageNum < maxPage ? 'الصفحة التالية (' + (pageNum + 1) + ') ←' : '');
+    var surahPages = surahPagingMode ? getSurahPageNumbers(currentId) : null;
+    var pageIndex = surahPages ? surahPages.indexOf(pageNum) : -1;
+    var previousPage = surahPages ? (pageIndex > 0 ? surahPages[pageIndex - 1] : null) : (pageNum > 1 ? pageNum - 1 : null);
+    var nextPage = surahPages ? (pageIndex >= 0 && pageIndex < surahPages.length - 1 ? surahPages[pageIndex + 1] : null) : (pageNum < maxPage ? pageNum + 1 : null);
+    var prev = el('button', '', previousPage ? '→ الصفحة السابقة (' + previousPage + ')' : '');
+    var next = el('button', '', nextPage ? 'الصفحة التالية (' + nextPage + ') ←' : '');
     prev.type = next.type = 'button';
-    prev.disabled = pageNum <= 1; next.disabled = pageNum >= maxPage;
-    prev.addEventListener('click', function () { flipToPage(pageNum - 1, 'backward'); });
-    next.addEventListener('click', function () { flipToPage(pageNum + 1, 'forward'); });
+    prev.disabled = !previousPage; next.disabled = !nextPage;
+    prev.addEventListener('click', function () { if (previousPage) flipToPage(previousPage, 'backward'); });
+    next.addEventListener('click', function () { if (nextPage) flipToPage(nextPage, 'forward'); });
     nav.appendChild(prev); nav.appendChild(next);
     block.appendChild(nav);
 
@@ -2370,6 +2383,7 @@
   /* محرك تقليب ثلاثي الأبعاد: وجه الصفحة الحالية ووجه الصفحة التالية */
   function flipToPage(targetPage, direction) {
     if (pageFlipBusy || targetPage < 1 || targetPage > maxPage || targetPage === currentPage) return;
+    if (surahPagingMode && getSurahPageNumbers(currentId).indexOf(targetPage) === -1) return;
     var oldPage = container.querySelector('.mushaf-page');
     if (!oldPage) { renderPage(targetPage); return; }
 
@@ -2380,7 +2394,7 @@
     var left = oldRect.left - hostRect.left + container.scrollLeft;
 
     pageFlipBusy = true;
-    renderPage(targetPage);
+    renderPage(targetPage, null, surahPagingMode);
     var newPage = container.querySelector('.mushaf-page');
     if (!newPage) { pageFlipBusy = false; return; }
 
@@ -2445,7 +2459,7 @@
     }
   }
   container.addEventListener('pointerdown', function (event) {
-    if (viewMode !== 'page' || pageFlipBusy || !event.target.closest('.mushaf-page')) return;
+    if (pageFlipBusy || !event.target.closest('.mushaf-page')) return;
     if (event.target.closest('button,a,input,select,textarea,[role="button"]')) return;
     pageSwipeStart = { x: event.clientX, y: event.clientY, page: event.target.closest('.mushaf-page'), dragging: false };
   });
@@ -2458,18 +2472,27 @@
     var width = Math.max(1, pageSwipeStart.page.getBoundingClientRect().width);
     var angle = Math.max(-58, Math.min(58, (dx / width) * 92));
     pageSwipeStart.page.classList.add('mushaf-dragging');
+    pageSwipeStart.page.classList.toggle('turn-forward', dx < 0);
+    pageSwipeStart.page.classList.toggle('turn-backward', dx > 0);
     pageSwipeStart.page.style.setProperty('--mushaf-drag-angle', angle.toFixed(2) + 'deg');
   });
   container.addEventListener('pointerup', function (event) {
-    if (!pageSwipeStart || viewMode !== 'page' || pageFlipBusy) { pageSwipeStart = null; return; }
+    if (!pageSwipeStart || pageFlipBusy) { pageSwipeStart = null; return; }
     var drag = pageSwipeStart;
     var dx = event.clientX - drag.x;
     var dy = event.clientY - drag.y;
     pageSwipeStart = null;
     resetPageDrag(drag.page, Math.abs(dx) < 85 || Math.abs(dy) > 65);
     if (Math.abs(dx) < 85 || Math.abs(dy) > 65) return;
-    if (dx < 0) flipToPage(currentPage + 1, 'forward');
-    else flipToPage(currentPage - 1, 'backward');
+    var pages = surahPagingMode ? getSurahPageNumbers(currentId) : null;
+    var index = pages ? pages.indexOf(currentPage) : -1;
+    if (dx < 0) {
+      var nextPage = pages ? (index >= 0 ? pages[index + 1] : null) : currentPage + 1;
+      if (nextPage) flipToPage(nextPage, 'forward');
+    } else {
+      var previousPage = pages ? (index > 0 ? pages[index - 1] : null) : currentPage - 1;
+      if (previousPage) flipToPage(previousPage, 'backward');
+    }
   });
   container.addEventListener('pointercancel', function () {
     if (pageSwipeStart) resetPageDrag(pageSwipeStart.page, true);
@@ -2478,7 +2501,6 @@
 
   /* عرض السورة الكاملة */
   function renderSurah(id, restoreScroll, ayah) {
-    container.classList.remove('mushaf-book-open');
     var list = bySurah.get(id);
     if (!list || !list.length) {
       container.replaceChildren(el('div', 'loading-indicator', 'لم يتم العثور على السورة.'));
@@ -2486,6 +2508,10 @@
     }
     currentId = id;
     currentPage = list[0].p || 1;
+    surahPagingMode = true;
+    var targetAyah = ayah ? list.find(function (a) { return a.n === ayah; }) : null;
+    renderPage(targetAyah ? targetAyah.p : currentPage, targetAyah ? { s: id, n: ayah } : null, true);
+    return;
     clearSel();
     trackKhatmahPage(currentPage);
 
@@ -2565,6 +2591,7 @@
     id = Number(id);
     if (!(id >= 1 && id <= 114)) return;
     if (viewMode === 'page') {
+      surahPagingMode = false;
       var targetAyah = ayah ? ayahData(id, ayah) : (bySurah.get(id) || [])[0];
       if (targetAyah) renderPage(targetAyah.p, ayah ? { s: id, n: ayah } : null);
       return;
@@ -2578,6 +2605,7 @@
     var p = parseHash();
     if (p && bySurah.size) {
       if (viewMode === 'page') {
+        surahPagingMode = false;
         var ad = ayahData(p.s, p.a || 1);
         if (ad) renderPage(ad.p, p.a ? { s: p.s, n: p.a } : null);
       } else {

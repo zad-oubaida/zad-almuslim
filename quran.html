@@ -2086,7 +2086,10 @@
       var list = bySurah.get(kState.s) || [];
       if (kState.n < list.length) {
         var nextAyah = list[kState.n];
-        if (viewMode === 'page' && nextAyah && nextAyah.p !== currentPage) renderPage(nextAyah.p);
+        if (nextAyah && nextAyah.p !== currentPage) {
+          if (viewMode === 'page') renderPage(nextAyah.p);
+          else if (surahPagingMode) renderPage(nextAyah.p, null, true);
+        }
         playAyahKaraoke(kState.s, kState.n + 1);
       } else if (kState.s < 114) {
         if (viewMode === 'surah') renderSurah(kState.s + 1, false, 1);
@@ -2368,11 +2371,12 @@
 
     container.replaceChildren(block);
     surahSelect.value = String(first.s);
+    if (surahPagingMode) $('ayahJump').max = String((bySurah.get(first.s) || []).length);
     store.set(LAST_PAGE_KEY, String(pageNum));
     store.set(LAST_KEY, String(first.s));
     resumeBtn.hidden = true;
     paintBm();
-    document.title = 'صفحة ' + pageNum + ' — القرآن الكريم — زاد عبيدة';
+    document.title = (surahPagingMode ? 'سورة ' + surahName(first.s) + ' · ' : '') + 'صفحة ' + pageNum + ' — القرآن الكريم — زاد عبيدة';
 
     if (ayahHighlight) {
       var t = $('a' + ayahHighlight.s + '-' + ayahHighlight.n);
@@ -2385,7 +2389,7 @@
     if (pageFlipBusy || targetPage < 1 || targetPage > maxPage || targetPage === currentPage) return;
     if (surahPagingMode && getSurahPageNumbers(currentId).indexOf(targetPage) === -1) return;
     var oldPage = container.querySelector('.mushaf-page');
-    if (!oldPage) { renderPage(targetPage); return; }
+    if (!oldPage) { renderPage(targetPage, null, surahPagingMode); return; }
 
     var hostRect = container.getBoundingClientRect();
     var oldRect = oldPage.getBoundingClientRect();
@@ -2636,6 +2640,7 @@
       var pg = parseInt(pgMatch[1], 10);
       if (pg >= 1 && pg <= maxPage) {
         viewMode = 'page';
+        surahPagingMode = false;
         applyViewButton();
         renderPage(pg);
         return;

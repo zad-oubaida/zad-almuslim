@@ -315,8 +315,8 @@ body.q-page .mushaf-turn-sheet{
   will-change:transform,filter;backface-visibility:visible;
   filter:drop-shadow(5px 8px 8px rgba(35,25,10,.18));
 }
-body.q-page .mushaf-turn-sheet.turn-forward{transform-origin:right center}
-body.q-page .mushaf-turn-sheet.turn-backward{transform-origin:left center}
+body.q-page .mushaf-turn-sheet.turn-forward{transform-origin:left center}
+body.q-page .mushaf-turn-sheet.turn-backward{transform-origin:right center}
 body.q-page .mushaf-turn-sheet::before{
   content:"";position:absolute;z-index:5;inset:0;pointer-events:none;
   border-inline:1px solid rgba(112,83,39,.2);
@@ -351,11 +351,11 @@ body.q-page .mushaf-turn-reverse-paper::after{
 }
 body.q-page .mushaf-turn-face .surah-nav{visibility:hidden!important}
 body.q-page .mushaf-page.mushaf-dragging{
-  transform-origin:right center;transform:perspective(1400px) rotateY(var(--mushaf-drag-angle,0deg)) rotateX(1.5deg);
+  transform-origin:left center;transform:perspective(1400px) rotateY(var(--mushaf-drag-angle,0deg)) rotateX(1.5deg);
   box-shadow:0 22px 38px rgba(0,0,0,.27),inset 0 0 24px rgba(115,82,35,.12)!important;
   transition:none!important;
 }
-body.q-page .mushaf-page.mushaf-dragging.turn-backward{transform-origin:left center}
+body.q-page .mushaf-page.mushaf-dragging.turn-backward{transform-origin:right center}
 body.q-page .mushaf-page.mushaf-returning{
   transform:perspective(1400px) rotateY(0deg)!important;
   transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease!important;

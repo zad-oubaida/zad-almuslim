@@ -13,7 +13,7 @@
    4) صفحة HTML لا تنتظر الشبكة أكثر من ~10 ثوانٍ في أسوأ الحالات.
    ============================================================ */
 
-const VERSION = 'v58';
+const VERSION = 'v59';
 
 const STATIC_CACHE = 'zad-static-' + VERSION;
 const RUNTIME_CACHE = 'zad-runtime-' + VERSION;
@@ -55,6 +55,8 @@ const CORE_ASSETS = [
   './sahihayn.html',
   './privacy.html',
   './quran.json',
+  './tafsir-muyassar.json',
+  './assets/quran-premium.css?v=20261225-leafturn-6',
   './search.html',
   './assets/search.js',
   './assets/search.js?v=20261129-1',
@@ -393,6 +395,12 @@ self.addEventListener('fetch', event => {
   /* صفحات HTML */
   if (req.mode === 'navigate') {
     event.respondWith(handleNavigation(event));
+    return;
+  }
+
+  /* التفسير الميسر المحلي: ملف أساسي للقراءة دون اتصال */
+  if (url.pathname.endsWith('/tafsir-muyassar.json')) {
+    event.respondWith(cacheFirst(event, STATIC_CACHE));
     return;
   }
 

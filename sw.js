@@ -13,7 +13,7 @@
    4) صفحة HTML لا تنتظر الشبكة أكثر من ~10 ثوانٍ في أسوأ الحالات.
    ============================================================ */
 
-const VERSION = 'v59';
+const VERSION = 'v60';
 
 const STATIC_CACHE = 'zad-static-' + VERSION;
 const RUNTIME_CACHE = 'zad-runtime-' + VERSION;
@@ -392,7 +392,20 @@ self.addEventListener('fetch', event => {
   /* الطلبات الخارجية */
   if (url.origin !== self.location.origin) return;
 
-  /* صفحات HTML */
+  /* صفحات الأذكار: قدّم النسخة المحفوظة فوراً دون انتظار الشبكة */
+  if (
+    req.mode === 'navigate' &&
+    /\\/azkar-(morning|evening|sleep)\\.html$/.test(url.pathname)
+  ) {
+    event.respondWith((async () => {
+      const cache = await caches.open(STATIC_CACHE);
+      const cached = await cache.match(pageKey(req.url));
+      return cached || handleNavigation(event);
+    })());
+    return;
+  }
+
+  /* صفحات HTML الأخرى */
   if (req.mode === 'navigate') {
     event.respondWith(handleNavigation(event));
     return;

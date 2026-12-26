@@ -1,10 +1,6 @@
 # ۞ زاد عبيدة Golden Bot
 
 <p align="center">
-  <strong>۞ زَادُ عُبَيْدَة — GOLDEN BOT ۞</strong>
-</p>
-
-<p align="center">
   <strong>۞ زَادُ عُبَيْدَة — GOLDEN BOT ۞</strong><br>
   <em>مساعد آلي لصيانة المستودع ومتابعة سلامة ملفاته</em>
 </p>

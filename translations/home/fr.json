@@ -399,5 +399,19 @@
   "نسخ ومشاركة": "Copier et partager",
   "الراوي:": "Rapporteur :",
   "المصدر:": "Source :",
-  "رقم الحديث:": "Numéro du hadith :"
+  "رقم الحديث:": "Numéro du hadith :",
+  "جارٍ تحميل الأحاديث…": "Chargement des hadiths…",
+  "اضغط لتعدّ، وينتقل تلقائيًا للذي بعده.": "Appuyez pour compter ; le suivant s’affichera automatiquement.",
+  "لا توجد نتائج مطابقة. جرّب كلمة أخرى أو غيّر التصنيف.": "Aucun résultat correspondant. Essayez un autre mot ou changez de catégorie.",
+  "اضغط في أي مكان للعدّ": "Appuyez n’importe où pour compter",
+  "تقبّل الله منك": "Qu’Allah l’accepte de votre part",
+  "أتممتَ هذه المجموعة.": "Vous avez terminé cette série.",
+  "وصل سؤالك وضعناه في صندوق المراجعة. لم تصدر فتوى بعد، وسيُنظر فيه عند توفر مراجعة علمية مؤهلة. جزاك الله خيرًا.": "Votre question a été reçue et placée dans la file de vérification. Aucune fatwa n’a été émise ; elle sera examinée lorsqu’une révision savante qualifiée sera disponible. Merci.",
+  "لا توجد مسألة مطابقة. جرّب كلمة أخرى، أو أرسل سؤالك في النموذج أدناه.": "Aucune question correspondante. Essayez un autre mot ou envoyez votre question à l’aide du formulaire ci-dessous.",
+  "اختر بابًا فقهيًا للوصول إلى المسائل، ثم اختر المذهب الذي تريد معرفة الحكم وفقه.": "Choisissez une rubrique juridique, puis l’école dont vous souhaitez consulter l’avis.",
+  "مفضلاتي": "Mes favoris",
+  "العودة إلى الصفحة الرئيسية": "Retour à la page d’accueil",
+  "نسخ الرابط": "Copier le lien",
+  "موافق": "D’accord",
+  "لا أوافق": "Refuser"
 }

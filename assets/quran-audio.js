@@ -45,22 +45,57 @@
 
   if (!cratesCarousel || !wheelScrollList || !audio) return;
 
+  // Remote API and localStorage values are untrusted.
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[ch]);
+  }
+
+  function safeAudioServer(value) {
+    try {
+      const url = new URL(String(value || ''));
+      if (url.protocol !== 'https:' ||
+          !(url.hostname === 'mp3quran.net' || url.hostname.endsWith('.mp3quran.net'))) return '';
+      url.username = '';
+      url.password = '';
+      return url.href.endsWith('/') ? url.href : url.href + '/';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function isAllowedAudioUrl(value) {
+    try {
+      const url = new URL(String(value || ''));
+      return url.protocol === 'https:' &&
+        (url.hostname === 'mp3quran.net' || url.hostname.endsWith('.mp3quran.net'));
+    } catch (_) {
+      return false;
+    }
+  }
+
   // 1. جلب القرّاء من واجهة MP3Quran
   async function loadReciters() {
     try {
       const res = await fetch('https://www.mp3quran.net/api/v3/reciters?language=ar');
+      if (!res.ok) throw new Error('reciters_api_unavailable');
       const data = await res.json();
-      allReciters = (data.reciters || []).map(r => {
-        const moshaf = r.moshaf && r.moshaf[0] ? r.moshaf[0] : null;
+      allReciters = (Array.isArray(data.reciters) ? data.reciters : []).map(r => {
+        const moshaf = Array.isArray(r.moshaf) && r.moshaf[0] ? r.moshaf[0] : null;
+        const server = safeAudioServer(moshaf ? moshaf.server : '');
+        const surahList = moshaf && typeof moshaf.surah_list === 'string'
+          ? moshaf.surah_list.split(',').map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 114)
+          : [];
         return {
-          id: r.id,
-          name: r.name,
-          rewaya: moshaf ? moshaf.name : 'حفص عن عاصم',
-          server: moshaf ? moshaf.server : '',
-          surahTotal: moshaf ? moshaf.surah_total : 0,
-          surahList: moshaf && moshaf.surah_list ? moshaf.surah_list.split(',').map(Number) : []
+          id: Number(r.id),
+          name: typeof r.name === 'string' ? r.name.slice(0, 120) : '',
+          rewaya: moshaf && typeof moshaf.name === 'string' ? moshaf.name.slice(0, 120) : 'حفص عن عاصم',
+          server,
+          surahTotal: Math.max(0, Math.min(114, Number(moshaf && moshaf.surah_total) || 0)),
+          surahList
         };
-      }).filter(r => r.server && r.surahList.length > 0);
+      }).filter(r => Number.isSafeInteger(r.id) && r.id > 0 && r.name && r.server && r.surahList.length > 0);
 
       applyReciterFilters();
       checkRecentPlayback();
@@ -106,8 +141,8 @@
           </div>
 
           <div class="crate-body">
-            <h3>${r.name}</h3>
-            <p>${r.rewaya}</p>
+            <h3>${escapeHTML(r.name)}</h3>
+            <p>${escapeHTML(r.rewaya)}</p>
             <button class="open-crate-btn" type="button">
               <span>افتح التلاوات</span>
               <span>←</span>
@@ -206,7 +241,7 @@
           <div class="wheel-disc-icon">${s.number}</div>
           <div>
             <div class="wheel-row-title">سورة ${s.name}</div>
-            <div class="wheel-row-sub">${activeReciter.name}</div>
+            <div class="wheel-row-sub">${escapeHTML(activeReciter.name)}</div>
           </div>
         </div>
         <button class="wheel-play-pill" type="button">▶ تشغيل</button>
@@ -352,13 +387,15 @@
   function checkRecentPlayback() {
     try {
       const saved = JSON.parse(localStorage.getItem('zad_last_audio'));
-      if (saved && saved.url) {
+      if (saved && isAllowedAudioUrl(saved.url) &&
+          typeof saved.surahName === 'string' && typeof saved.reciterName === 'string') {
         const banner = document.getElementById('recentBanner');
         document.getElementById('recentText').textContent = `سورة ${saved.surahName} — ${saved.reciterName}`;
         banner.style.display = 'flex';
         document.getElementById('resumeRecentBtn').onclick = () => {
-          document.getElementById('qaNowTitle').textContent = `سورة ${saved.surahName}`;
-          document.getElementById('qaNowSub').textContent = saved.reciterName;
+          if (!isAllowedAudioUrl(saved.url)) return;
+          document.getElementById('qaNowTitle').textContent = `سورة ${saved.surahName.slice(0, 120)}`;
+          document.getElementById('qaNowSub').textContent = saved.reciterName.slice(0, 120);
           audio.src = saved.url;
           audio.play();
           playBtn.textContent = '⏸';

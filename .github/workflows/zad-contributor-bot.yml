@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   greet-and-guide:
-    name: Zad Oubaida Bot
+    name: Zad Oubaida Golden Bot
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -26,7 +26,7 @@ jobs:
             const marker = '<!-- zad-oubaida-contributor-bot -->';
             const body = [
               marker,
-              '## 🤖 زاد عبيدة | Zad Oubaida Bot',
+              '## 🤖 زاد عبيدة Golden Bot | زاد عبيدة جولدن بوت',
               '',
               'شكراً لمساهمتك في تطوير زاد عبيدة!',
               '',
@@ -43,7 +43,7 @@ jobs:
               '- لا يعدّل ملفات الموقع تلقائياً.',
               '- أي اقتراح إصلاح يحتاج مراجعة وموافقة بشرية.',
               '',
-              '— زاد عبيدة'
+              '— زاد عبيدة Golden Bot'
             ].join('\n');
 
             const { owner, repo } = context.repo;

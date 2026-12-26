@@ -1,7 +1,7 @@
 # ۞ زاد عبيدة Golden Bot
 
 <p align="center">
-  <img src="./golden-bot-avatar.png" alt="شعار زاد عبيدة Golden Bot الأخضر والذهبي" width="180">
+  <strong>۞ زَادُ عُبَيْدَة — GOLDEN BOT ۞</strong>
 </p>
 
 <p align="center">
@@ -14,6 +14,9 @@
     <img src="https://github.com/zad-oubaida/zad-almuslim/actions/workflows/golden-bot.yml/badge.svg" alt="Golden Bot health check">
   </a>
 </p>
+
+## الشعار
+الصورة المعتمدة للبوت لم تُرفع إلى هذا المستودع بعد؛ سيُضاف ملفها الأصلي فور إعادة إرساله، دون استبداله بصورة تخمينية.
 
 ## الهوية
 - **الاسم:** زاد عبيدة Golden Bot

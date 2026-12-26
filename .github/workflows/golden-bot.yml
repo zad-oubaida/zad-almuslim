@@ -105,3 +105,10 @@ jobs:
           else
             echo "The report is unchanged; no empty commit was created." >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      - name: Fail the run when required files are missing
+        if: steps.health.outputs.missing_count != '0'
+        shell: bash
+        run: |
+          echo "::error::Golden Bot detected missing or empty required files."
+          exit 1

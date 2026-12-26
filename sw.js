@@ -395,7 +395,7 @@ self.addEventListener('fetch', event => {
   /* صفحات الأذكار: قدّم النسخة المحفوظة فوراً دون انتظار الشبكة */
   if (
     req.mode === 'navigate' &&
-    /\\/azkar-(morning|evening|sleep)\\.html$/.test(url.pathname)
+    /\/azkar-(morning|evening|sleep)\.html$/.test(url.pathname)
   ) {
     event.respondWith((async () => {
       const cache = await caches.open(STATIC_CACHE);

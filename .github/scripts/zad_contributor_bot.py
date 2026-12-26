@@ -162,15 +162,26 @@ def main():
         return 2
     with open(event_path, encoding="utf-8") as handle:
         event = json.load(handle)
-    pr, repo = event.get("pull_request"), event.get("repository", {}).get("full_name")
-    if not pr or not repo:
-        print("Expected a pull_request event.", file=sys.stderr)
+    repo = event.get("repository", {}).get("full_name")
+    pr = event.get("pull_request")
+    if not pr:
+        workflow_run = event.get("workflow_run", {})
+        pull_requests = workflow_run.get("pull_requests", [])
+        if not pull_requests:
+            print("No associated Pull Request was supplied by the completed test workflow.", file=sys.stderr)
+            return 0
+        pr_number = int(pull_requests[0]["number"])
+    else:
+        pr_number = int(pr["number"])
+    if not repo:
+        print("Repository identity is missing from the event payload.", file=sys.stderr)
         return 2
     api = GitHub(token, repo)
-    files = api.list_files(int(pr["number"]))
+    pr = api.request(f"/repos/{repo}/pulls/{pr_number}")
+    files = api.list_files(pr_number)
     result = inspect_files(files, api, pr.get("head", {}).get("sha", ""))
-    api.upsert_comment(int(pr["number"]), render_comment(pr, files, result))
-    print(f"Published Python review for PR #{pr['number']}; inspected {len(files)} file records.")
+    api.upsert_comment(pr_number, render_comment(pr, files, result))
+    print(f"Published Python review for PR #{pr_number}; inspected {len(files)} file records.")
     return 0
 
 

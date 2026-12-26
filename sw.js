@@ -13,7 +13,7 @@
    4) صفحة HTML لا تنتظر الشبكة أكثر من ~10 ثوانٍ في أسوأ الحالات.
    ============================================================ */
 
-const VERSION = 'v60';
+const VERSION = 'v61';
 
 const STATIC_CACHE = 'zad-static-' + VERSION;
 const RUNTIME_CACHE = 'zad-runtime-' + VERSION;
@@ -61,6 +61,7 @@ const CORE_ASSETS = [
   './assets/search.js',
   './assets/search.js?v=20261129-1',
 
+  './assets/responsive.css',
   './assets/style.css',
   './assets/style.css?v=20261128-2',
   './assets/style.css?v=20261128-3',

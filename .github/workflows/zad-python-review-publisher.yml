@@ -1,0 +1,40 @@
+name: Zad Oubaida Python Review Publisher
+
+on:
+  workflow_run:
+    workflows: ["Zad Oubaida Python Contributor Reviewer"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+
+concurrency:
+  group: zad-python-review-comment-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  publish-review:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.pull_requests[0].number != null
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Only trusted code from the default branch runs with comment permission.
+      # No PR artifacts or PR checkout are used in this privileged workflow.
+      - name: Check out trusted reviewer
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Publish detailed Arabic review
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+        run: python .github/scripts/zad_contributor_bot.py

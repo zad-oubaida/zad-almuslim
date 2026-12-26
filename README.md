@@ -15,9 +15,15 @@
 
 <p align="center">۞ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ۞</p>
 
-## ۞ المساعد الآلي | Golden Bot
+## ۞ ZADoubaida Golden Bot
 
-[زاد عبيدة Golden Bot](GOLDEN-BOT.md) — مساعد آلي موثّق لفحص وجود الملفات الأساسية في المستودع. يعمل فحصه عبر GitHub Actions دورياً أو عند تشغيله يدوياً، بصلاحيات قراءة فقط ودون تعديل المحتوى الشرعي أو ملفات الموقع.
+<p align="center">
+  <img src="assets/zadoubaida-golden-bot.svg" width="112" alt="ZADoubaida Golden Bot">
+  <br><strong>ZADoubaida Golden Bot</strong>
+  <br><a href="GOLDEN-BOT.md">تفاصيل البوت وتقارير الفحص</a>
+</p>
+
+مساعد صيانة آلي يفحص وجود الملفات الأساسية ويصدر تقريراً موثقاً عبر GitHub Actions.
 
 ## ۞ نبذة عن المنصة
 
@@ -53,22 +59,9 @@
 
 <p align="center">۞ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ۞</p>
 
-## ❁ الموقع الرسمي | Official Website
+## ❁ الروابط الرسمية
 
-[https://zad-oubaida.github.io/zad-almuslim/](https://zad-oubaida.github.io/zad-almuslim/)
-
-## ❁ التواصل | Contact
-
-- Instagram: [@zad_oubaida](https://www.instagram.com/zad_oubaida/)
+- **الموقع:** [zad-oubaida.github.io/zad-almuslim](https://zad-oubaida.github.io/zad-almuslim/)
+- **Instagram:** [@zad_oubaida](https://www.instagram.com/zad_oubaida/)
 
 <p align="center">❀ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ❀</p>
-
-<p align="center">
-  <strong>۞ زَادُ عُبَيْدَة ۞</strong><br>
-  <strong>❁ زَادٌ لِلرُّوحِ فِي الْحَيَاةِ الْيَوْمِيَّةِ ❁</strong><br>
-  <em>Zad Oubaida — Spiritual Nourishment for Everyday Life</em>
-</p>
-
-<p align="center">
-  © Oubaida Deen | عبيدة دين
-</p>

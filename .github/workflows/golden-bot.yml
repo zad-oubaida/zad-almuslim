@@ -1,0 +1,27 @@
+name: Golden Bot — Repository Health Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 8 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  repository-health:
+    name: Golden Bot health check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify bot profile and project entry point
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "GOLDEN-BOT.md"
+          test -f "README.md"
+          echo "Golden Bot check: PASS"
+          echo "Bot profile and repository README are present."
+          echo "This workflow is read-only; it does not modify project or religious content."

@@ -2,7 +2,7 @@
    Loaded after each page's own styles. Layout-only safeguards; no content or behavior changes. */
 *,*::before,*::after{box-sizing:border-box}
 html{max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{max-width:100%;min-width:320px;overflow-x:clip}
+body{max-width:100%;min-width:0;overflow-x:clip}
 img,picture,video,iframe,embed,object,svg{max-width:100%}
 img,video{height:auto}
 main,section,article,aside,header,footer,nav,form{min-width:0;max-width:100%}

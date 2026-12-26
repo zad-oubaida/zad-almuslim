@@ -1,0 +1,69 @@
+name: Zad Oubaida Contributor Bot
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: zad-contributor-bot-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  greet-and-guide:
+    name: Zad Oubaida Bot
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Welcome contributor and explain review process
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const marker = '<!-- zad-oubaida-contributor-bot -->';
+            const body = [
+              marker,
+              '## 🤖 زاد عبيدة | Zad Oubaida Bot',
+              '',
+              'شكراً لمساهمتك في تطوير زاد عبيدة!',
+              '',
+              'استلم البوت طلب التغيير وسيُظهر هنا إرشادات المراجعة. هذا الرد **ليس موافقة على الدمج** ولا يعني أن التغييرات اجتازت الاختبارات.',
+              '',
+              '### قائمة المراجعة',
+              '- [ ] مراجعة الملفات المتغيرة والتأكد من أن نطاق التغيير واضح.',
+              '- [ ] التأكد من عدم المساس بالقرآن الكريم أو التفسير أو نصوص الأذكار والأحاديث دون تدقيق شرعي.',
+              '- [ ] التأكد من عدم كشف مفاتيح أو أسرار أو بيانات خاصة.',
+              '- [ ] انتظار فحوصات GitHub Actions ومراجعة نتائجها قبل الدمج.',
+              '',
+              '### سياسة البوت',
+              '- لا يدمج طلبات السحب تلقائياً.',
+              '- لا يعدّل ملفات الموقع تلقائياً.',
+              '- أي اقتراح إصلاح يحتاج مراجعة وموافقة بشرية.',
+              '',
+              '— زاد عبيدة'
+            ].join('\n');
+
+            const { owner, repo } = context.repo;
+            const issue_number = pr.number;
+            const comments = await github.paginate(
+              github.rest.issues.listComments,
+              { owner, repo, issue_number, per_page: 100 }
+            );
+            const previous = comments.find(comment =>
+              comment.user?.type === 'Bot' && comment.body?.includes(marker)
+            );
+
+            if (previous) {
+              await github.rest.issues.updateComment({
+                owner, repo, comment_id: previous.id, body
+              });
+              core.info('Updated existing Zad Oubaida Bot comment.');
+            } else {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number, body
+              });
+              core.info('Posted Zad Oubaida Bot comment.');
+            }

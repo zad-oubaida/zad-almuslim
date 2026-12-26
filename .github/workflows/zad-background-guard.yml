@@ -1,0 +1,52 @@
+name: Zad Oubaida Background Guard
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zad-background-guard
+  cancel-in-progress: true
+
+jobs:
+  site-health-audit:
+    name: Read-only site health audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Wait for GitHub Pages deployment
+        run: sleep 45
+      - name: Audit deployed pages and internal resources
+        env:
+          SITE_URL: https://zad-oubaida.github.io/zad-almuslim/
+        run: python .github/scripts/zad_background_guard.py
+      - name: Publish diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zad-background-guard-report
+          path: |
+            zad-background-report.md
+            zad-background-report.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Add report to workflow summary
+        if: always()
+        run: |
+          if [ -f zad-background-report.md ]; then
+            cat zad-background-report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The audit did not produce a report. Inspect the preceding step logs." >> "$GITHUB_STEP_SUMMARY"
+          fi

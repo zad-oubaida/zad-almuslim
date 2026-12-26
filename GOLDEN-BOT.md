@@ -1,7 +1,8 @@
 # ۞ ZADoubaida Golden Bot
 
 <p align="center">
-  <strong>۞ زَادُ عُبَيْدَة — ZADoubaida Golden Bot ۞</strong><br>
+  <img src="assets/zadoubaida-golden-bot.svg" width="128" alt="ZADoubaida Golden Bot avatar"><br>
+  <strong>ZADoubaida Golden Bot</strong><br>
   <em>مساعد آلي لمراقبة سلامة ملفات المشروع وإصدار تقرير صيانة موثّق</em>
 </p>
 

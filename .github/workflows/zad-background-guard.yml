@@ -3,6 +3,8 @@ name: Zad Oubaida Background Guard
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
@@ -14,7 +16,7 @@ jobs:
   site-health-audit:
     name: Read-only site health audit
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -22,14 +24,32 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Validate background guard Python syntax
+        run: python -m py_compile .github/scripts/zad_background_guard.py
+      - name: Validate JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -d '' js_files < <(find . -type f \\( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \\) -not -path './.git/*' -print0)
+          echo "JavaScript files found: ${#js_files[@]}"
+          for file in "${js_files[@]}"; do
+            echo "Checking: $file"
+            node --check "$file"
+          done
       - name: Wait for GitHub Pages deployment
+        if: github.event_name != 'pull_request'
         run: sleep 45
       - name: Audit deployed pages and internal resources
+        if: github.event_name != 'pull_request'
         env:
           SITE_URL: https://zad-oubaida.github.io/zad-almuslim/
         run: python .github/scripts/zad_background_guard.py
       - name: Publish diagnostic report
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: zad-background-guard-report
@@ -39,7 +59,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
       - name: Add report to workflow summary
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         run: |
           if [ -f zad-background-report.md ]; then
             cat zad-background-report.md >> "$GITHUB_STEP_SUMMARY"

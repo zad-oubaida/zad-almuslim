@@ -3,7 +3,7 @@
 import json, os, re, sys, urllib.error, urllib.request
 API="https://api.github.com"
 MARKER="<!-- zad-oubaida-python-review-bot -->"
-TITLE="🤖 زاد عبيدة | Python Review Bot"
+TITLE="🤖 زاد عبيدة Golden Bot | Python Review"
 PROTECTED=[re.compile(r"(^|/)(quran|mushaf|tafsir|adhkar|azkar|hadith|ahadith|dua|duas|audio|recitation|recitations)(/|\.|$)",re.I),re.compile(r"(^|/)sw\.js$",re.I)]
 SECRETS=[re.compile(r"\bgh[pousr]_[A-Za-z0-9_]{20,}\b"),re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b"),re.compile(r"\bAKIA[0-9A-Z]{16}\b"),re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),re.compile(r"(?i)\bservice_role\s*[:=]\s*['\"][^'\"]{12,}['\"]")]
 WORKFLOW=re.compile(r"^\.github/workflows/.*\.ya?ml$",re.I)
@@ -11,7 +11,7 @@ CONFIG=re.compile(r"(^|/)(\.env(?:\..*)?|.*secret.*|.*credential.*)$",re.I)
 
 def api(path,token,method="GET",payload=None):
     data=json.dumps(payload).encode() if payload is not None else None
-    req=urllib.request.Request(API+path,data=data,method=method,headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28","User-Agent":"Zad-Oubaida-Python-Bot/2.0",**({"Content-Type":"application/json"} if data else {})})
+    req=urllib.request.Request(API+path,data=data,method=method,headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28","User-Agent":"Zad-Oubaida-Golden-Bot/2.1",**({"Content-Type":"application/json"} if data else {})})
     try:
         with urllib.request.urlopen(req,timeout=20) as response:
             raw=response.read()
@@ -94,7 +94,7 @@ def comment(pr,files):
         lines.append("- افحص أقل الصلاحيات ومصادر التنفيذ ومنع تشغيل كود غير موثوق مع رمز كتابة.")
     if reasons: lines += ["","**أسباب التصنيف:**"]+["- "+x for x in reasons]
     else: lines.append("- لم تظهر مؤشرات عالية الخطورة وفق قواعد الفحص المحدودة.")
-    lines += ["","### 4. قائمة التحقق قبل الدمج","- [ ] فهم الهدف ومطابقة التغييرات لوصف طلب السحب.","- [ ] مراجعة جميع الملفات والتغييرات يدوياً.","- [ ] اختبار الروابط والتصميم وتجربة الهاتف.","- [ ] التأكد من عدم كشف مفاتيح Supabase أو GitHub أو بيانات خاصة.","- [ ] عدم تعديل القرآن والتفسير والأذكار والأحاديث والتلاوات دون تدقيق موثوق.","- [ ] مراجعة sw.js وPWA والتخزين المؤقت إذا كانت ضمن التغيير.","- [ ] انتظار نجاح GitHub Actions وإجراء اختبار مناسب.","- [ ] الحصول على موافقة بشرية قبل الدمج.","","### 5. قرار البوت","**الحالة: بانتظار المراجعة البشرية.** لا يدمج البوت طلبات السحب ولا يصلح التغييرات تلقائياً.","","### 6. حدود الفحص","- يعتمد على أسماء الملفات وبعض أنماط الأسرار في أجزاء diff التي توفرها GitHub.","- لا يشغّل كود المساهم ولا يتحقق من صحة النصوص الشرعية أو جودة الترجمة أو المظهر الفعلي.","- قد تحدث نتائج إيجابية أو سلبية كاذبة؛ القرار النهائي للمراجع البشري.","","— **زاد عبيدة | فريق الجودة والأتمتة**"]
+    lines += ["","### 4. قائمة التحقق قبل الدمج","- [ ] فهم الهدف ومطابقة التغييرات لوصف طلب السحب.","- [ ] مراجعة جميع الملفات والتغييرات يدوياً.","- [ ] اختبار الروابط والتصميم وتجربة الهاتف.","- [ ] التأكد من عدم كشف مفاتيح Supabase أو GitHub أو بيانات خاصة.","- [ ] عدم تعديل القرآن والتفسير والأذكار والأحاديث والتلاوات دون تدقيق موثوق.","- [ ] مراجعة sw.js وPWA والتخزين المؤقت إذا كانت ضمن التغيير.","- [ ] انتظار نجاح GitHub Actions وإجراء اختبار مناسب.","- [ ] الحصول على موافقة بشرية قبل الدمج.","","### 5. قرار البوت","**الحالة: بانتظار المراجعة البشرية.** لا يدمج البوت طلبات السحب ولا يصلح التغييرات تلقائياً.","","### 6. حدود الفحص","- يعتمد على أسماء الملفات وبعض أنماط الأسرار في أجزاء diff التي توفرها GitHub.","- لا يشغّل كود المساهم ولا يتحقق من صحة النصوص الشرعية أو جودة الترجمة أو المظهر الفعلي.","- قد تحدث نتائج إيجابية أو سلبية كاذبة؛ القرار النهائي للمراجع البشري.","","— **زاد عبيدة Golden Bot | فريق الجودة والأتمتة**"]
     return "\n".join(lines)
 
 def main():

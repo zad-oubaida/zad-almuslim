@@ -1,0 +1,35 @@
+/* Zad Oubaida — cross-device responsive safety layer
+   Loaded after each page's own styles. Layout-only safeguards; no content or behavior changes. */
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{max-width:100%;min-width:320px;overflow-x:clip}
+img,picture,video,iframe,embed,object,svg{max-width:100%}
+img,video{height:auto}
+main,section,article,aside,header,footer,nav,form{min-width:0;max-width:100%}
+:where(.container,.wrap,.wrapper,.page-wrap,.page-container,.content-wrap,.main-wrap,.shell,.w){min-width:0;max-width:100%}
+:where(.row,.flex,.grid,.cards-grid,.dashboard,.hadith-grid)>*{min-width:0}
+:where(p,li,a,h1,h2,h3,h4,td,th,label,small,strong,span){overflow-wrap:anywhere}
+button,input,select,textarea{max-width:100%;font:inherit}
+input,select,textarea{min-width:0}
+pre,code{max-width:100%;overflow-wrap:anywhere}
+pre{overflow-x:auto;white-space:pre-wrap}
+table{max-width:100%;border-collapse:collapse}
+@media(max-width:760px){
+  :where(.two,.tr,.mine,.fi,.fg){grid-template-columns:minmax(0,1fr)!important}
+  :where(.card,.panel,.search-panel,.result,.azkar-item){min-width:0}
+  :where(.hero,.section,.sec){max-width:100%}
+  :where(.actions,.hero-actions,.cta,.nav-tools,.search-header-tools){flex-wrap:wrap}
+  :where(button,.btn,.btn-primary,.btn-secondary,.action-btn,.filter-btn){min-height:44px;white-space:normal}
+  :where(input,select,textarea){font-size:16px}
+}
+@media(max-width:560px){
+  :where(.cards-grid,.dashboard,.hadith-grid,.gt,.st){grid-template-columns:minmax(0,1fr)!important}
+  :where(.wrap,.w,.container,.wrapper,.page-wrap,.page-container,.content-wrap,.main-wrap,.shell){width:calc(100% - 24px);margin-inline:auto}
+  :where(.card,.panel,.search-panel){padding-inline:16px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  :where(dialog,.modal,.modal-content,.overlay .dialog){max-height:calc(100dvh - 20px);overflow-y:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}

@@ -1,9 +1,15 @@
+import sys
 import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from zad_contributor_bot import inspect_files, render_comment
+
 
 class FakeGitHub:
     def get_file(self, path, ref):
         return "def valid():\n    return True\n"
+
 
 class ReviewerTests(unittest.TestCase):
     def test_protected_file_requires_human_review(self):
@@ -31,6 +37,7 @@ class ReviewerTests(unittest.TestCase):
         comment = render_comment(pr, [], result)
         self.assertIn("قائمة المراجعة البشرية", comment)
         self.assertIn("ليس موافقة", comment)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: "17 8 * * 1"
 
+concurrency:
+  group: golden-bot-health-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -12,16 +16,50 @@ jobs:
   repository-health:
     name: Golden Bot health check
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
-      - name: Checkout repository
+      - name: Checkout repository (shallow)
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
 
-      - name: Verify bot profile and project entry point
+      - name: Check essential project files
         shell: bash
         run: |
           set -euo pipefail
-          test -f "GOLDEN-BOT.md"
-          test -f "README.md"
-          echo "Golden Bot check: PASS"
-          echo "Bot profile and repository README are present."
-          echo "This workflow is read-only; it does not modify project or religious content."
+
+          required_files=(
+            "README.md"
+            "GOLDEN-BOT.md"
+            "index.html"
+            "manifest.json"
+            "logo-zad-almuslim.webp.png"
+            "quran.html"
+            "quran-audio.html"
+            "quran.json"
+            "tafsir-muyassar.json"
+          )
+
+          missing=()
+          for file in "${required_files[@]}"; do
+            if [[ ! -s "$file" ]]; then
+              missing+=("$file")
+            fi
+          done
+
+          if (( ${#missing[@]} > 0 )); then
+            echo "::error::Golden Bot found missing or empty essential files:"
+            printf ' - %s\n' "${missing[@]}"
+            exit 1
+          fi
+
+          {
+            echo "## ۞ زاد عبيدة Golden Bot"
+            echo ""
+            echo "- **النتيجة:** اجتاز فحص الملفات الأساسية."
+            echo "- **الملفات المفحوصة:** ${#required_files[@]}"
+            echo "- **النطاق:** فحص قراءة فقط؛ لا تعديل لملفات الموقع أو المحتوى الشرعي."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          echo "Golden Bot check: PASS (${#required_files[@]} essential files)."

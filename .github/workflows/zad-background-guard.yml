@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -d '' js_files < <(find . -type f \\( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \\) -not -path './.git/*' -print0)
+          mapfile -d '' js_files < <(find . -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -not -path './.git/*' -print0)
           echo "JavaScript files found: ${#js_files[@]}"
           for file in "${js_files[@]}"; do
             echo "Checking: $file"

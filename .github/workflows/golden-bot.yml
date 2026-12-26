@@ -1,4 +1,4 @@
-name: Golden Bot — Repository Health Check
+name: ZADoubaida Golden Bot — Repository Health Check
 
 on:
   workflow_dispatch:
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   repository-health:
-    name: Golden Bot health check
+    name: ZADoubaida Golden Bot health check
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -52,7 +52,7 @@ jobs:
           done
 
           {
-            echo "## ۞ زاد عبيدة Golden Bot"
+            echo "## ۞ ZADoubaida Golden Bot"
             echo ""
             if (( ${#missing[@]} == 0 )); then
               echo "- **النتيجة:** اجتاز فحص الملفات الأساسية."
@@ -92,16 +92,16 @@ jobs:
             echo "- **Scope:** File existence and non-empty checks only."
             echo "- **Protected content:** No Qur'an, tafsir, hadith, dua, fatwa, or website content is modified."
             echo
-            echo "Generated automatically by **زاد عبيدة Golden Bot**."
+            echo "Generated automatically by **ZADoubaida Golden Bot**."
           } > reports/golden-bot/latest.md
 
-          git config user.name "زاد عبيدة Golden Bot"
+          git config user.name "ZADoubaida Golden Bot"
           git config user.email "golden-bot@users.noreply.github.com"
           git add reports/golden-bot/latest.md
           if ! git diff --cached --quiet; then
             git commit -m "chore(bot): publish repository health report"
             git push
-            echo "A genuine maintenance-report commit was authored as زاد عبيدة Golden Bot and pushed by GitHub Actions." >> "$GITHUB_STEP_SUMMARY"
+            echo "A genuine maintenance-report commit was authored as ZADoubaida Golden Bot and pushed by GitHub Actions." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "The report is unchanged; no empty commit was created." >> "$GITHUB_STEP_SUMMARY"
           fi

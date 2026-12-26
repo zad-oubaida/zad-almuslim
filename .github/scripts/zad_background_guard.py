@@ -105,9 +105,9 @@ def main():
     if not issues:
         lines.append("No broken same-site pages, links, or assets were detected.")
     for x in issues:
-        lines.append(f"- **{x['severity'].upper()} — {x['type']}**: \`{x['url']}\` (HTTP {x.get('status')})")
+        lines.append(f"- **{x['severity'].upper()} — {x['type']}**: `{x['url']}` (HTTP {x.get('status')})")
         if x.get("source_page"):
-            lines.append(f"  - Found on: \`{x['source_page']}\`")
+            lines.append(f"  - Found on: `{x['source_page']}`")
         lines.append(f"  - Detail: {x.get('detail','No additional detail')}")
         lines.append("  - Suggested review: verify the path, filename casing, deployment state, and whether the resource was intentionally removed.")
     lines += ["","## Safety","","Diagnostic only. No files were modified and no automatic repair or deployment was performed."]

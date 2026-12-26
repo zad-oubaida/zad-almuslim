@@ -2,8 +2,8 @@
 
 - **Result:** success
 - **Run date (UTC):** 
-- **Workflow run:** [51986075039](https://github.com/zad-oubaida/zad-almuslim/actions/runs/51986075039)
-- **Source revision:** `501075abf9513b87cd7cec23295c82e982849760`
+- **Workflow run:** [51986456103](https://github.com/zad-oubaida/zad-almuslim/actions/runs/51986456103)
+- **Source revision:** `25d23f2d5fea74c4eaa372e565607a97e92aaf59`
 - **Checks:** 9 essential files.
 - **Missing or empty files:** 0.
 - **Scope:** File existence and non-empty checks only.

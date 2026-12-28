@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 3
     steps:
       - name: Welcome contributor and explain review process
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const pr = context.payload.pull_request;

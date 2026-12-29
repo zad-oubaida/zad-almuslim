@@ -464,15 +464,23 @@ html[dir="ltr"] .pt-search input{text-align:left}
   .hd .br small{display:none}
   .hd .zad-language{flex:0 0 42px;margin:0}
   .hd #th,.hd #mn{flex:0 0 42px;width:42px;height:42px}
+  /* Keep the language panel clear of the page-shortcuts/menu button. */
   #zad-language-menu{
     position:fixed;
-    top:calc(116px + env(safe-area-inset-top));
-    inset-inline:12px;
+    top:calc(76px + env(safe-area-inset-top));
+    inset-inline-start:12px;
+    inset-inline-end:68px;
     width:auto;
     min-width:0;
     max-width:420px;
-    margin-inline:auto;
-    max-height:calc(100dvh - 148px);
+    margin-inline-start:auto;
+    margin-inline-end:0;
+    max-height:calc(100dvh - 92px);
+    z-index:1000;
+  }
+  .hd #mn{position:relative;z-index:1001}
+  @media(max-width:360px){
+    #zad-language-menu{inset-inline-end:58px;max-height:calc(100dvh - 88px)}
   }
 }
 @media(max-width:360px){

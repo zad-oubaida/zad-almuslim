@@ -448,6 +448,41 @@ html[dir="ltr"] .pt-search input{text-align:left}
   <meta name="twitter:image" content="https://zad-oubaida.github.io/zad-almuslim/logo-zad-almuslim.webp.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"زاد عبيدة | أذكار ومواقيت الصلاة وقرآن","description":"مساحة عربية هادئة للأذكار والقرآن ومواقيت الصلاة، مع مصادر واضحة وتثبّت قبل النشر.","url":"https://zad-oubaida.github.io/zad-almuslim/","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://zad-oubaida.github.io/zad-almuslim/#website","name":"زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/"}}</script>
 <link rel="stylesheet" href="./assets/responsive.css?v=20261226-1">
+
+<style id="zad-language-header-layout-fix">
+/* Keep the language control in the header flow without colliding with navigation. */
+.hd .w{min-width:0}
+.hd .br{flex:0 0 auto;min-width:0}
+.hd .nav{flex:1 1 auto;min-width:0;justify-content:center}
+.hd .zad-language{flex:0 0 42px;margin:0}
+#zad-language-trigger{flex:0 0 42px}
+@media(max-width:900px){
+  .hd .w{height:68px;gap:8px;padding-inline:12px}
+  .hd .br{flex:1 1 auto;min-width:0;gap:8px}
+  .hd .br .lg{width:36px;height:36px;flex:0 0 36px;font-size:1.2rem}
+  .hd .br b{font-size:1.22rem;white-space:nowrap}
+  .hd .br small{display:none}
+  .hd .zad-language{flex:0 0 42px;margin:0}
+  .hd #th,.hd #mn{flex:0 0 42px;width:42px;height:42px}
+  #zad-language-menu{
+    position:fixed;
+    top:calc(68px + env(safe-area-inset-top) + 8px);
+    inset-inline:12px;
+    width:auto;
+    min-width:0;
+    max-width:420px;
+    margin-inline:auto;
+    max-height:calc(100dvh - 100px);
+  }
+}
+@media(max-width:360px){
+  .hd .w{gap:6px;padding-inline:9px}
+  .hd .br b{font-size:1.08rem}
+  .hd .br .lg{width:33px;height:33px;flex-basis:33px}
+  .hd .zad-language,#zad-language-trigger,.hd #th,.hd #mn{width:39px;min-width:39px;flex-basis:39px;height:40px}
+}
+</style>
+
 </head>
 <body>
 

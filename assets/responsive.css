@@ -76,3 +76,62 @@ table { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+
+/* Mobile header alignment — shared across page-specific header variants.
+   Keep desktop layout and existing menu/translation behavior unchanged. */
+@media (max-width: 768px) {
+  :where(.navbar .nav-inner, .nav .nav-in, .hd .w) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 8px;
+    min-height: 60px;
+    padding-block: 8px;
+  }
+  :where(.navbar .brand, .nav .brand, .hd .br) {
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 8px;
+  }
+  :where(.navbar .nav-tools, .nav .tools, .hd .hd-actions) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 1 auto;
+    gap: 6px;
+    min-width: 0;
+    margin-inline-start: auto;
+  }
+  :where(.navbar .icon-btn, .nav .ibtn, .hd .ib) {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    flex: 0 0 40px;
+  }
+  :where(.navbar .lang-select, .nav .lang-select) {
+    max-width: min(34vw, 132px);
+    min-width: 0;
+  }
+  :where(.navbar .nav-links, .nav .links, .hd .nav) {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+@media (max-width: 420px) {
+  :where(.navbar .nav-inner, .nav .nav-in, .hd .w) {
+    column-gap: 7px;
+    row-gap: 6px;
+  }
+  :where(.navbar .brand img, .nav .brand img, .hd .lg) {
+    width: 36px;
+    height: 36px;
+  }
+  :where(.navbar .brand span, .nav .brand b, .hd .br b) {
+    font-size: 1.15rem;
+  }
+  :where(.navbar .nav-tools, .nav .tools, .hd .hd-actions) {
+    gap: 5px;
+  }
+}

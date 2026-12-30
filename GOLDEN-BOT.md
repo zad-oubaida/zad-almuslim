@@ -1,7 +1,7 @@
-# ۞ ZADoubaida Golden Bot
+# ۞ زاد عبيدة Golden Bot | Zad Oubaida Golden Bot
 
 <p align="center">
-  <img src="assets/zadoubaida-golden-bot.svg" width="128" alt="ZADoubaida Golden Bot avatar"><br>
+  <img src="assets/zadoubaida-golden-bot.webp" width="176" alt="الشعار الرسمي لزاد عبيدة Golden Bot"><br>
   <strong>ZADoubaida Golden Bot</strong><br>
   <em>مساعد آلي لمراقبة سلامة ملفات المشروع وإصدار تقرير صيانة موثّق</em>
 </p>
@@ -13,9 +13,9 @@
 </p>
 
 ## الهوية والشعار
-- **الاسم المعتمد:** ZADoubaida Golden Bot.
-- **النوع:** مساعد صيانة آلي يعمل من خلال GitHub Actions، وليس حساب GitHub مستقلاً؛ لذلك لا يمكن تعيين صورة حساب مستقلة له في قائمة Contributors.
-- **الشعار:** [الصورة الرسمية للبوت](assets/zadoubaida-golden-bot.svg)، وتُعرض في هذه الوثيقة وملف README.
+- **الاسم المعتمد:** زاد عبيدة Golden Bot (Zad Oubaida Golden Bot).
+- **هوية المساهم:** يستخدم المستودع حساب GitHub باسم `golden-bot` لتسجيل بعض مساهمات البوت. صورة الحساب واسمه وملفه التعريفي في قائمة Contributors تخص حساب GitHub نفسه، ولا يمكن تغييرها من ملفات هذا المستودع. أما الصورة أعلاه فهي الشعار الرسمي المستخدم داخل المشروع والتعليقات.
+- **الشعار:** [الصورة الرسمية للبوت](assets/zadoubaida-golden-bot.webp)، وتُعرض في هذه الوثيقة وملف README وتعليقات المراجعة.
 
 ## المهام الفعلية
 1. فحص وجود الملفات الأساسية والتأكد من أنها غير فارغة.
@@ -34,7 +34,7 @@
 ## الملفات التي يفحصها
 `README.md`، `GOLDEN-BOT.md`، `index.html`، `manifest.json`، شعار الموقع، صفحات القرآن والاستماع، وملفات القرآن والتفسير المحددة في سير العمل.
 
-## التشغيل والمتابعة
+## معلومات الحساب والروابط\n- **حساب المساهم:** [golden-bot](https://github.com/golden-bot).\n- **الموقع الرسمي:** https://zad-oubaida.github.io/zad-almuslim/\n- **Instagram:** https://www.instagram.com/zad_oubaida/\n- لتحديث الصورة الدائرية الظاهرة بجانب `golden-bot` في Contributors، يجب تسجيل الدخول إلى حساب `golden-bot` ثم تغيير Profile picture من إعدادات الحساب. لا يمكن فرض صورة حساب عبر README أو GitHub Actions.\n\n## التشغيل والمتابعة
 من تبويب **Actions** اختر **Golden Bot — Repository Health Check** ثم **Run workflow**. يعرض GitHub ملخص الفحص، ويُحدّث البوت تقريره في مجلد التقارير.
 
 > هذا البوت أداة صيانة برمجية، وليس جهة علمية أو شرعية، ولا ينشئ فتاوى أو ينسب أقوالاً إلى العلماء.

@@ -71,7 +71,7 @@ def comment(pr,files):
     if added+removed>1200 and risk=="منخفض مبدئياً":
         risk="متوسط — تغيير واسع"
         reasons.append("حجم التغيير كبير.")
-    lines=[MARKER,"## "+TITLE,"","مرحباً @"+author+"، وصل طلب السحب #"+str(pr.get("number","?"))+" وأجرى البوت تحليلاً أولياً.","","> هذا فحص ساكن آلي، وليس مراجعة بشرية أو موافقة على الدمج. لا يشغّل البوت كود المساهم ولا يعدّل ملفات الموقع.","","### 1. ملخص طلب السحب","- العنوان: "+title,"- المساهم: @"+author,"- الملفات المتغيرة: "+str(len(files)),"- الأسطر المضافة: +"+str(added),"- الأسطر المحذوفة: -"+str(removed),"- مستوى المخاطر الأولي: **"+risk+"**","","### 2. الملفات التي رصدها البوت"]
+    lines=[MARKER,"## "+TITLE,"","![الشعار الرسمي لزاد عبيدة Golden Bot](https://raw.githubusercontent.com/zad-oubaida/zad-almuslim/main/assets/zadoubaida-golden-bot.webp)","","**زاد عبيدة Golden Bot | Zad Oubaida Golden Bot** — مساعد الصيانة والمراجعة الآلية لمستودع زاد عبيدة.","","الموقع: https://zad-oubaida.github.io/zad-almuslim/  |  Instagram: https://www.instagram.com/zad_oubaida/","","مرحباً @"+author+"، وصل طلب السحب #"+str(pr.get("number","?"))+" وأجرى البوت تحليلاً أولياً.","","> هذا فحص ساكن آلي، وليس مراجعة بشرية أو موافقة على الدمج. لا يشغّل البوت كود المساهم ولا يعدّل ملفات الموقع.","","### 1. ملخص طلب السحب","- العنوان: "+title,"- المساهم: @"+author,"- الملفات المتغيرة: "+str(len(files)),"- الأسطر المضافة: +"+str(added),"- الأسطر المحذوفة: -"+str(removed),"- مستوى المخاطر الأولي: **"+risk+"**","","### 2. الملفات التي رصدها البوت"]
     if files:
         for f in files[:35]:
             path=safe(f.get("filename","?"),140)

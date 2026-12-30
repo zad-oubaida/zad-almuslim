@@ -26,7 +26,13 @@ jobs:
             const marker = '<!-- zad-oubaida-contributor-bot -->';
             const body = [
               marker,
-              '## 🤖 زاد عبيدة Golden Bot | Zad Oubaida Golden Bot',\n              '',\n              '![الشعار الرسمي لزاد عبيدة Golden Bot](https://raw.githubusercontent.com/zad-oubaida/zad-almuslim/main/assets/zadoubaida-golden-bot.webp)',\n              '',\n              '**مساعد الصيانة والأتمتة الرسمي لمستودع زاد عبيدة.**',\n              '',\n              'الموقع: https://zad-oubaida.github.io/zad-almuslim/  |  Instagram: https://www.instagram.com/zad_oubaida/',
+              '## 🤖 زاد عبيدة Golden Bot | Zad Oubaida Golden Bot',
+              '',
+              '![الشعار الرسمي لزاد عبيدة Golden Bot](https://raw.githubusercontent.com/zad-oubaida/zad-almuslim/main/assets/zadoubaida-golden-bot.webp)',
+              '',
+              '**مساعد الصيانة والأتمتة الرسمي لمستودع زاد عبيدة.**',
+              '',
+              'الموقع: https://zad-oubaida.github.io/zad-almuslim/  |  Instagram: https://www.instagram.com/zad_oubaida/',
               '',
               'شكراً لمساهمتك في تطوير زاد عبيدة!',
               '',

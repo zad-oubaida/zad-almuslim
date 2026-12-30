@@ -18,12 +18,17 @@
 ## ۞ ZADoubaida Golden Bot
 
 <p align="center">
-  <img src="assets/zadoubaida-golden-bot.webp" width="150" alt="شعار زاد عبيدة Golden Bot">
-  <br><strong>زاد عبيدة Golden Bot | Zad Oubaida Golden Bot</strong>
+  <img src="assets/zadoubaida-golden-bot.webp" width="150" alt="الشعار الرسمي لزاد عبيدة Golden Bot">
+  <br><strong>زاد عبيدة Golden Bot | ZADoubaida Golden Bot</strong>
   <br><a href="GOLDEN-BOT.md">تفاصيل البوت وتقارير الفحص</a>
 </p>
 
-مساعد صيانة ومراجعة آلي يعمل داخل GitHub Actions: يفحص الملفات الأساسية، ويصدر تقارير صيانة، ويقدّم مراجعة أولية لطلبات الدمج دون دمجها تلقائياً.\n\n- **الهوية:** الشعار الأخضر والذهبي الرسمي محفوظ في `assets/zadoubaida-golden-bot.webp`.\n- **المساهم:** تظهر مساهمات الحساب `golden-bot` عندما تُسجّل عمليات Git باسم هذا الحساب؛ صورة الحساب واسم العرض والنبذة تُدار من إعدادات حساب GitHub نفسه، ولا تتغير بتعديل ملفات المستودع.\n- **الموقع:** https://zad-oubaida.github.io/zad-almuslim/ · **Instagram:** https://www.instagram.com/zad_oubaida/
+مساعد صيانة آلي يعمل داخل GitHub Actions لفحص الملفات الأساسية وإصدار تقارير صيانة موثّقة ومراجعة أولية للتغييرات. لا يدمج طلبات السحب تلقائياً ولا يغيّر المحتوى الشرعي.
+
+- **الهوية والشعار:** الصورة الخضراء والذهبية الرسمية محفوظة في `assets/zadoubaida-golden-bot.webp`.
+- **حساب المساهم:** [golden-bot](https://github.com/golden-bot). صورة الحساب الدائرية واسم العرض والنبذة في Contributors تُدار من إعدادات حساب GitHub نفسه، وليس من ملفات المستودع.
+- **الموقع:** https://zad-oubaida.github.io/zad-almuslim/
+- **Instagram:** https://www.instagram.com/zad_oubaida/
 
 ## ۞ نبذة عن المنصة
 

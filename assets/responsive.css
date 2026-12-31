@@ -1,0 +1,137 @@
+/* Zad Oubaida — cross-device layout safeguards.
+   Presentation only: no content, navigation, data, or feature logic is changed. */
+:root { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { max-width: 100%; }
+body { overflow-x: clip; }
+*, *::before, *::after { box-sizing: border-box; }
+img, picture, video, canvas, svg, iframe { max-width: 100%; }
+img, video { height: auto; }
+input, select, textarea, button { max-width: 100%; font: inherit; }
+textarea { width: 100%; }
+pre, pre code { max-width: 100%; overflow-x: auto; }
+table { max-width: 100%; }
+:where(main, section, article, aside, header, footer, nav, form, fieldset, .container, .wrap, .w, .content, .page-container, .main-container) { min-width: 0; }
+:where(p, li, a, button, label, td, th, h1, h2, h3) { overflow-wrap: anywhere; }
+:where(button, [role="button"], input, select, textarea, a) { touch-action: manipulation; }
+:where(button, [role="button"], input, select, textarea) { min-height: 42px; }
+@media (max-width: 1024px) {
+  :where(.container, .wrap, .w, .content, .page-container, .main-container) {
+    max-width: 100%;
+  }
+  :where(.grid, .cards-grid, .dashboard, .footer-inner, .footer-grid, .features-grid, .stats-grid, .fatwa-grid, .items-grid, .links-grid, .settings-grid, .form-grid, .trust-grid, .trust-steps) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+  :where(.nav, .nav-links, .standard-nav, .site-nav) {
+    max-width: 100%;
+  }
+}
+@media (max-width: 768px) {
+  body { font-size: 16px; line-height: 1.75; }
+  :where(.container, .wrap, .w, .content, .page-container, .main-container) {
+    width: 100%;
+    padding-inline: clamp(12px, 3.5vw, 20px);
+  }
+  :where(main, section, article, .card, .panel, .box, .content-card) {
+    min-width: 0;
+  }
+  :where(.cards-grid, .dashboard, .footer-inner, .footer-grid, .features-grid, .stats-grid, .fatwa-grid, .items-grid, .links-grid, .settings-grid, .form-grid, .trust-grid, .trust-steps) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.nav-links.open, .nav.open, #nv.open, #links.open, #siteNav.open, #navLinks.open) {
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  :where(.hero, .page-header, .section, .content-section) {
+    scroll-margin-top: 76px;
+  }
+  :where(.actions, .button-row, .form-actions, .toolbar, .filters, .filter-row) {
+    flex-wrap: wrap;
+  }
+  :where(.actions, .button-row, .form-actions) > :where(a, button, input, select) {
+    min-width: min(100%, 140px);
+  }
+  table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  :where(.quran-reader, .mushaf, .reader, .reading-area) {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 420px) {
+  body { font-size: 15.5px; }
+  :where(.container, .wrap, .w, .content, .page-container, .main-container) {
+    padding-inline: 12px;
+  }
+  :where(.card, .panel, .box, .content-card, .dash-card, .azkar-item, .hadith-card) {
+    padding-inline: 14px;
+  }
+  :where(h1, .page-title) { font-size: clamp(1.55rem, 7vw, 2.1rem); }
+  :where(.quran-reader, .mushaf, .reader, .reading-area) {
+    padding: 12px;
+    line-height: 2;
+  }
+  :where(input, select, textarea) { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+
+/* Mobile header alignment — shared across page-specific header variants.
+   Keep desktop layout and existing menu/translation behavior unchanged. */
+@media (max-width: 768px) {
+  :where(.navbar .nav-inner, .nav .nav-in, .hd .w) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 8px;
+    min-height: 60px;
+    padding-block: 8px;
+  }
+  :where(.navbar .brand, .nav .brand, .hd .br) {
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 8px;
+  }
+  :where(.navbar .nav-tools, .nav .tools, .hd .hd-actions) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 1 auto;
+    gap: 6px;
+    min-width: 0;
+    margin-inline-start: auto;
+  }
+  :where(.navbar .icon-btn, .nav .ibtn, .hd .ib) {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    flex: 0 0 40px;
+  }
+  :where(.navbar .lang-select, .nav .lang-select) {
+    max-width: min(34vw, 132px);
+    min-width: 0;
+  }
+  :where(.navbar .nav-links, .nav .links, .hd .nav) {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+@media (max-width: 420px) {
+  :where(.navbar .nav-inner, .nav .nav-in, .hd .w) {
+    column-gap: 7px;
+    row-gap: 6px;
+  }
+  :where(.navbar .brand img, .nav .brand img, .hd .lg) {
+    width: 36px;
+    height: 36px;
+  }
+  :where(.navbar .brand span, .nav .brand b, .hd .br b) {
+    font-size: 1.15rem;
+  }
+  :where(.navbar .nav-tools, .nav .tools, .hd .hd-actions) {
+    gap: 5px;
+  }
+}

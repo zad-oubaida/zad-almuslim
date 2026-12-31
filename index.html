@@ -447,6 +447,38 @@ html[dir="ltr"] .pt-search input{text-align:left}
   <meta name="twitter:description" content="مساحة عربية هادئة للأذكار والقرآن ومواقيت الصلاة، مع مصادر واضحة وتثبّت قبل النشر.">
   <meta name="twitter:image" content="https://zad-oubaida.github.io/zad-almuslim/logo-zad-almuslim.webp.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"زاد عبيدة | أذكار ومواقيت الصلاة وقرآن","description":"مساحة عربية هادئة للأذكار والقرآن ومواقيت الصلاة، مع مصادر واضحة وتثبّت قبل النشر.","url":"https://zad-oubaida.github.io/zad-almuslim/","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://zad-oubaida.github.io/zad-almuslim/#website","name":"زاد عبيدة","url":"https://zad-oubaida.github.io/zad-almuslim/"}}</script>
+<link rel="stylesheet" href="./assets/responsive.css?v=20261229-1">
+
+<style id="zad-language-header-layout-fix">
+/* Header layout: brand, navigation, and a dedicated actions group. */
+.hd .w{display:flex;align-items:center;gap:10px;min-width:0}
+.hd .br{flex:0 0 auto;min-width:0}
+.hd .nav{flex:1 1 auto;min-width:0;justify-content:center}
+.hd-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.hd-actions .zad-language{position:relative;flex:0 0 42px;margin:0}
+.hd-actions #th,.hd-actions #mn{flex:0 0 42px;width:42px;height:42px}
+#zad-language-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:1200;width:240px;min-width:0;max-width:calc(100vw - 24px);max-height:min(65vh,420px);overflow:auto}
+@media(max-width:900px){
+  .hd .w{height:68px;min-height:68px;padding-inline:12px;gap:8px}
+  .hd .br{flex:1 1 auto;min-width:0;gap:8px}
+  .hd .br .lg{width:36px;height:36px;flex:0 0 36px;font-size:1.2rem}
+  .hd .br b{font-size:1.2rem;white-space:nowrap}
+  .hd .br small{display:none}
+  .hd .nav{top:100%;z-index:1090}
+  .hd-actions{gap:6px;flex:0 0 auto}
+  .hd-actions .zad-language{flex-basis:40px}
+  .hd-actions #th,.hd-actions #mn{width:40px;height:40px;flex-basis:40px}
+  #zad-language-menu{position:fixed;top:calc(76px + env(safe-area-inset-top) + 8px);inset-inline:12px;width:auto;max-width:none;max-height:calc(100dvh - 100px);z-index:1300}
+}
+@media(max-width:360px){
+  .hd .w{padding-inline:8px;gap:5px}
+  .hd .br b{font-size:1.05rem}
+  .hd .br .lg{width:32px;height:32px;flex-basis:32px}
+  .hd-actions{gap:4px}
+  .hd-actions .zad-language,.hd-actions #th,.hd-actions #mn{width:36px;height:38px;flex-basis:36px}
+}
+</style>
+
 </head>
 <body>
 
@@ -483,12 +515,14 @@ html[dir="ltr"] .pt-search input{text-align:left}
     <div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">زادك اليومي <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./quiz.html">اختبر نفسك</a><a href="./wird.html">الورد اليومي</a><a href="./duas.html">الأدعية</a></div></div>
     <div class="dropdown"><button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">مزيد <span class="caret">⌄</span></button><div class="dropdown-content"><a href="./about.html">عن الموقع</a><a href="./opinions.html">آراؤكم</a><a href="./notification-settings.html">تفضيلات الإشعارات</a></div></div>
   </nav>
-  <div class="zad-language">
-    <button id="zad-language-trigger" type="button" aria-label="اختيار اللغة" title="اختيار اللغة" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌍</span><span class="zad-language-current" aria-hidden="true" hidden>العربية</span></button>
-    <div id="zad-language-menu" role="menu" aria-label="اختر اللغة" hidden></div>
+  <div class="hd-actions">
+    <button class="ib" id="mn" aria-label="القائمة" aria-expanded="false" aria-controls="nv"><svg class="i"><use href="#menu"/></svg></button>
+    <button class="ib" id="th" aria-label="تبديل الوضع الداكن"><svg class="i"><use href="#moon"/></svg></button>
+    <div class="zad-language">
+      <button id="zad-language-trigger" type="button" aria-label="اختيار اللغة" title="اختيار اللغة" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌍</span><span class="zad-language-current" aria-hidden="true" hidden>العربية</span></button>
+      <div id="zad-language-menu" role="menu" aria-label="اختر اللغة" hidden></div>
+    </div>
   </div>
-  <button class="ib" id="th" aria-label="تبديل الوضع الداكن"><svg class="i"><use href="#moon"/></svg></button>
-  <button class="ib" id="mn" aria-label="القائمة" aria-expanded="false" aria-controls="nv"><svg class="i"><use href="#menu"/></svg></button>
 </div></header>
 
 <main>

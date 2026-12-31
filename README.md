@@ -15,10 +15,6 @@
 
 <p align="center">۞ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ۞</p>
 
-## ۞ المساعد الآلي | Golden Bot
-
-[زاد عبيدة Golden Bot](GOLDEN-BOT.md) — مساعد آلي موثّق لفحص وجود الملفات الأساسية في المستودع. يعمل فحصه عبر GitHub Actions دورياً أو عند تشغيله يدوياً، بصلاحيات قراءة فقط ودون تعديل المحتوى الشرعي أو ملفات الموقع.
-
 ## ۞ نبذة عن المنصة
 
 منصة إسلامية عربية تهدف إلى تسهيل الوصول إلى المحتوى الإسلامي الموثوق، وتقديم تجربة رقمية بسيطة وعصرية تساعد المسلم على الذكر والقراءة والاستفادة اليومية.
@@ -53,22 +49,9 @@
 
 <p align="center">۞ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ۞</p>
 
-## ❁ الموقع الرسمي | Official Website
+## ❁ الروابط الرسمية
 
-[https://zad-oubaida.github.io/zad-almuslim/](https://zad-oubaida.github.io/zad-almuslim/)
-
-## ❁ التواصل | Contact
-
-- Instagram: [@zad_oubaida](https://www.instagram.com/zad_oubaida/)
+- **الموقع:** [zad-oubaida.github.io/zad-almuslim](https://zad-oubaida.github.io/zad-almuslim/)
+- **Instagram:** [@zad_oubaida](https://www.instagram.com/zad_oubaida/)
 
 <p align="center">❀ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ❀</p>
-
-<p align="center">
-  <strong>۞ زَادُ عُبَيْدَة ۞</strong><br>
-  <strong>❁ زَادٌ لِلرُّوحِ فِي الْحَيَاةِ الْيَوْمِيَّةِ ❁</strong><br>
-  <em>Zad Oubaida — Spiritual Nourishment for Everyday Life</em>
-</p>
-
-<p align="center">
-  © Oubaida Deen | عبيدة دين
-</p>

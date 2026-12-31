@@ -206,6 +206,11 @@ footer a:hover{color:var(--mint)}
           <div class="hint" id="loginCaps"></div>
           <button class="btn block" id="loginBtn" type="submit">تسجيل الدخول</button>
         </form>
+        <p class="switch"><button type="button" id="forgotPasswordBtn">نسيت كلمة المرور؟</button></p>
+        <form id="forgotForm" class="hidden" novalidate><label class="field" for="forgotEmail">البريد الإلكتروني</label><input class="input" id="forgotEmail" type="email" autocomplete="email" maxlength="254" required><button class="btn block" id="forgotBtn" type="submit">إرسال رابط استعادة كلمة المرور</button></form>
+        <p class="status" id="forgotStatus" role="status" aria-live="polite"></p>
+        <form id="newPasswordForm" class="hidden" novalidate><h2>تعيين كلمة مرور جديدة</h2><label class="field" for="newPassword">كلمة المرور الجديدة</label><input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required><button class="btn block" id="newPasswordBtn" type="submit">حفظ كلمة المرور</button></form>
+        <p class="status" id="newPasswordStatus" role="status" aria-live="polite"></p>
         <p class="status" id="loginStatus" role="status" aria-live="polite"></p>
         <p class="switch">ليس لديك حساب؟ <button type="button" data-go="register">أنشئ حسابًا</button></p>
       </section>
@@ -348,6 +353,34 @@ async function handleEmailCallback(){
 }
 
 if(!client){status('registerStatus','تعذر تحميل خدمة الحسابات. تحقق من اتصال الإنترنت.','error');status('loginStatus','خدمة الحسابات غير متاحة الآن.','error');return}
+
+// استعادة كلمة المرور وتحديثها بعد فتح رابط البريد
+$('forgotPasswordBtn').addEventListener('click',()=>{ $('forgotForm').classList.toggle('hidden'); $('forgotEmail').value=$('loginEmail').value.trim(); });
+$('forgotForm').addEventListener('submit',async e=>{
+ e.preventDefault();const email=$('forgotEmail').value.trim().toLowerCase();
+ if(!validEmail(email)){status('forgotStatus','أدخل بريدًا إلكترونيًا صحيحًا.','error');return}
+ setBusy('forgotBtn',true);
+ try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:confirmationUrl()+'#recovery'});if(error)throw error;
+ status('forgotStatus','إذا كان البريد مسجلًا، فستصلك رسالة استعادة. افحص البريد والرسائل غير المرغوب فيها.','ok');}
+ catch(err){status('forgotStatus',tr(err.message,'تعذر إرسال رابط الاستعادة. حاول لاحقًا.'),'error')}
+ finally{setBusy('forgotBtn',false,'إرسال رابط استعادة كلمة المرور')}
+});
+$('newPasswordForm').addEventListener('submit',async e=>{
+ e.preventDefault();const password=$('newPassword').value;
+ if(password.length<8){status('newPasswordStatus','كلمة المرور يجب أن تكون 8 أحرف على الأقل.','error');return}
+ setBusy('newPasswordBtn',true);
+ try{const {error}=await client.auth.updateUser({password});if(error)throw error;
+ status('newPasswordStatus','تم تحديث كلمة المرور. سجّل الدخول بكلمتك الجديدة.','ok');$('newPasswordForm').classList.add('hidden');await client.auth.signOut();showAuth();go('login',false);}
+ catch(err){status('newPasswordStatus',tr(err.message,'تعذر تحديث كلمة المرور. افتح رابط الاستعادة مجددًا.'),'error')}
+ finally{setBusy('newPasswordBtn',false,'حفظ كلمة المرور')}
+});
+client.auth.onAuthStateChange((event)=>{
+ if(event==='PASSWORD_RECOVERY'||new URLSearchParams(location.hash.slice(1)).get('type')==='recovery'){
+  $('authCard').classList.remove('hidden');$('accountPanel').classList.add('hidden');
+  $('loginPanel').hidden=true;$('registerPanel').hidden=true;$('newPasswordForm').classList.remove('hidden');
+  $('introTitle').textContent='استعادة كلمة المرور';$('introText').textContent='اختر كلمة مرور جديدة لحسابك.';
+ }
+});
 
 $('registerForm').addEventListener('submit',async e=>{
  e.preventDefault();const email=$('regEmail').value.trim().toLowerCase(),password=$('regPassword').value;
